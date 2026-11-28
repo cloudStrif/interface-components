@@ -46,7 +46,8 @@ body {
   font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   background-color: #f4f6f9;
   color: #0f172a;
-  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
 }
 
 /* Custom scrollbar - thin and discrete */

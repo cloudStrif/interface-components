@@ -1,15 +1,15 @@
-<div class="min-h-screen bg-[#f4f6f9] text-slate-900 flex flex-col font-sans">
+<div class="h-screen max-h-screen overflow-hidden bg-[#f4f6f9] text-slate-900 flex flex-col font-sans">
 
   <!-- Global Application Header -->
   <app-header (openNewProjectModal)="openCreateProjectModal()" />
 
   <!-- Body: Sidebar + Content -->
-  <div class="flex flex-1 overflow-hidden">
+  <div class="flex flex-1 min-h-0 overflow-hidden">
 
     <!-- ===== LEFT SIDEBAR (SLICwave Navigation) ===== -->
     <nav [class.w-56]="!isSidebarCollapsed()"
          [class.w-16]="isSidebarCollapsed()"
-         class="bg-[#001E38] flex flex-col shrink-0 transition-all duration-200 z-20 shadow-xl overflow-hidden">
+         class="bg-[#001E38] flex flex-col shrink-0 h-full transition-all duration-200 z-20 shadow-xl overflow-hidden">
 
       <!-- Project Badge -->
       @if (!isSidebarCollapsed()) {
@@ -67,7 +67,7 @@
     </nav>
 
     <!-- ===== MAIN CONTENT (Router Outlet for SLICwave modules) ===== -->
-    <main class="flex-1 overflow-y-auto overflow-x-hidden">
+    <main class="flex-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden relative flex flex-col">
       @if (projectService.hasProjects()) {
         <router-outlet />
       } @else {
