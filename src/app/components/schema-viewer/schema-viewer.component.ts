@@ -59,58 +59,42 @@ export interface RelationshipWire {
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SchemaViewerComponent implements OnInit {
-  /** Modèle IR principal chargé */
+  
   public readonly modelData: WritableSignal<IRModelJSON> = signal(MOCK_IR_MODEL_JSON);
 
-  /** Mode d'affichage actif */
   public readonly activeViewMode: WritableSignal<SchemaViewMode> = signal('graph');
 
-  /** Entité actuellement sélectionnée pour inspection */
   public readonly selectedEntity: WritableSignal<IREntity | null> = signal(null);
 
-  /** Entité survolée */
   public readonly hoveredEntity: WritableSignal<string | null> = signal(null);
 
-  /** Câble actuellement survolé */
   public readonly hoveredWire: WritableSignal<RelationshipWire | null> = signal(null);
 
-  /** Mode focus : n'affiche que les relations de la table active pour éliminer le bruit visuel */
   public readonly focusMode: WritableSignal<boolean> = signal(true);
 
-  /** Onglet actif dans le volet d'inspection flottant */
   public readonly inspectorTab: WritableSignal<'columns' | 'relations' | 'ddl'> = signal('columns');
 
-  /** Recherche textuelle dans les colonnes de l'inspecteur */
   public readonly inspectorColumnSearch: WritableSignal<string> = signal('');
 
-  /** Terme de recherche global */
   public readonly searchQuery: WritableSignal<string> = signal('');
 
-  /** Domaine métier sélectionné pour filtrer et aérer le schéma (PBS, MTA, FMECA...) */
   public readonly selectedDomain: WritableSignal<string> = signal('ALL');
 
-  /** Niveau de zoom du canvas ERD */
   public readonly zoomLevel: WritableSignal<number> = signal(1);
 
-  /** Largeur standard d'une carte d'entité en pixels */
   public readonly cardWidth = 330;
 
-  /** Coordonnées (x, y) de chaque table sur le canvas */
   public readonly entityPositions: WritableSignal<Record<string, EntityPosition>> = signal({});
 
-  /** Référence du conteneur canvas */
   public readonly canvasRef = viewChild<ElementRef<HTMLDivElement>>('canvasContainer');
 
-  /** État de copie du code SQL ou JSON */
   public readonly isCopied: WritableSignal<boolean> = signal(false);
 
-  /** Modal d'import de JSON personnalisé */
   public readonly showImportModal: WritableSignal<boolean> = signal(false);
   public customJsonInput = '';
   public importError: WritableSignal<string | null> = signal(null);
 
   constructor() {
-    // Recalculer les positions si le modèle change
     effect(() => {
       const model = this.modelData();
       if (model?.entities) {
@@ -122,13 +106,9 @@ export class SchemaViewerComponent implements OnInit {
   ngOnInit(): void {
     const entityNames = Object.keys(this.modelData().entities);
     this.initializeEntityPositions(entityNames);
-    // On ne sélectionne pas d'entité d'office afin de préserver l'espace du canvas dégagé
     this.selectedEntity.set(null);
   }
 
-  /**
-   * Positionne les tables sur une grille élégante multi-colonnes
-   */
   public initializeEntityPositions(entityNames: string[], cols = 5): void {
     const positions: Record<string, EntityPosition> = {};
     const cardWidth = 340;
@@ -150,10 +130,6 @@ export class SchemaViewerComponent implements OnInit {
     this.entityPositions.set(positions);
   }
 
-  /**
-   * Rapproche instantanément la table sélectionnée et toutes ses tables liées (Mode Voisinage)
-   * Permet d'avoir une vue cristalline de toutes les relations directes à 100% de zoom sans dézoomer !
-   */
   public clusterConnectedEntities(): void {
     const selected = this.selectedEntity();
     if (!selected) return;
@@ -167,12 +143,10 @@ export class SchemaViewerComponent implements OnInit {
     const gapX = 140;
     const gapY = 60;
 
-    // Table active au centre
     const centerX = 540;
     const centerY = 160;
     currentPositions[selected.name] = { x: centerX, y: centerY };
 
-    // Relations sortantes (tables cibles) positionnées immédiatement à droite
     const uniqueOutgoing = Array.from(new Set(rels.outgoing.map(o => o.targetEntity)));
     uniqueOutgoing.forEach((targetName, idx) => {
       currentPositions[targetName] = {
@@ -181,7 +155,6 @@ export class SchemaViewerComponent implements OnInit {
       };
     });
 
-    // Relations entrantes (tables sources) positionnées immédiatement à gauche
     const uniqueIncoming = Array.from(new Set(rels.incoming.map(i => i.sourceEntity)));
     uniqueIncoming.forEach((sourceName, idx) => {
       currentPositions[sourceName] = {
@@ -194,9 +167,6 @@ export class SchemaViewerComponent implements OnInit {
     this.focusAndScrollToEntity(selected.name);
   }
 
-  /**
-   * Domaines métier disponibles calculés dynamiquement
-   */
   public readonly availableDomains = computed(() => {
     const entities = Object.values(this.modelData().entities || {});
     const domainCounts: Record<string, number> = {};
@@ -217,9 +187,6 @@ export class SchemaViewerComponent implements OnInit {
     return list;
   });
 
-  /**
-   * Détecte le domaine métier d'une entité
-   */
   public getEntityDomain(entity: IREntity): string {
     const doc = entity.documentation || '';
     const match = doc.match(/domaine\s+([A-Za-z0-9_-]+)/i);
@@ -238,9 +205,6 @@ export class SchemaViewerComponent implements OnInit {
     return 'OPS';
   }
 
-  /**
-   * Libellé en clair d'un domaine métier
-   */
   public getDomainLabel(domainId: string): string {
     switch (domainId) {
       case 'PBS': return 'Structure & PBS';
@@ -256,9 +220,6 @@ export class SchemaViewerComponent implements OnInit {
     }
   }
 
-  /**
-   * Change le filtre de domaine et réorganise la vue de façon compacte
-   */
   public onDomainChange(domainId: string): void {
     this.selectedDomain.set(domainId);
     const visible = this.filteredEntities();
@@ -266,9 +227,6 @@ export class SchemaViewerComponent implements OnInit {
     this.initializeEntityPositions(visible.map(e => e.name), cols);
   }
 
-  /**
-   * Dimensions dynamiques du canvas calculées pour englober toutes les tables
-   */
   public readonly canvasDimensions: Signal<{ width: number; height: number }> = computed(() => {
     const positions = Object.values(this.entityPositions());
     if (positions.length === 0) return { width: 3200, height: 2600 };
@@ -284,9 +242,6 @@ export class SchemaViewerComponent implements OnInit {
     };
   });
 
-  /**
-   * Liste des entités filtrées par le domaine et la recherche
-   */
   public readonly filteredEntities: Signal<IREntity[]> = computed(() => {
     let entities = Object.values(this.modelData().entities || {});
     const domain = this.selectedDomain();
@@ -308,9 +263,6 @@ export class SchemaViewerComponent implements OnInit {
     });
   });
 
-  /**
-   * Statistiques globales du modèle
-   */
   public readonly modelStats = computed(() => {
     const model = this.modelData();
     const entities = Object.values(model.entities);
@@ -332,25 +284,18 @@ export class SchemaViewerComponent implements OnInit {
     };
   });
 
-  /**
-   * Résout une entité de façon robuste quel que soit le format de référence (nom, nom de table, casse, préfixe)
-   */
   public resolveEntity(ref: string | null | undefined): IREntity | null {
     if (!ref) return null;
     const entities = this.modelData().entities || {};
-    // 1. Clé exacte dans le dictionnaire
     if (entities[ref]) return entities[ref];
 
     const clean = ref.trim().toLowerCase();
-    // 2. Correspondance insensible à la casse sur name
     for (const e of Object.values(entities)) {
       if (e.name && e.name.toLowerCase() === clean) return e;
     }
-    // 3. Correspondance insensible à la casse sur tableName
     for (const e of Object.values(entities)) {
       if (e.tableName && e.tableName.toLowerCase() === clean) return e;
     }
-    // 4. Correspondance sans préfixe technique usuel (s3000l:, sbd_, tbl_, rel_)
     const stripped = clean.replace(/^(s3000l:|sbd_|tbl_|rel_)/, '');
     for (const e of Object.values(entities)) {
       const eNameClean = (e.name || '').toLowerCase().replace(/^(s3000l:|sbd_|tbl_|rel_)/, '');
@@ -360,22 +305,15 @@ export class SchemaViewerComponent implements OnInit {
     return null;
   }
 
-  /**
-   * Calcule la hauteur réelle d'une carte d'entité sur le canvas (en px)
-   */
   public computeCardHeight(entity: IREntity): number {
     const headerHeight = 46;
     const footerHeight = entity.documentation ? 26 : 0;
     const colsCount = entity.columns ? entity.columns.length : 0;
-    // Les colonnes défilent au-delà de 12 colonnes (max-h-[340px])
     const visibleCols = Math.min(colsCount, 12);
     const colsHeight = visibleCols * 28;
     return headerHeight + colsHeight + footerHeight;
   }
 
-  /**
-   * Récupère la position d'une entité en garantissant la résolution
-   */
   public getEntityPos(entityName: string): EntityPosition | null {
     const positions = this.entityPositions();
     if (positions[entityName]) return positions[entityName];
@@ -384,10 +322,6 @@ export class SchemaViewerComponent implements OnInit {
     return null;
   }
 
-  /**
-   * Calcule avec exactitude géométrique les points d'ancrage sur le périmètre des cartes
-   * Garantit que la ligne touche TOUJOURS la bordure de chaque carte sans flotter dans le vide
-   */
   public computeAnchors(
     sourcePos: EntityPosition,
     sourceHeight: number,
@@ -408,12 +342,9 @@ export class SchemaViewerComponent implements OnInit {
     const headerHeight = 46;
     const colHeight = 28;
 
-    // Y spécifique de la colonne source
     const rawColY = sourcePos.y + headerHeight + Math.min(sourceColIdx, 11) * colHeight + colHeight / 2;
-    // Clamping strict à l'intérieur de la hauteur de la carte source
     const clampedColY = Math.max(sourcePos.y + 22, Math.min(sourcePos.y + sourceHeight - 14, rawColY));
 
-    // Y cible (niveau de la clé primaire id)
     const targetPkY = Math.max(targetPos.y + 22, Math.min(targetPos.y + targetHeight - 14, targetPos.y + headerHeight + 14));
 
     let startX: number;
@@ -423,53 +354,47 @@ export class SchemaViewerComponent implements OnInit {
     let direction: 'left-to-right' | 'right-to-left';
     let path: string;
 
-    // 1. Cible à droite (espace horizontal suffisant)
     if (targetPos.x >= sourcePos.x + cardWidth + 30) {
       direction = 'left-to-right';
-      startX = sourcePos.x + cardWidth; // Bord droit strict de la table source
+      startX = sourcePos.x + cardWidth;
       startY = clampedColY;
-      endX = targetPos.x;               // Bord gauche strict de la table cible
+      endX = targetPos.x;
       endY = targetPkY;
 
       const dx = Math.max((endX - startX) * 0.45, 30);
       path = `M ${startX} ${startY} C ${startX + dx} ${startY}, ${endX - dx} ${endY}, ${endX} ${endY}`;
     }
-    // 2. Cible à gauche (espace horizontal suffisant)
     else if (targetPos.x + cardWidth + 30 <= sourcePos.x) {
       direction = 'right-to-left';
-      startX = sourcePos.x;             // Bord gauche strict de la table source
+      startX = sourcePos.x;
       startY = clampedColY;
-      endX = targetPos.x + cardWidth;   // Bord droit strict de la table cible
+      endX = targetPos.x + cardWidth;
       endY = targetPkY;
 
       const dx = Math.max((startX - endX) * 0.45, 30);
       path = `M ${startX} ${startY} C ${startX - dx} ${startY}, ${endX + dx} ${endY}, ${endX} ${endY}`;
     }
-    // 3. Superposition horizontale : cartes l'une au-dessus de l'autre
     else {
-      // Cible en-dessous
       if (targetPos.y >= sourcePos.y + sourceHeight) {
         direction = 'left-to-right';
         startX = sourcePos.x + cardWidth * 0.5;
-        startY = sourcePos.y + sourceHeight; // Bord inférieur strict de la source
+        startY = sourcePos.y + sourceHeight;
         endX = targetPos.x + cardWidth * 0.5;
-        endY = targetPos.y;                  // Bord supérieur strict de la cible
+        endY = targetPos.y;
 
         const dy = Math.max((endY - startY) * 0.45, 30);
         path = `M ${startX} ${startY} C ${startX} ${startY + dy}, ${endX} ${endY - dy}, ${endX} ${endY}`;
       }
-      // Cible au-dessus
       else if (targetPos.y + targetHeight <= sourcePos.y) {
         direction = 'right-to-left';
         startX = sourcePos.x + cardWidth * 0.5;
-        startY = sourcePos.y;                // Bord supérieur strict de la source
+        startY = sourcePos.y;
         endX = targetPos.x + cardWidth * 0.5;
-        endY = targetPos.y + targetHeight;   // Bord inférieur strict de la cible
+        endY = targetPos.y + targetHeight;
 
         const dy = Math.max((startY - endY) * 0.45, 30);
         path = `M ${startX} ${startY} C ${startX} ${startY - dy}, ${endX} ${endY + dy}, ${endX} ${endY}`;
       }
-      // Cartes proches ou en diagonale serrée
       else {
         if (targetPos.x >= sourcePos.x) {
           direction = 'left-to-right';
@@ -497,14 +422,10 @@ export class SchemaViewerComponent implements OnInit {
     return { startX, startY, endX, endY, path, midX, midY, direction };
   }
 
-  /**
-   * Câbles de relations SVG calculés dynamiquement entre les tables
-   */
   public readonly relationshipWires: Signal<RelationshipWire[]> = computed(() => {
     const model = this.modelData();
     const wires: RelationshipWire[] = [];
 
-    // 1. Clés étrangères directes (1:N ou 1:1)
     for (const [entityName, entity] of Object.entries(model.entities || {})) {
       const sourcePos = this.getEntityPos(entityName);
       if (!sourcePos) continue;
@@ -535,7 +456,6 @@ export class SchemaViewerComponent implements OnInit {
       });
     }
 
-    // 2. Tables de jonction N:M
     for (const [joinName, join] of Object.entries(model.joinTables || {})) {
       const leftEntity = this.resolveEntity(join.leftEntity);
       const rightEntity = this.resolveEntity(join.rightEntity);
@@ -564,9 +484,6 @@ export class SchemaViewerComponent implements OnInit {
     return wires;
   });
 
-  /**
-   * Câbles visibles sur le canvas (filtrés par le mode focus pour une clarté absolue)
-   */
   public readonly visibleWires: Signal<RelationshipWire[]> = computed(() => {
     const all = this.relationshipWires();
     const active = this.hoveredEntity() || this.selectedEntity()?.name;
@@ -576,25 +493,19 @@ export class SchemaViewerComponent implements OnInit {
       return all;
     }
 
-    // En mode focus, si une table est active, on n'affiche que ses relations directes
     if (active) {
       return all.filter(w => w.sourceEntity === active || w.targetEntity === active);
     }
 
-    // Si aucune table n'est sélectionnée en mode focus, on affiche un sous-ensemble léger
     return all.slice(0, 35);
   });
 
-  /**
-   * Relations détaillées de l'entité sélectionnée pour l'inspecteur
-   */
   public readonly selectedEntityRelations = computed(() => {
     const selected = this.selectedEntity();
     if (!selected) return null;
     const model = this.modelData();
     const entityName = selected.name;
 
-    // 1. Relations sortantes (tables pointées par cette entité via FK)
     const outgoing: { column: string; targetEntity: string; targetTable?: string; doc?: string | null }[] = [];
     selected.columns.forEach(col => {
       if (col.isForeignKey && col.referencesEntity) {
@@ -607,7 +518,6 @@ export class SchemaViewerComponent implements OnInit {
       }
     });
 
-    // 2. Relations entrantes (tables qui pointent vers cette entité)
     const incoming: { sourceEntity: string; sourceTable: string; column: string; doc?: string | null }[] = [];
     Object.values(model.entities).forEach(other => {
       if (other.name === entityName) return;
@@ -623,7 +533,6 @@ export class SchemaViewerComponent implements OnInit {
       });
     });
 
-    // 3. Tables de jonction N:M
     const joins: IRJoinTable[] = [];
     Object.values(model.joinTables || {}).forEach(j => {
       if (j.leftEntity === entityName || j.rightEntity === entityName) {
@@ -639,9 +548,6 @@ export class SchemaViewerComponent implements OnInit {
     };
   });
 
-  /**
-   * Colonnes filtrées dans le panneau d'inspection
-   */
   public readonly filteredInspectorColumns: Signal<IRColumn[]> = computed(() => {
     const entity = this.selectedEntity();
     if (!entity) return [];
@@ -655,9 +561,6 @@ export class SchemaViewerComponent implements OnInit {
     );
   });
 
-  /**
-   * Met à jour la position d'une table lors d'un déplacement à la souris
-   */
   public onDragEnded(event: CdkDragEnd, entityName: string): void {
     const current = this.entityPositions();
     const prevPos = current[entityName] || { x: 0, y: 0 };
@@ -675,9 +578,6 @@ export class SchemaViewerComponent implements OnInit {
     event.source.reset();
   }
 
-  /**
-   * Vérifie si un câble est connecté à l'entité active
-   */
   public isWireHighlighted(wire: RelationshipWire): boolean {
     const selected = this.selectedEntity()?.name;
     const hovered = this.hoveredEntity();
@@ -686,9 +586,6 @@ export class SchemaViewerComponent implements OnInit {
     return wire.sourceEntity === active || wire.targetEntity === active;
   }
 
-  /**
-   * Détermine le statut visuel d'une relation (sortante, entrante, survolée)
-   */
   public getWireRole(wire: RelationshipWire): 'outgoing' | 'incoming' | 'hovered' | 'inactive' {
     if (this.hoveredWire()?.id === wire.id) return 'hovered';
     const active = this.hoveredEntity() || this.selectedEntity()?.name;
@@ -698,9 +595,6 @@ export class SchemaViewerComponent implements OnInit {
     return 'inactive';
   }
 
-  /**
-   * Détermine la relation d'une table vis-à-vis de la table active
-   */
   public getEntityRelationshipStatus(entityName: string): 'selected' | 'target_fk' | 'source_fk' | 'none' {
     const active = this.hoveredEntity() || this.selectedEntity()?.name;
     if (!active) return 'none';
@@ -716,9 +610,6 @@ export class SchemaViewerComponent implements OnInit {
     return 'none';
   }
 
-  /**
-   * Centre et fait défiler la vue vers une entité cible
-   */
   public focusAndScrollToEntity(entityName: string): void {
     const pos = this.entityPositions()[entityName];
     const entity = this.modelData().entities[entityName];
@@ -738,32 +629,20 @@ export class SchemaViewerComponent implements OnInit {
     }
   }
 
-  /**
-   * Bascule le mode Focus des relations
-   */
   public toggleFocusMode(): void {
     this.focusMode.update(v => !v);
   }
 
-  /**
-   * Touche Échap pour désélectionner
-   */
   @HostListener('document:keydown.escape')
   public onEscapeKey(): void {
     this.selectedEntity.set(null);
     this.hoveredWire.set(null);
   }
 
-  /**
-   * Sélectionne une entité
-   */
   public selectEntity(entity: IREntity): void {
     this.selectedEntity.set(entity);
   }
 
-  /**
-   * Génère le code SQL DDL complet pour toutes les entités
-   */
   public readonly generatedFullSqlDdl: Signal<string> = computed(() => {
     const model = this.modelData();
     const lines: string[] = [];
@@ -773,7 +652,6 @@ export class SchemaViewerComponent implements OnInit {
     lines.push(`-- Généré automatiquement depuis IRModelJSON`);
     lines.push(`-- ==========================================================\n`);
 
-    // 1. Énumérations
     lines.push(`-- 1. ÉNUMÉRATIONS POSTGRESQL / SQL`);
     for (const [enumName, enumDef] of Object.entries(model.enums || {})) {
       const vals = enumDef.values.map(v => `'${v}'`).join(', ');
@@ -781,7 +659,6 @@ export class SchemaViewerComponent implements OnInit {
     }
     lines.push('');
 
-    // 2. Tables d'entités
     lines.push(`-- 2. TABLES DES ENTITÉS`);
     for (const entity of Object.values(model.entities)) {
       lines.push(`CREATE TABLE ${entity.tableName} (`);
@@ -800,7 +677,6 @@ export class SchemaViewerComponent implements OnInit {
         colDefs.push(def);
       }
 
-      // Clés étrangères
       for (const col of entity.columns) {
         if (col.isForeignKey && col.referencesEntity && model.entities[col.referencesEntity]) {
           const targetTable = model.entities[col.referencesEntity].tableName;
@@ -812,7 +688,6 @@ export class SchemaViewerComponent implements OnInit {
       lines.push(`);\n`);
     }
 
-    // 3. Tables de jonction N:M
     lines.push(`-- 3. TABLES DE JONCTION N:M`);
     for (const join of Object.values(model.joinTables || {})) {
       const leftTable = model.entities[join.leftEntity]?.tableName || join.leftEntity;
@@ -829,9 +704,6 @@ export class SchemaViewerComponent implements OnInit {
     return lines.join('\n');
   });
 
-  /**
-   * Génère le DDL SQL pour l'entité sélectionnée
-   */
   public getEntitySqlDdl(entity: IREntity): string {
     const lines: string[] = [];
     lines.push(`CREATE TABLE ${entity.tableName} (`);
@@ -855,9 +727,6 @@ export class SchemaViewerComponent implements OnInit {
     return lines.join('\n');
   }
 
-  /**
-   * Retourne la couleur Tailwind du type SQL
-   */
   public getSqlTypeBadgeClasses(sqlType: string): string {
     const upper = (sqlType || '').toUpperCase();
     if (upper.includes('UUID') || upper.includes('ID')) {
@@ -878,37 +747,22 @@ export class SchemaViewerComponent implements OnInit {
     return 'bg-slate-50 text-slate-700 border-slate-200';
   }
 
-  /**
-   * Zoom avant
-   */
   public zoomIn(): void {
     this.zoomLevel.update(z => Math.min(1.8, +(z + 0.15).toFixed(2)));
   }
 
-  /**
-   * Zoom arrière
-   */
   public zoomOut(): void {
     this.zoomLevel.update(z => Math.max(0.4, +(z - 0.15).toFixed(2)));
   }
 
-  /**
-   * Réinitialise le zoom
-   */
   public resetZoom(): void {
     this.zoomLevel.set(1);
   }
 
-  /**
-   * Réorganise automatiquement la disposition des tables
-   */
   public autoLayout(): void {
     this.initializeEntityPositions(Object.keys(this.modelData().entities));
   }
 
-  /**
-   * Aperçu optimisé du JSON pour éviter de figer le DOM sur 98 000 lignes
-   */
   public readonly jsonPreviewData = computed(() => {
     const full = JSON.stringify(this.modelData(), null, 2);
     const lines = full.split('\n');
@@ -919,25 +773,16 @@ export class SchemaViewerComponent implements OnInit {
     return { preview, totalLines };
   });
 
-  /**
-   * Copier le JSON complet dans le presse-papier
-   */
   public copyJsonToClipboard(): void {
     this.copyToClipboard(JSON.stringify(this.modelData(), null, 2));
   }
 
-  /**
-   * Copier le texte dans le presse-papier
-   */
   public copyToClipboard(text: string): void {
     navigator.clipboard?.writeText(text);
     this.isCopied.set(true);
     setTimeout(() => this.isCopied.set(false), 2000);
   }
 
-  /**
-   * Télécharger le schéma SQL sous forme de fichier .sql
-   */
   public downloadSqlFile(): void {
     const ddl = this.generatedFullSqlDdl();
     const blob = new Blob([ddl], { type: 'text/sql;charset=utf-8;' });
@@ -950,9 +795,6 @@ export class SchemaViewerComponent implements OnInit {
     document.body.removeChild(link);
   }
 
-  /**
-   * Télécharger le modèle JSON
-   */
   public downloadJsonModel(): void {
     const jsonStr = JSON.stringify(this.modelData(), null, 2);
     const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
@@ -965,18 +807,12 @@ export class SchemaViewerComponent implements OnInit {
     document.body.removeChild(link);
   }
 
-  /**
-   * Ouvre la modale d'importation JSON
-   */
   public openImportModal(): void {
     this.customJsonInput = JSON.stringify(this.modelData(), null, 2);
     this.importError.set(null);
     this.showImportModal.set(true);
   }
 
-  /**
-   * Charge un JSON utilisateur
-   */
   public applyCustomJson(): void {
     try {
       const parsed = JSON.parse(this.customJsonInput);
@@ -994,9 +830,6 @@ export class SchemaViewerComponent implements OnInit {
     }
   }
 
-  /**
-   * Réinitialise les données vers le mock complet
-   */
   public resetToMock(): void {
     this.modelData.set(MOCK_IR_MODEL_JSON);
     const names = Object.keys(MOCK_IR_MODEL_JSON.entities);

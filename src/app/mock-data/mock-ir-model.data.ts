@@ -1,20 +1,13 @@
-// ============================================================================
-// MOCK OFFICIEL DE TEST DE CHARGE S3000L ISSUE 2.0 (MODÈLE COMPLET COMPLET)
-// Représentation JSON-safe IRModelJSON (~98 000 lignes de spécification)
-// ============================================================================
 import { IRModelJSON } from '../models/ir-model';
 
 export const MOCK_IR_MODEL_JSON: IRModelJSON = {
   s3000lMode: true,
   s3000lDialect: '2.0',
 
-  // ==========================================================================
-  // 1. ENTITÉS PRINCIPALES (CLASSES DE DONNÉES S3000L ISSUE 2.0)
-  // ==========================================================================
   entities: {
     'ProductBreakdownStructure': {
       name: 'ProductBreakdownStructure',
-      tableName: 'sbd_pbs_item',
+      tableName: 'pbs_item',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine PBS - Classe ProductBreakdownStructure',
@@ -854,7 +847,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'BreakdownElement': {
       name: 'BreakdownElement',
-      tableName: 'sbd_breakdown_element',
+      tableName: 'breakdown_element',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine PBS - Classe BreakdownElement',
@@ -885,7 +878,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'productbreakdownstructureId',
-          columnName: 'sbd_pbs_item_id',
+          columnName: 'pbs_item_id',
           xmlName: 'productbreakdownstructureRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -1646,7 +1639,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_pbs_item_id',
+          parentColumn: 'pbs_item_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -1656,7 +1649,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'HardwareItem': {
       name: 'HardwareItem',
-      tableName: 'sbd_hardware_item',
+      tableName: 'hardware_item',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine PBS - Classe HardwareItem',
@@ -1687,7 +1680,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'breakdownelementId',
-          columnName: 'sbd_breakdown_element_id',
+          columnName: 'breakdown_element_id',
           xmlName: 'breakdownelementRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -2517,7 +2510,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_breakdown_element_id',
+          parentColumn: 'breakdown_element_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -2527,7 +2520,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'SoftwareItem': {
       name: 'SoftwareItem',
-      tableName: 'sbd_software_item',
+      tableName: 'software_item',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine PBS - Classe SoftwareItem',
@@ -2558,7 +2551,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'hardwareitemId',
-          columnName: 'sbd_hardware_item_id',
+          columnName: 'hardware_item_id',
           xmlName: 'hardwareitemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -3273,7 +3266,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_hardware_item_id',
+          parentColumn: 'hardware_item_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -3283,7 +3276,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'FunctionalItem': {
       name: 'FunctionalItem',
-      tableName: 'sbd_functional_item',
+      tableName: 'functional_item',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine PBS - Classe FunctionalItem',
@@ -3314,7 +3307,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'softwareitemId',
-          columnName: 'sbd_software_item_id',
+          columnName: 'software_item_id',
           xmlName: 'softwareitemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -4029,7 +4022,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_software_item_id',
+          parentColumn: 'software_item_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -4039,7 +4032,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'PhysicalItem': {
       name: 'PhysicalItem',
-      tableName: 'sbd_physical_item',
+      tableName: 'physical_item',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine PBS - Classe PhysicalItem',
@@ -4070,7 +4063,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'functionalitemId',
-          columnName: 'sbd_functional_item_id',
+          columnName: 'functional_item_id',
           xmlName: 'functionalitemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -4831,7 +4824,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_functional_item_id',
+          parentColumn: 'functional_item_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -4841,7 +4834,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'StructuralItem': {
       name: 'StructuralItem',
-      tableName: 'sbd_structural_item',
+      tableName: 'structural_item',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine PBS - Classe StructuralItem',
@@ -4872,7 +4865,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'physicalitemId',
-          columnName: 'sbd_physical_item_id',
+          columnName: 'physical_item_id',
           xmlName: 'physicalitemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -5633,7 +5626,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_physical_item_id',
+          parentColumn: 'physical_item_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -5643,7 +5636,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'Zone': {
       name: 'Zone',
-      tableName: 'sbd_zone_item',
+      tableName: 'zone_item',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine PBS - Classe Zone',
@@ -5674,7 +5667,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'structuralitemId',
-          columnName: 'sbd_structural_item_id',
+          columnName: 'structural_item_id',
           xmlName: 'structuralitemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -6343,7 +6336,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_structural_item_id',
+          parentColumn: 'structural_item_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -6353,7 +6346,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'AccessPoint': {
       name: 'AccessPoint',
-      tableName: 'sbd_access_point',
+      tableName: 'access_point',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine PBS - Classe AccessPoint',
@@ -6384,7 +6377,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'zoneId',
-          columnName: 'sbd_zone_item_id',
+          columnName: 'zone_item_id',
           xmlName: 'zoneRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -7053,7 +7046,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_zone_item_id',
+          parentColumn: 'zone_item_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -7063,7 +7056,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'CircuitBreaker': {
       name: 'CircuitBreaker',
-      tableName: 'sbd_circuit_breaker',
+      tableName: 'circuit_breaker',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine PBS - Classe CircuitBreaker',
@@ -7094,7 +7087,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'accesspointId',
-          columnName: 'sbd_access_point_id',
+          columnName: 'access_point_id',
           xmlName: 'accesspointRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -7763,7 +7756,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_access_point_id',
+          parentColumn: 'access_point_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -7773,7 +7766,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'ConnectorItem': {
       name: 'ConnectorItem',
-      tableName: 'sbd_connector_item',
+      tableName: 'connector_item',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine PBS - Classe ConnectorItem',
@@ -7804,7 +7797,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'circuitbreakerId',
-          columnName: 'sbd_circuit_breaker_id',
+          columnName: 'circuit_breaker_id',
           xmlName: 'circuitbreakerRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -8473,7 +8466,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_circuit_breaker_id',
+          parentColumn: 'circuit_breaker_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -8483,7 +8476,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'WireHarness': {
       name: 'WireHarness',
-      tableName: 'sbd_wire_harness',
+      tableName: 'wire_harness',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine PBS - Classe WireHarness',
@@ -8514,7 +8507,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'connectoritemId',
-          columnName: 'sbd_connector_item_id',
+          columnName: 'connector_item_id',
           xmlName: 'connectoritemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -9183,7 +9176,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_connector_item_id',
+          parentColumn: 'connector_item_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -9193,7 +9186,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'MaintenanceTask': {
       name: 'MaintenanceTask',
-      tableName: 'sbd_maint_task',
+      tableName: 'maint_task',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe MaintenanceTask',
@@ -9224,7 +9217,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'wireharnessId',
-          columnName: 'sbd_wire_harness_id',
+          columnName: 'wire_harness_id',
           xmlName: 'wireharnessRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -10054,7 +10047,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_wire_harness_id',
+          parentColumn: 'wire_harness_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -10064,7 +10057,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'TaskStep': {
       name: 'TaskStep',
-      tableName: 'sbd_task_step',
+      tableName: 'task_step',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe TaskStep',
@@ -10095,7 +10088,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'maintenancetaskId',
-          columnName: 'sbd_maint_task_id',
+          columnName: 'maint_task_id',
           xmlName: 'maintenancetaskRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -10856,7 +10849,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_maint_task_id',
+          parentColumn: 'maint_task_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -10866,7 +10859,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'TaskWarningCautionNote': {
       name: 'TaskWarningCautionNote',
-      tableName: 'sbd_task_wcn',
+      tableName: 'task_wcn',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe TaskWarningCautionNote',
@@ -10897,7 +10890,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'taskstepId',
-          columnName: 'sbd_task_step_id',
+          columnName: 'task_step_id',
           xmlName: 'taskstepRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -11520,7 +11513,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_task_step_id',
+          parentColumn: 'task_step_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -11530,7 +11523,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'MaintenanceInterval': {
       name: 'MaintenanceInterval',
-      tableName: 'sbd_maint_interval',
+      tableName: 'maint_interval',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe MaintenanceInterval',
@@ -11561,7 +11554,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'taskwarningcautionnoteId',
-          columnName: 'sbd_task_wcn_id',
+          columnName: 'task_wcn_id',
           xmlName: 'taskwarningcautionnoteRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -12276,7 +12269,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_task_wcn_id',
+          parentColumn: 'task_wcn_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -12286,7 +12279,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'TaskThreshold': {
       name: 'TaskThreshold',
-      tableName: 'sbd_task_threshold',
+      tableName: 'task_threshold',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe TaskThreshold',
@@ -12317,7 +12310,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'maintenanceintervalId',
-          columnName: 'sbd_maint_interval_id',
+          columnName: 'maint_interval_id',
           xmlName: 'maintenanceintervalRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -12986,7 +12979,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_maint_interval_id',
+          parentColumn: 'maint_interval_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -12996,7 +12989,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'TaskLimit': {
       name: 'TaskLimit',
-      tableName: 'sbd_task_limit',
+      tableName: 'task_limit',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe TaskLimit',
@@ -13027,7 +13020,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'taskthresholdId',
-          columnName: 'sbd_task_threshold_id',
+          columnName: 'task_threshold_id',
           xmlName: 'taskthresholdRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -13696,7 +13689,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_task_threshold_id',
+          parentColumn: 'task_threshold_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -13706,7 +13699,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'SamplingRequirement': {
       name: 'SamplingRequirement',
-      tableName: 'sbd_sampling_req',
+      tableName: 'sampling_req',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe SamplingRequirement',
@@ -13737,7 +13730,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'tasklimitId',
-          columnName: 'sbd_task_limit_id',
+          columnName: 'task_limit_id',
           xmlName: 'tasklimitRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -14406,7 +14399,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_task_limit_id',
+          parentColumn: 'task_limit_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -14416,7 +14409,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'ScheduledTask': {
       name: 'ScheduledTask',
-      tableName: 'sbd_scheduled_task',
+      tableName: 'scheduled_task',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe ScheduledTask',
@@ -14447,7 +14440,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'samplingrequirementId',
-          columnName: 'sbd_sampling_req_id',
+          columnName: 'sampling_req_id',
           xmlName: 'samplingrequirementRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -15254,7 +15247,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_sampling_req_id',
+          parentColumn: 'sampling_req_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -15264,7 +15257,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'CorrectiveTask': {
       name: 'CorrectiveTask',
-      tableName: 'sbd_corrective_task',
+      tableName: 'corrective_task',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe CorrectiveTask',
@@ -15295,7 +15288,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'scheduledtaskId',
-          columnName: 'sbd_scheduled_task_id',
+          columnName: 'scheduled_task_id',
           xmlName: 'scheduledtaskRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -16102,7 +16095,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_scheduled_task_id',
+          parentColumn: 'scheduled_task_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -16112,7 +16105,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'PreventiveTask': {
       name: 'PreventiveTask',
-      tableName: 'sbd_preventive_task',
+      tableName: 'preventive_task',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe PreventiveTask',
@@ -16143,7 +16136,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'correctivetaskId',
-          columnName: 'sbd_corrective_task_id',
+          columnName: 'corrective_task_id',
           xmlName: 'correctivetaskRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -16950,7 +16943,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_corrective_task_id',
+          parentColumn: 'corrective_task_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -16960,7 +16953,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'InspectionTask': {
       name: 'InspectionTask',
-      tableName: 'sbd_inspection_task',
+      tableName: 'inspection_task',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe InspectionTask',
@@ -16991,7 +16984,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'preventivetaskId',
-          columnName: 'sbd_preventive_task_id',
+          columnName: 'preventive_task_id',
           xmlName: 'preventivetaskRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -17752,7 +17745,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_preventive_task_id',
+          parentColumn: 'preventive_task_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -17762,7 +17755,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'CalibrationTask': {
       name: 'CalibrationTask',
-      tableName: 'sbd_calibration_task',
+      tableName: 'calibration_task',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe CalibrationTask',
@@ -17793,7 +17786,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'inspectiontaskId',
-          columnName: 'sbd_inspection_task_id',
+          columnName: 'inspection_task_id',
           xmlName: 'inspectiontaskRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -18554,7 +18547,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_inspection_task_id',
+          parentColumn: 'inspection_task_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -18564,7 +18557,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'LubricationTask': {
       name: 'LubricationTask',
-      tableName: 'sbd_lubrication_task',
+      tableName: 'lubrication_task',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe LubricationTask',
@@ -18595,7 +18588,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'calibrationtaskId',
-          columnName: 'sbd_calibration_task_id',
+          columnName: 'calibration_task_id',
           xmlName: 'calibrationtaskRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -19310,7 +19303,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_calibration_task_id',
+          parentColumn: 'calibration_task_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -19320,7 +19313,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'FunctionalTestTask': {
       name: 'FunctionalTestTask',
-      tableName: 'sbd_functional_test',
+      tableName: 'functional_test',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine MTA - Classe FunctionalTestTask',
@@ -19351,7 +19344,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'lubricationtaskId',
-          columnName: 'sbd_lubrication_task_id',
+          columnName: 'lubrication_task_id',
           xmlName: 'lubricationtaskRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -20112,7 +20105,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_lubrication_task_id',
+          parentColumn: 'lubrication_task_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -20122,7 +20115,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'FailureModeEffect': {
       name: 'FailureModeEffect',
-      tableName: 'sbd_fmeca_record',
+      tableName: 'fmeca_record',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine FMECA - Classe FailureModeEffect',
@@ -20153,7 +20146,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'functionaltesttaskId',
-          columnName: 'sbd_functional_test_id',
+          columnName: 'functional_test_id',
           xmlName: 'functionaltesttaskRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -20983,7 +20976,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_functional_test_id',
+          parentColumn: 'functional_test_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -20993,7 +20986,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'FailureCause': {
       name: 'FailureCause',
-      tableName: 'sbd_failure_cause',
+      tableName: 'failure_cause',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine FMECA - Classe FailureCause',
@@ -21024,7 +21017,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'failuremodeeffectId',
-          columnName: 'sbd_fmeca_record_id',
+          columnName: 'fmeca_record_id',
           xmlName: 'failuremodeeffectRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -21785,7 +21778,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_fmeca_record_id',
+          parentColumn: 'fmeca_record_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -21795,7 +21788,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'FailureMechanism': {
       name: 'FailureMechanism',
-      tableName: 'sbd_failure_mechanism',
+      tableName: 'failure_mechanism',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine FMECA - Classe FailureMechanism',
@@ -21826,7 +21819,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'failurecauseId',
-          columnName: 'sbd_failure_cause_id',
+          columnName: 'failure_cause_id',
           xmlName: 'failurecauseRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -22541,7 +22534,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_failure_cause_id',
+          parentColumn: 'failure_cause_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -22551,7 +22544,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'FailureEffectLocal': {
       name: 'FailureEffectLocal',
-      tableName: 'sbd_effect_local',
+      tableName: 'effect_local',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine FMECA - Classe FailureEffectLocal',
@@ -22582,7 +22575,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'failuremechanismId',
-          columnName: 'sbd_failure_mechanism_id',
+          columnName: 'failure_mechanism_id',
           xmlName: 'failuremechanismRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -23251,7 +23244,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_failure_mechanism_id',
+          parentColumn: 'failure_mechanism_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -23261,7 +23254,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'FailureEffectNextHigher': {
       name: 'FailureEffectNextHigher',
-      tableName: 'sbd_effect_next_higher',
+      tableName: 'effect_next_higher',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine FMECA - Classe FailureEffectNextHigher',
@@ -23292,7 +23285,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'failureeffectlocalId',
-          columnName: 'sbd_effect_local_id',
+          columnName: 'effect_local_id',
           xmlName: 'failureeffectlocalRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -23961,7 +23954,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_effect_local_id',
+          parentColumn: 'effect_local_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -23971,7 +23964,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'FailureEffectEnd': {
       name: 'FailureEffectEnd',
-      tableName: 'sbd_effect_end',
+      tableName: 'effect_end',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine FMECA - Classe FailureEffectEnd',
@@ -24002,7 +23995,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'failureeffectnexthigherId',
-          columnName: 'sbd_effect_next_higher_id',
+          columnName: 'effect_next_higher_id',
           xmlName: 'failureeffectnexthigherRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -24671,7 +24664,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_effect_next_higher_id',
+          parentColumn: 'effect_next_higher_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -24681,7 +24674,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'DetectionMethod': {
       name: 'DetectionMethod',
-      tableName: 'sbd_detection_method',
+      tableName: 'detection_method',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine FMECA - Classe DetectionMethod',
@@ -24712,7 +24705,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'failureeffectendId',
-          columnName: 'sbd_effect_end_id',
+          columnName: 'effect_end_id',
           xmlName: 'failureeffectendRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -25381,7 +25374,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_effect_end_id',
+          parentColumn: 'effect_end_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -25391,7 +25384,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'CompensatingProvision': {
       name: 'CompensatingProvision',
-      tableName: 'sbd_compensating_prov',
+      tableName: 'compensating_prov',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine FMECA - Classe CompensatingProvision',
@@ -25422,7 +25415,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'detectionmethodId',
-          columnName: 'sbd_detection_method_id',
+          columnName: 'detection_method_id',
           xmlName: 'detectionmethodRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -26091,7 +26084,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_detection_method_id',
+          parentColumn: 'detection_method_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -26101,7 +26094,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'CriticalityMatrix': {
       name: 'CriticalityMatrix',
-      tableName: 'sbd_criticality_matrix',
+      tableName: 'criticality_matrix',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine FMECA - Classe CriticalityMatrix',
@@ -26132,7 +26125,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'compensatingprovisionId',
-          columnName: 'sbd_compensating_prov_id',
+          columnName: 'compensating_prov_id',
           xmlName: 'compensatingprovisionRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -26847,7 +26840,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_compensating_prov_id',
+          parentColumn: 'compensating_prov_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -26857,7 +26850,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'SafetyHazardAssessment': {
       name: 'SafetyHazardAssessment',
-      tableName: 'sbd_safety_hazard',
+      tableName: 'safety_hazard',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine FMECA - Classe SafetyHazardAssessment',
@@ -26888,7 +26881,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'criticalitymatrixId',
-          columnName: 'sbd_criticality_matrix_id',
+          columnName: 'criticality_matrix_id',
           xmlName: 'criticalitymatrixRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -27695,7 +27688,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_criticality_matrix_id',
+          parentColumn: 'criticality_matrix_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -27705,7 +27698,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'ReliabilityPrediction': {
       name: 'ReliabilityPrediction',
-      tableName: 'sbd_reliability_pred',
+      tableName: 'reliability_pred',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine FMECA - Classe ReliabilityPrediction',
@@ -27736,7 +27729,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'safetyhazardassessmentId',
-          columnName: 'sbd_safety_hazard_id',
+          columnName: 'safety_hazard_id',
           xmlName: 'safetyhazardassessmentRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -28497,7 +28490,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_safety_hazard_id',
+          parentColumn: 'safety_hazard_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -28507,7 +28500,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'LevelOfRepair': {
       name: 'LevelOfRepair',
-      tableName: 'sbd_lora_analysis',
+      tableName: 'lora_analysis',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine LORA - Classe LevelOfRepair',
@@ -28538,7 +28531,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'reliabilitypredictionId',
-          columnName: 'sbd_reliability_pred_id',
+          columnName: 'reliability_pred_id',
           xmlName: 'reliabilitypredictionRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -29368,7 +29361,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_reliability_pred_id',
+          parentColumn: 'reliability_pred_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -29378,7 +29371,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'EconomicAnalysis': {
       name: 'EconomicAnalysis',
-      tableName: 'sbd_lora_economic',
+      tableName: 'lora_economic',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine LORA - Classe EconomicAnalysis',
@@ -29409,7 +29402,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'levelofrepairId',
-          columnName: 'sbd_lora_analysis_id',
+          columnName: 'lora_analysis_id',
           xmlName: 'levelofrepairRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -30216,7 +30209,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_lora_analysis_id',
+          parentColumn: 'lora_analysis_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -30226,7 +30219,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'NonEconomicAnalysis': {
       name: 'NonEconomicAnalysis',
-      tableName: 'sbd_lora_noneconomic',
+      tableName: 'lora_noneconomic',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine LORA - Classe NonEconomicAnalysis',
@@ -30257,7 +30250,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'economicanalysisId',
-          columnName: 'sbd_lora_economic_id',
+          columnName: 'lora_economic_id',
           xmlName: 'economicanalysisRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -31018,7 +31011,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_lora_economic_id',
+          parentColumn: 'lora_economic_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -31028,7 +31021,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'MaintenanceLevelCandidate': {
       name: 'MaintenanceLevelCandidate',
-      tableName: 'sbd_lora_candidate',
+      tableName: 'lora_candidate',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine LORA - Classe MaintenanceLevelCandidate',
@@ -31059,7 +31052,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'noneconomicanalysisId',
-          columnName: 'sbd_lora_noneconomic_id',
+          columnName: 'lora_noneconomic_id',
           xmlName: 'noneconomicanalysisRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -31774,7 +31767,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_lora_noneconomic_id',
+          parentColumn: 'lora_noneconomic_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -31784,7 +31777,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'MaintenanceLocation': {
       name: 'MaintenanceLocation',
-      tableName: 'sbd_maint_location',
+      tableName: 'maint_location',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine LORA - Classe MaintenanceLocation',
@@ -31815,7 +31808,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'maintenancelevelcandidateId',
-          columnName: 'sbd_lora_candidate_id',
+          columnName: 'lora_candidate_id',
           xmlName: 'maintenancelevelcandidateRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -32530,7 +32523,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_lora_candidate_id',
+          parentColumn: 'lora_candidate_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -32540,7 +32533,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'FacilityRequirement': {
       name: 'FacilityRequirement',
-      tableName: 'sbd_facility_req',
+      tableName: 'facility_req',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine LORA - Classe FacilityRequirement',
@@ -32571,7 +32564,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'maintenancelocationId',
-          columnName: 'sbd_maint_location_id',
+          columnName: 'maint_location_id',
           xmlName: 'maintenancelocationRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -33286,7 +33279,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_maint_location_id',
+          parentColumn: 'maint_location_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -33296,7 +33289,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'SkillRequirement': {
       name: 'SkillRequirement',
-      tableName: 'sbd_skill_req',
+      tableName: 'skill_req',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine LORA - Classe SkillRequirement',
@@ -33327,7 +33320,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'facilityrequirementId',
-          columnName: 'sbd_facility_req_id',
+          columnName: 'facility_req_id',
           xmlName: 'facilityrequirementRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -34042,7 +34035,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_facility_req_id',
+          parentColumn: 'facility_req_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -34052,7 +34045,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'PersonnelRequirement': {
       name: 'PersonnelRequirement',
-      tableName: 'sbd_personnel_req',
+      tableName: 'personnel_req',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine LORA - Classe PersonnelRequirement',
@@ -34083,7 +34076,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'skillrequirementId',
-          columnName: 'sbd_skill_req_id',
+          columnName: 'skill_req_id',
           xmlName: 'skillrequirementRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -34798,7 +34791,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_skill_req_id',
+          parentColumn: 'skill_req_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -34808,7 +34801,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'TurnaroundTimeEvaluation': {
       name: 'TurnaroundTimeEvaluation',
-      tableName: 'sbd_turnaround_eval',
+      tableName: 'turnaround_eval',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine LORA - Classe TurnaroundTimeEvaluation',
@@ -34839,7 +34832,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'personnelrequirementId',
-          columnName: 'sbd_personnel_req_id',
+          columnName: 'personnel_req_id',
           xmlName: 'personnelrequirementRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -35554,7 +35547,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_personnel_req_id',
+          parentColumn: 'personnel_req_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -35564,7 +35557,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'SupportEquipment': {
       name: 'SupportEquipment',
-      tableName: 'sbd_support_equipment',
+      tableName: 'support_equipment',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine SUPPORT - Classe SupportEquipment',
@@ -35595,7 +35588,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'turnaroundtimeevaluationId',
-          columnName: 'sbd_turnaround_eval_id',
+          columnName: 'turnaround_eval_id',
           xmlName: 'turnaroundtimeevaluationRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -36425,7 +36418,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_turnaround_eval_id',
+          parentColumn: 'turnaround_eval_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -36435,7 +36428,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'SpecialTool': {
       name: 'SpecialTool',
-      tableName: 'sbd_special_tool',
+      tableName: 'special_tool',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine SUPPORT - Classe SpecialTool',
@@ -36466,7 +36459,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'supportequipmentId',
-          columnName: 'sbd_support_equipment_id',
+          columnName: 'support_equipment_id',
           xmlName: 'supportequipmentRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -37227,7 +37220,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_support_equipment_id',
+          parentColumn: 'support_equipment_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -37237,7 +37230,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'StandardTool': {
       name: 'StandardTool',
-      tableName: 'sbd_standard_tool',
+      tableName: 'standard_tool',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine SUPPORT - Classe StandardTool',
@@ -37268,7 +37261,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'specialtoolId',
-          columnName: 'sbd_special_tool_id',
+          columnName: 'special_tool_id',
           xmlName: 'specialtoolRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -37983,7 +37976,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_special_tool_id',
+          parentColumn: 'special_tool_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -37993,7 +37986,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'TestBench': {
       name: 'TestBench',
-      tableName: 'sbd_test_bench',
+      tableName: 'test_bench',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine SUPPORT - Classe TestBench',
@@ -38024,7 +38017,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'standardtoolId',
-          columnName: 'sbd_standard_tool_id',
+          columnName: 'standard_tool_id',
           xmlName: 'standardtoolRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -38831,7 +38824,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_standard_tool_id',
+          parentColumn: 'standard_tool_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -38841,7 +38834,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'CalibrationStandard': {
       name: 'CalibrationStandard',
-      tableName: 'sbd_calibration_std',
+      tableName: 'calibration_std',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine SUPPORT - Classe CalibrationStandard',
@@ -38872,7 +38865,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'testbenchId',
-          columnName: 'sbd_test_bench_id',
+          columnName: 'test_bench_id',
           xmlName: 'testbenchRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -39587,7 +39580,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_test_bench_id',
+          parentColumn: 'test_bench_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -39597,7 +39590,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'SupportEquipSoftware': {
       name: 'SupportEquipSoftware',
-      tableName: 'sbd_se_software',
+      tableName: 'se_software',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine SUPPORT - Classe SupportEquipSoftware',
@@ -39628,7 +39621,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'calibrationstandardId',
-          columnName: 'sbd_calibration_std_id',
+          columnName: 'calibration_std_id',
           xmlName: 'calibrationstandardRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -40343,7 +40336,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_calibration_std_id',
+          parentColumn: 'calibration_std_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -40353,7 +40346,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'Consumable': {
       name: 'Consumable',
-      tableName: 'sbd_consumable_item',
+      tableName: 'consumable_item',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine CONSUMABLE - Classe Consumable',
@@ -40384,7 +40377,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'supportequipsoftwareId',
-          columnName: 'sbd_se_software_id',
+          columnName: 'se_software_id',
           xmlName: 'supportequipsoftwareRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -41214,7 +41207,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_se_software_id',
+          parentColumn: 'se_software_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -41224,7 +41217,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'HazardousMaterial': {
       name: 'HazardousMaterial',
-      tableName: 'sbd_hazardous_mat',
+      tableName: 'hazardous_mat',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine CONSUMABLE - Classe HazardousMaterial',
@@ -41255,7 +41248,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'consumableId',
-          columnName: 'sbd_consumable_item_id',
+          columnName: 'consumable_item_id',
           xmlName: 'consumableRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -42016,7 +42009,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_consumable_item_id',
+          parentColumn: 'consumable_item_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -42026,7 +42019,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'StorageRequirement': {
       name: 'StorageRequirement',
-      tableName: 'sbd_storage_req',
+      tableName: 'storage_req',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine CONSUMABLE - Classe StorageRequirement',
@@ -42057,7 +42050,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'hazardousmaterialId',
-          columnName: 'sbd_hazardous_mat_id',
+          columnName: 'hazardous_mat_id',
           xmlName: 'hazardousmaterialRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -42772,7 +42765,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_hazardous_mat_id',
+          parentColumn: 'hazardous_mat_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -42782,7 +42775,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'ShelfLifeSpec': {
       name: 'ShelfLifeSpec',
-      tableName: 'sbd_shelf_life_spec',
+      tableName: 'shelf_life_spec',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine CONSUMABLE - Classe ShelfLifeSpec',
@@ -42813,7 +42806,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'storagerequirementId',
-          columnName: 'sbd_storage_req_id',
+          columnName: 'storage_req_id',
           xmlName: 'storagerequirementRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -43528,7 +43521,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_storage_req_id',
+          parentColumn: 'storage_req_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -43538,7 +43531,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'PackagingRequirement': {
       name: 'PackagingRequirement',
-      tableName: 'sbd_packaging_req',
+      tableName: 'packaging_req',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine CONSUMABLE - Classe PackagingRequirement',
@@ -43569,7 +43562,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'shelflifespecId',
-          columnName: 'sbd_shelf_life_spec_id',
+          columnName: 'shelf_life_spec_id',
           xmlName: 'shelflifespecRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -44284,7 +44277,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_shelf_life_spec_id',
+          parentColumn: 'shelf_life_spec_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -44294,7 +44287,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'DisposalInstruction': {
       name: 'DisposalInstruction',
-      tableName: 'sbd_disposal_inst',
+      tableName: 'disposal_inst',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine CONSUMABLE - Classe DisposalInstruction',
@@ -44325,7 +44318,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'packagingrequirementId',
-          columnName: 'sbd_packaging_req_id',
+          columnName: 'packaging_req_id',
           xmlName: 'packagingrequirementRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -45040,7 +45033,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_packaging_req_id',
+          parentColumn: 'packaging_req_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -45050,7 +45043,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'InitialProvisioningSpares': {
       name: 'InitialProvisioningSpares',
-      tableName: 'sbd_initial_spares',
+      tableName: 'initial_spares',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine CONSUMABLE - Classe InitialProvisioningSpares',
@@ -45081,7 +45074,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'disposalinstructionId',
-          columnName: 'sbd_disposal_inst_id',
+          columnName: 'disposal_inst_id',
           xmlName: 'disposalinstructionRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -45888,7 +45881,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_disposal_inst_id',
+          parentColumn: 'disposal_inst_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -45898,7 +45891,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'OperatingProfile': {
       name: 'OperatingProfile',
-      tableName: 'sbd_operating_profile',
+      tableName: 'operating_profile',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine OPS - Classe OperatingProfile',
@@ -45929,7 +45922,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'initialprovisioningsparesId',
-          columnName: 'sbd_initial_spares_id',
+          columnName: 'initial_spares_id',
           xmlName: 'initialprovisioningsparesRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -46690,7 +46683,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_initial_spares_id',
+          parentColumn: 'initial_spares_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -46700,7 +46693,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'MissionProfile': {
       name: 'MissionProfile',
-      tableName: 'sbd_mission_profile',
+      tableName: 'mission_profile',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine OPS - Classe MissionProfile',
@@ -46731,7 +46724,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'operatingprofileId',
-          columnName: 'sbd_operating_profile_id',
+          columnName: 'operating_profile_id',
           xmlName: 'operatingprofileRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -47492,7 +47485,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_operating_profile_id',
+          parentColumn: 'operating_profile_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -47502,7 +47495,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'EnvironmentCondition': {
       name: 'EnvironmentCondition',
-      tableName: 'sbd_env_condition',
+      tableName: 'env_condition',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine OPS - Classe EnvironmentCondition',
@@ -47533,7 +47526,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'missionprofileId',
-          columnName: 'sbd_mission_profile_id',
+          columnName: 'mission_profile_id',
           xmlName: 'missionprofileRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -48248,7 +48241,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_mission_profile_id',
+          parentColumn: 'mission_profile_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -48258,7 +48251,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'LogisticsDelayFactor': {
       name: 'LogisticsDelayFactor',
-      tableName: 'sbd_logistics_delay',
+      tableName: 'logistics_delay',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine OPS - Classe LogisticsDelayFactor',
@@ -48289,7 +48282,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'environmentconditionId',
-          columnName: 'sbd_env_condition_id',
+          columnName: 'env_condition_id',
           xmlName: 'environmentconditionRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -49004,7 +48997,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_env_condition_id',
+          parentColumn: 'env_condition_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -49014,7 +49007,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'TransportabilityReq': {
       name: 'TransportabilityReq',
-      tableName: 'sbd_transport_req',
+      tableName: 'transport_req',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine OPS - Classe TransportabilityReq',
@@ -49045,7 +49038,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'logisticsdelayfactorId',
-          columnName: 'sbd_logistics_delay_id',
+          columnName: 'logistics_delay_id',
           xmlName: 'logisticsdelayfactorRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -49760,7 +49753,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_logistics_delay_id',
+          parentColumn: 'logistics_delay_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -49770,7 +49763,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'Organization': {
       name: 'Organization',
-      tableName: 'sbd_organization',
+      tableName: 'organization',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ORG - Classe Organization',
@@ -49801,7 +49794,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'transportabilityreqId',
-          columnName: 'sbd_transport_req_id',
+          columnName: 'transport_req_id',
           xmlName: 'transportabilityreqRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -50631,7 +50624,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_transport_req_id',
+          parentColumn: 'transport_req_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -50641,7 +50634,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'ContractorSpec': {
       name: 'ContractorSpec',
-      tableName: 'sbd_contractor_spec',
+      tableName: 'contractor_spec',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ORG - Classe ContractorSpec',
@@ -50672,7 +50665,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'organizationId',
-          columnName: 'sbd_organization_id',
+          columnName: 'organization_id',
           xmlName: 'organizationRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -51387,7 +51380,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_organization_id',
+          parentColumn: 'organization_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -51397,7 +51390,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'OperatorProfile': {
       name: 'OperatorProfile',
-      tableName: 'sbd_operator_profile',
+      tableName: 'operator_profile',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ORG - Classe OperatorProfile',
@@ -51428,7 +51421,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'contractorspecId',
-          columnName: 'sbd_contractor_spec_id',
+          columnName: 'contractor_spec_id',
           xmlName: 'contractorspecRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -52143,7 +52136,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_contractor_spec_id',
+          parentColumn: 'contractor_spec_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -52153,7 +52146,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'MaintenanceContract': {
       name: 'MaintenanceContract',
-      tableName: 'sbd_maint_contract',
+      tableName: 'maint_contract',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ORG - Classe MaintenanceContract',
@@ -52184,7 +52177,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'operatorprofileId',
-          columnName: 'sbd_operator_profile_id',
+          columnName: 'operator_profile_id',
           xmlName: 'operatorprofileRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -52945,7 +52938,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_operator_profile_id',
+          parentColumn: 'operator_profile_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -52955,7 +52948,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'WarrantySpecification': {
       name: 'WarrantySpecification',
-      tableName: 'sbd_warranty_spec',
+      tableName: 'warranty_spec',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ORG - Classe WarrantySpecification',
@@ -52986,7 +52979,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'maintenancecontractId',
-          columnName: 'sbd_maint_contract_id',
+          columnName: 'maint_contract_id',
           xmlName: 'maintenancecontractRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -53747,7 +53740,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_maint_contract_id',
+          parentColumn: 'maint_contract_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -53757,7 +53750,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'EngineSystem': {
       name: 'EngineSystem',
-      tableName: 'sbd_engine_system',
+      tableName: 'engine_system',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ATA72 - Classe EngineSystem',
@@ -53788,7 +53781,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'warrantyspecificationId',
-          columnName: 'sbd_warranty_spec_id',
+          columnName: 'warranty_spec_id',
           xmlName: 'warrantyspecificationRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -54618,7 +54611,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_warranty_spec_id',
+          parentColumn: 'warranty_spec_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -54628,7 +54621,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'AvionicsSystem': {
       name: 'AvionicsSystem',
-      tableName: 'sbd_avionics_system',
+      tableName: 'avionics_system',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ATA34 - Classe AvionicsSystem',
@@ -54659,7 +54652,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'enginesystemId',
-          columnName: 'sbd_engine_system_id',
+          columnName: 'engine_system_id',
           xmlName: 'enginesystemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -55489,7 +55482,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_engine_system_id',
+          parentColumn: 'engine_system_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -55499,7 +55492,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'LandingGearSystem': {
       name: 'LandingGearSystem',
-      tableName: 'sbd_landing_gear',
+      tableName: 'landing_gear',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ATA32 - Classe LandingGearSystem',
@@ -55530,7 +55523,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'avionicssystemId',
-          columnName: 'sbd_avionics_system_id',
+          columnName: 'avionics_system_id',
           xmlName: 'avionicssystemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -56360,7 +56353,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_avionics_system_id',
+          parentColumn: 'avionics_system_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -56370,7 +56363,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'HydraulicSystem': {
       name: 'HydraulicSystem',
-      tableName: 'sbd_hydraulic_system',
+      tableName: 'hydraulic_system',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ATA29 - Classe HydraulicSystem',
@@ -56401,7 +56394,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'landinggearsystemId',
-          columnName: 'sbd_landing_gear_id',
+          columnName: 'landing_gear_id',
           xmlName: 'landinggearsystemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -57231,7 +57224,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_landing_gear_id',
+          parentColumn: 'landing_gear_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -57241,7 +57234,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'FuelSystem': {
       name: 'FuelSystem',
-      tableName: 'sbd_fuel_system',
+      tableName: 'fuel_system',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ATA28 - Classe FuelSystem',
@@ -57272,7 +57265,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'hydraulicsystemId',
-          columnName: 'sbd_hydraulic_system_id',
+          columnName: 'hydraulic_system_id',
           xmlName: 'hydraulicsystemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -58102,7 +58095,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_hydraulic_system_id',
+          parentColumn: 'hydraulic_system_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -58112,7 +58105,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'ElectricalPowerSystem': {
       name: 'ElectricalPowerSystem',
-      tableName: 'sbd_electrical_power',
+      tableName: 'electrical_power',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ATA24 - Classe ElectricalPowerSystem',
@@ -58143,7 +58136,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'fuelsystemId',
-          columnName: 'sbd_fuel_system_id',
+          columnName: 'fuel_system_id',
           xmlName: 'fuelsystemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -58973,7 +58966,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_fuel_system_id',
+          parentColumn: 'fuel_system_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -58983,7 +58976,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'FlightControlSystem': {
       name: 'FlightControlSystem',
-      tableName: 'sbd_flight_controls',
+      tableName: 'flight_controls',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ATA27 - Classe FlightControlSystem',
@@ -59014,7 +59007,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'electricalpowersystemId',
-          columnName: 'sbd_electrical_power_id',
+          columnName: 'electrical_power_id',
           xmlName: 'electricalpowersystemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -59844,7 +59837,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_electrical_power_id',
+          parentColumn: 'electrical_power_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -59854,7 +59847,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'EnvironmentalControlSystem': {
       name: 'EnvironmentalControlSystem',
-      tableName: 'sbd_env_control',
+      tableName: 'env_control',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ATA21 - Classe EnvironmentalControlSystem',
@@ -59885,7 +59878,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'flightcontrolsystemId',
-          columnName: 'sbd_flight_controls_id',
+          columnName: 'flight_controls_id',
           xmlName: 'flightcontrolsystemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -60715,7 +60708,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_flight_controls_id',
+          parentColumn: 'flight_controls_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -60725,7 +60718,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'OxygenSystem': {
       name: 'OxygenSystem',
-      tableName: 'sbd_oxygen_system',
+      tableName: 'oxygen_system',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ATA35 - Classe OxygenSystem',
@@ -60756,7 +60749,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'environmentalcontrolsystemId',
-          columnName: 'sbd_env_control_id',
+          columnName: 'env_control_id',
           xmlName: 'environmentalcontrolsystemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -61563,7 +61556,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_env_control_id',
+          parentColumn: 'env_control_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -61573,7 +61566,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'NavigationSystem': {
       name: 'NavigationSystem',
-      tableName: 'sbd_navigation_sys',
+      tableName: 'navigation_sys',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ATA34 - Classe NavigationSystem',
@@ -61604,7 +61597,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'oxygensystemId',
-          columnName: 'sbd_oxygen_system_id',
+          columnName: 'oxygen_system_id',
           xmlName: 'oxygensystemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -62411,7 +62404,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_oxygen_system_id',
+          parentColumn: 'oxygen_system_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -62421,7 +62414,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'CommunicationSystem': {
       name: 'CommunicationSystem',
-      tableName: 'sbd_communication_sys',
+      tableName: 'communication_sys',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ATA23 - Classe CommunicationSystem',
@@ -62452,7 +62445,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'navigationsystemId',
-          columnName: 'sbd_navigation_sys_id',
+          columnName: 'navigation_sys_id',
           xmlName: 'navigationsystemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -63259,7 +63252,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_navigation_sys_id',
+          parentColumn: 'navigation_sys_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -63269,7 +63262,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
     'AuxiliaryPowerUnit': {
       name: 'AuxiliaryPowerUnit',
-      tableName: 'sbd_apu_system',
+      tableName: 'apu_system',
       abstract: false,
       parentType: null,
       documentation: 'Spécification métier S3000L Issue 2.0 pour le domaine ATA49 - Classe AuxiliaryPowerUnit',
@@ -63300,7 +63293,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
         },
         {
           name: 'communicationsystemId',
-          columnName: 'sbd_communication_sys_id',
+          columnName: 'communication_sys_id',
           xmlName: 'communicationsystemRef',
           xmlKind: 'element',
           minOccurs: 0,
@@ -64130,7 +64123,7 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
       relations: [
         {
           joinTable: null,
-          parentColumn: 'sbd_communication_sys_id',
+          parentColumn: 'communication_sys_id',
           flattened: false,
           nullable: true,
           minOccurs: 0,
@@ -64140,735 +64133,729 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
   },
 
-  // ==========================================================================
-  // 2. TABLES DE JOINTURE N:M (JOIN TABLES S3000L)
-  // ==========================================================================
   joinTables: {
     'ProductBreakdownStructureToSoftwareItem_1': {
       name: 'ProductBreakdownStructureToSoftwareItem_1',
-      tableName: 'sbd_rel_pbs_item_software_item_1',
+      tableName: 'rel_pbs_item_software_item_1',
       leftEntity: 'ProductBreakdownStructure',
-      leftColumn: 'sbd_pbs_item_id',
+      leftColumn: 'pbs_item_id',
       rightEntity: 'SoftwareItem',
-      rightColumn: 'sbd_software_item_id',
+      rightColumn: 'software_item_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre ProductBreakdownStructure et SoftwareItem'
     },
     'BreakdownElementToFunctionalItem_2': {
       name: 'BreakdownElementToFunctionalItem_2',
-      tableName: 'sbd_rel_breakdown_element_functional_item_2',
+      tableName: 'rel_breakdown_element_functional_item_2',
       leftEntity: 'BreakdownElement',
-      leftColumn: 'sbd_breakdown_element_id',
+      leftColumn: 'breakdown_element_id',
       rightEntity: 'FunctionalItem',
-      rightColumn: 'sbd_functional_item_id',
+      rightColumn: 'functional_item_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre BreakdownElement et FunctionalItem'
     },
     'HardwareItemToPhysicalItem_3': {
       name: 'HardwareItemToPhysicalItem_3',
-      tableName: 'sbd_rel_hardware_item_physical_item_3',
+      tableName: 'rel_hardware_item_physical_item_3',
       leftEntity: 'HardwareItem',
-      leftColumn: 'sbd_hardware_item_id',
+      leftColumn: 'hardware_item_id',
       rightEntity: 'PhysicalItem',
-      rightColumn: 'sbd_physical_item_id',
+      rightColumn: 'physical_item_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre HardwareItem et PhysicalItem'
     },
     'SoftwareItemToStructuralItem_4': {
       name: 'SoftwareItemToStructuralItem_4',
-      tableName: 'sbd_rel_software_item_structural_item_4',
+      tableName: 'rel_software_item_structural_item_4',
       leftEntity: 'SoftwareItem',
-      leftColumn: 'sbd_software_item_id',
+      leftColumn: 'software_item_id',
       rightEntity: 'StructuralItem',
-      rightColumn: 'sbd_structural_item_id',
+      rightColumn: 'structural_item_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre SoftwareItem et StructuralItem'
     },
     'FunctionalItemToZone_5': {
       name: 'FunctionalItemToZone_5',
-      tableName: 'sbd_rel_functional_item_zone_item_5',
+      tableName: 'rel_functional_item_zone_item_5',
       leftEntity: 'FunctionalItem',
-      leftColumn: 'sbd_functional_item_id',
+      leftColumn: 'functional_item_id',
       rightEntity: 'Zone',
-      rightColumn: 'sbd_zone_item_id',
+      rightColumn: 'zone_item_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre FunctionalItem et Zone'
     },
     'PhysicalItemToAccessPoint_6': {
       name: 'PhysicalItemToAccessPoint_6',
-      tableName: 'sbd_rel_physical_item_access_point_6',
+      tableName: 'rel_physical_item_access_point_6',
       leftEntity: 'PhysicalItem',
-      leftColumn: 'sbd_physical_item_id',
+      leftColumn: 'physical_item_id',
       rightEntity: 'AccessPoint',
-      rightColumn: 'sbd_access_point_id',
+      rightColumn: 'access_point_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre PhysicalItem et AccessPoint'
     },
     'StructuralItemToCircuitBreaker_7': {
       name: 'StructuralItemToCircuitBreaker_7',
-      tableName: 'sbd_rel_structural_item_circuit_breaker_7',
+      tableName: 'rel_structural_item_circuit_breaker_7',
       leftEntity: 'StructuralItem',
-      leftColumn: 'sbd_structural_item_id',
+      leftColumn: 'structural_item_id',
       rightEntity: 'CircuitBreaker',
-      rightColumn: 'sbd_circuit_breaker_id',
+      rightColumn: 'circuit_breaker_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre StructuralItem et CircuitBreaker'
     },
     'ZoneToConnectorItem_8': {
       name: 'ZoneToConnectorItem_8',
-      tableName: 'sbd_rel_zone_item_connector_item_8',
+      tableName: 'rel_zone_item_connector_item_8',
       leftEntity: 'Zone',
-      leftColumn: 'sbd_zone_item_id',
+      leftColumn: 'zone_item_id',
       rightEntity: 'ConnectorItem',
-      rightColumn: 'sbd_connector_item_id',
+      rightColumn: 'connector_item_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre Zone et ConnectorItem'
     },
     'AccessPointToWireHarness_9': {
       name: 'AccessPointToWireHarness_9',
-      tableName: 'sbd_rel_access_point_wire_harness_9',
+      tableName: 'rel_access_point_wire_harness_9',
       leftEntity: 'AccessPoint',
-      leftColumn: 'sbd_access_point_id',
+      leftColumn: 'access_point_id',
       rightEntity: 'WireHarness',
-      rightColumn: 'sbd_wire_harness_id',
+      rightColumn: 'wire_harness_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre AccessPoint et WireHarness'
     },
     'CircuitBreakerToMaintenanceTask_10': {
       name: 'CircuitBreakerToMaintenanceTask_10',
-      tableName: 'sbd_rel_circuit_breaker_maint_task_10',
+      tableName: 'rel_circuit_breaker_maint_task_10',
       leftEntity: 'CircuitBreaker',
-      leftColumn: 'sbd_circuit_breaker_id',
+      leftColumn: 'circuit_breaker_id',
       rightEntity: 'MaintenanceTask',
-      rightColumn: 'sbd_maint_task_id',
+      rightColumn: 'maint_task_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre CircuitBreaker et MaintenanceTask'
     },
     'ConnectorItemToTaskStep_11': {
       name: 'ConnectorItemToTaskStep_11',
-      tableName: 'sbd_rel_connector_item_task_step_11',
+      tableName: 'rel_connector_item_task_step_11',
       leftEntity: 'ConnectorItem',
-      leftColumn: 'sbd_connector_item_id',
+      leftColumn: 'connector_item_id',
       rightEntity: 'TaskStep',
-      rightColumn: 'sbd_task_step_id',
+      rightColumn: 'task_step_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre ConnectorItem et TaskStep'
     },
     'WireHarnessToTaskWarningCautionNote_12': {
       name: 'WireHarnessToTaskWarningCautionNote_12',
-      tableName: 'sbd_rel_wire_harness_task_wcn_12',
+      tableName: 'rel_wire_harness_task_wcn_12',
       leftEntity: 'WireHarness',
-      leftColumn: 'sbd_wire_harness_id',
+      leftColumn: 'wire_harness_id',
       rightEntity: 'TaskWarningCautionNote',
-      rightColumn: 'sbd_task_wcn_id',
+      rightColumn: 'task_wcn_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre WireHarness et TaskWarningCautionNote'
     },
     'MaintenanceTaskToMaintenanceInterval_13': {
       name: 'MaintenanceTaskToMaintenanceInterval_13',
-      tableName: 'sbd_rel_maint_task_maint_interval_13',
+      tableName: 'rel_maint_task_maint_interval_13',
       leftEntity: 'MaintenanceTask',
-      leftColumn: 'sbd_maint_task_id',
+      leftColumn: 'maint_task_id',
       rightEntity: 'MaintenanceInterval',
-      rightColumn: 'sbd_maint_interval_id',
+      rightColumn: 'maint_interval_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre MaintenanceTask et MaintenanceInterval'
     },
     'TaskStepToTaskThreshold_14': {
       name: 'TaskStepToTaskThreshold_14',
-      tableName: 'sbd_rel_task_step_task_threshold_14',
+      tableName: 'rel_task_step_task_threshold_14',
       leftEntity: 'TaskStep',
-      leftColumn: 'sbd_task_step_id',
+      leftColumn: 'task_step_id',
       rightEntity: 'TaskThreshold',
-      rightColumn: 'sbd_task_threshold_id',
+      rightColumn: 'task_threshold_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre TaskStep et TaskThreshold'
     },
     'TaskWarningCautionNoteToTaskLimit_15': {
       name: 'TaskWarningCautionNoteToTaskLimit_15',
-      tableName: 'sbd_rel_task_wcn_task_limit_15',
+      tableName: 'rel_task_wcn_task_limit_15',
       leftEntity: 'TaskWarningCautionNote',
-      leftColumn: 'sbd_task_wcn_id',
+      leftColumn: 'task_wcn_id',
       rightEntity: 'TaskLimit',
-      rightColumn: 'sbd_task_limit_id',
+      rightColumn: 'task_limit_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre TaskWarningCautionNote et TaskLimit'
     },
     'MaintenanceIntervalToSamplingRequirement_16': {
       name: 'MaintenanceIntervalToSamplingRequirement_16',
-      tableName: 'sbd_rel_maint_interval_sampling_req_16',
+      tableName: 'rel_maint_interval_sampling_req_16',
       leftEntity: 'MaintenanceInterval',
-      leftColumn: 'sbd_maint_interval_id',
+      leftColumn: 'maint_interval_id',
       rightEntity: 'SamplingRequirement',
-      rightColumn: 'sbd_sampling_req_id',
+      rightColumn: 'sampling_req_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre MaintenanceInterval et SamplingRequirement'
     },
     'TaskThresholdToScheduledTask_17': {
       name: 'TaskThresholdToScheduledTask_17',
-      tableName: 'sbd_rel_task_threshold_scheduled_task_17',
+      tableName: 'rel_task_threshold_scheduled_task_17',
       leftEntity: 'TaskThreshold',
-      leftColumn: 'sbd_task_threshold_id',
+      leftColumn: 'task_threshold_id',
       rightEntity: 'ScheduledTask',
-      rightColumn: 'sbd_scheduled_task_id',
+      rightColumn: 'scheduled_task_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre TaskThreshold et ScheduledTask'
     },
     'TaskLimitToCorrectiveTask_18': {
       name: 'TaskLimitToCorrectiveTask_18',
-      tableName: 'sbd_rel_task_limit_corrective_task_18',
+      tableName: 'rel_task_limit_corrective_task_18',
       leftEntity: 'TaskLimit',
-      leftColumn: 'sbd_task_limit_id',
+      leftColumn: 'task_limit_id',
       rightEntity: 'CorrectiveTask',
-      rightColumn: 'sbd_corrective_task_id',
+      rightColumn: 'corrective_task_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre TaskLimit et CorrectiveTask'
     },
     'SamplingRequirementToPreventiveTask_19': {
       name: 'SamplingRequirementToPreventiveTask_19',
-      tableName: 'sbd_rel_sampling_req_preventive_task_19',
+      tableName: 'rel_sampling_req_preventive_task_19',
       leftEntity: 'SamplingRequirement',
-      leftColumn: 'sbd_sampling_req_id',
+      leftColumn: 'sampling_req_id',
       rightEntity: 'PreventiveTask',
-      rightColumn: 'sbd_preventive_task_id',
+      rightColumn: 'preventive_task_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre SamplingRequirement et PreventiveTask'
     },
     'ScheduledTaskToInspectionTask_20': {
       name: 'ScheduledTaskToInspectionTask_20',
-      tableName: 'sbd_rel_scheduled_task_inspection_task_20',
+      tableName: 'rel_scheduled_task_inspection_task_20',
       leftEntity: 'ScheduledTask',
-      leftColumn: 'sbd_scheduled_task_id',
+      leftColumn: 'scheduled_task_id',
       rightEntity: 'InspectionTask',
-      rightColumn: 'sbd_inspection_task_id',
+      rightColumn: 'inspection_task_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre ScheduledTask et InspectionTask'
     },
     'CorrectiveTaskToCalibrationTask_21': {
       name: 'CorrectiveTaskToCalibrationTask_21',
-      tableName: 'sbd_rel_corrective_task_calibration_task_21',
+      tableName: 'rel_corrective_task_calibration_task_21',
       leftEntity: 'CorrectiveTask',
-      leftColumn: 'sbd_corrective_task_id',
+      leftColumn: 'corrective_task_id',
       rightEntity: 'CalibrationTask',
-      rightColumn: 'sbd_calibration_task_id',
+      rightColumn: 'calibration_task_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre CorrectiveTask et CalibrationTask'
     },
     'PreventiveTaskToLubricationTask_22': {
       name: 'PreventiveTaskToLubricationTask_22',
-      tableName: 'sbd_rel_preventive_task_lubrication_task_22',
+      tableName: 'rel_preventive_task_lubrication_task_22',
       leftEntity: 'PreventiveTask',
-      leftColumn: 'sbd_preventive_task_id',
+      leftColumn: 'preventive_task_id',
       rightEntity: 'LubricationTask',
-      rightColumn: 'sbd_lubrication_task_id',
+      rightColumn: 'lubrication_task_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre PreventiveTask et LubricationTask'
     },
     'InspectionTaskToFunctionalTestTask_23': {
       name: 'InspectionTaskToFunctionalTestTask_23',
-      tableName: 'sbd_rel_inspection_task_functional_test_23',
+      tableName: 'rel_inspection_task_functional_test_23',
       leftEntity: 'InspectionTask',
-      leftColumn: 'sbd_inspection_task_id',
+      leftColumn: 'inspection_task_id',
       rightEntity: 'FunctionalTestTask',
-      rightColumn: 'sbd_functional_test_id',
+      rightColumn: 'functional_test_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre InspectionTask et FunctionalTestTask'
     },
     'CalibrationTaskToFailureModeEffect_24': {
       name: 'CalibrationTaskToFailureModeEffect_24',
-      tableName: 'sbd_rel_calibration_task_fmeca_record_24',
+      tableName: 'rel_calibration_task_fmeca_record_24',
       leftEntity: 'CalibrationTask',
-      leftColumn: 'sbd_calibration_task_id',
+      leftColumn: 'calibration_task_id',
       rightEntity: 'FailureModeEffect',
-      rightColumn: 'sbd_fmeca_record_id',
+      rightColumn: 'fmeca_record_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre CalibrationTask et FailureModeEffect'
     },
     'LubricationTaskToFailureCause_25': {
       name: 'LubricationTaskToFailureCause_25',
-      tableName: 'sbd_rel_lubrication_task_failure_cause_25',
+      tableName: 'rel_lubrication_task_failure_cause_25',
       leftEntity: 'LubricationTask',
-      leftColumn: 'sbd_lubrication_task_id',
+      leftColumn: 'lubrication_task_id',
       rightEntity: 'FailureCause',
-      rightColumn: 'sbd_failure_cause_id',
+      rightColumn: 'failure_cause_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre LubricationTask et FailureCause'
     },
     'FunctionalTestTaskToFailureMechanism_26': {
       name: 'FunctionalTestTaskToFailureMechanism_26',
-      tableName: 'sbd_rel_functional_test_failure_mechanism_26',
+      tableName: 'rel_functional_test_failure_mechanism_26',
       leftEntity: 'FunctionalTestTask',
-      leftColumn: 'sbd_functional_test_id',
+      leftColumn: 'functional_test_id',
       rightEntity: 'FailureMechanism',
-      rightColumn: 'sbd_failure_mechanism_id',
+      rightColumn: 'failure_mechanism_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre FunctionalTestTask et FailureMechanism'
     },
     'FailureModeEffectToFailureEffectLocal_27': {
       name: 'FailureModeEffectToFailureEffectLocal_27',
-      tableName: 'sbd_rel_fmeca_record_effect_local_27',
+      tableName: 'rel_fmeca_record_effect_local_27',
       leftEntity: 'FailureModeEffect',
-      leftColumn: 'sbd_fmeca_record_id',
+      leftColumn: 'fmeca_record_id',
       rightEntity: 'FailureEffectLocal',
-      rightColumn: 'sbd_effect_local_id',
+      rightColumn: 'effect_local_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre FailureModeEffect et FailureEffectLocal'
     },
     'FailureCauseToFailureEffectNextHigher_28': {
       name: 'FailureCauseToFailureEffectNextHigher_28',
-      tableName: 'sbd_rel_failure_cause_effect_next_higher_28',
+      tableName: 'rel_failure_cause_effect_next_higher_28',
       leftEntity: 'FailureCause',
-      leftColumn: 'sbd_failure_cause_id',
+      leftColumn: 'failure_cause_id',
       rightEntity: 'FailureEffectNextHigher',
-      rightColumn: 'sbd_effect_next_higher_id',
+      rightColumn: 'effect_next_higher_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre FailureCause et FailureEffectNextHigher'
     },
     'FailureMechanismToFailureEffectEnd_29': {
       name: 'FailureMechanismToFailureEffectEnd_29',
-      tableName: 'sbd_rel_failure_mechanism_effect_end_29',
+      tableName: 'rel_failure_mechanism_effect_end_29',
       leftEntity: 'FailureMechanism',
-      leftColumn: 'sbd_failure_mechanism_id',
+      leftColumn: 'failure_mechanism_id',
       rightEntity: 'FailureEffectEnd',
-      rightColumn: 'sbd_effect_end_id',
+      rightColumn: 'effect_end_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre FailureMechanism et FailureEffectEnd'
     },
     'FailureEffectLocalToDetectionMethod_30': {
       name: 'FailureEffectLocalToDetectionMethod_30',
-      tableName: 'sbd_rel_effect_local_detection_method_30',
+      tableName: 'rel_effect_local_detection_method_30',
       leftEntity: 'FailureEffectLocal',
-      leftColumn: 'sbd_effect_local_id',
+      leftColumn: 'effect_local_id',
       rightEntity: 'DetectionMethod',
-      rightColumn: 'sbd_detection_method_id',
+      rightColumn: 'detection_method_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre FailureEffectLocal et DetectionMethod'
     },
     'FailureEffectNextHigherToCompensatingProvision_31': {
       name: 'FailureEffectNextHigherToCompensatingProvision_31',
-      tableName: 'sbd_rel_effect_next_higher_compensating_prov_31',
+      tableName: 'rel_effect_next_higher_compensating_prov_31',
       leftEntity: 'FailureEffectNextHigher',
-      leftColumn: 'sbd_effect_next_higher_id',
+      leftColumn: 'effect_next_higher_id',
       rightEntity: 'CompensatingProvision',
-      rightColumn: 'sbd_compensating_prov_id',
+      rightColumn: 'compensating_prov_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre FailureEffectNextHigher et CompensatingProvision'
     },
     'FailureEffectEndToCriticalityMatrix_32': {
       name: 'FailureEffectEndToCriticalityMatrix_32',
-      tableName: 'sbd_rel_effect_end_criticality_matrix_32',
+      tableName: 'rel_effect_end_criticality_matrix_32',
       leftEntity: 'FailureEffectEnd',
-      leftColumn: 'sbd_effect_end_id',
+      leftColumn: 'effect_end_id',
       rightEntity: 'CriticalityMatrix',
-      rightColumn: 'sbd_criticality_matrix_id',
+      rightColumn: 'criticality_matrix_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre FailureEffectEnd et CriticalityMatrix'
     },
     'DetectionMethodToSafetyHazardAssessment_33': {
       name: 'DetectionMethodToSafetyHazardAssessment_33',
-      tableName: 'sbd_rel_detection_method_safety_hazard_33',
+      tableName: 'rel_detection_method_safety_hazard_33',
       leftEntity: 'DetectionMethod',
-      leftColumn: 'sbd_detection_method_id',
+      leftColumn: 'detection_method_id',
       rightEntity: 'SafetyHazardAssessment',
-      rightColumn: 'sbd_safety_hazard_id',
+      rightColumn: 'safety_hazard_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre DetectionMethod et SafetyHazardAssessment'
     },
     'CompensatingProvisionToReliabilityPrediction_34': {
       name: 'CompensatingProvisionToReliabilityPrediction_34',
-      tableName: 'sbd_rel_compensating_prov_reliability_pred_34',
+      tableName: 'rel_compensating_prov_reliability_pred_34',
       leftEntity: 'CompensatingProvision',
-      leftColumn: 'sbd_compensating_prov_id',
+      leftColumn: 'compensating_prov_id',
       rightEntity: 'ReliabilityPrediction',
-      rightColumn: 'sbd_reliability_pred_id',
+      rightColumn: 'reliability_pred_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre CompensatingProvision et ReliabilityPrediction'
     },
     'CriticalityMatrixToLevelOfRepair_35': {
       name: 'CriticalityMatrixToLevelOfRepair_35',
-      tableName: 'sbd_rel_criticality_matrix_lora_analysis_35',
+      tableName: 'rel_criticality_matrix_lora_analysis_35',
       leftEntity: 'CriticalityMatrix',
-      leftColumn: 'sbd_criticality_matrix_id',
+      leftColumn: 'criticality_matrix_id',
       rightEntity: 'LevelOfRepair',
-      rightColumn: 'sbd_lora_analysis_id',
+      rightColumn: 'lora_analysis_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre CriticalityMatrix et LevelOfRepair'
     },
     'SafetyHazardAssessmentToEconomicAnalysis_36': {
       name: 'SafetyHazardAssessmentToEconomicAnalysis_36',
-      tableName: 'sbd_rel_safety_hazard_lora_economic_36',
+      tableName: 'rel_safety_hazard_lora_economic_36',
       leftEntity: 'SafetyHazardAssessment',
-      leftColumn: 'sbd_safety_hazard_id',
+      leftColumn: 'safety_hazard_id',
       rightEntity: 'EconomicAnalysis',
-      rightColumn: 'sbd_lora_economic_id',
+      rightColumn: 'lora_economic_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre SafetyHazardAssessment et EconomicAnalysis'
     },
     'ReliabilityPredictionToNonEconomicAnalysis_37': {
       name: 'ReliabilityPredictionToNonEconomicAnalysis_37',
-      tableName: 'sbd_rel_reliability_pred_lora_noneconomic_37',
+      tableName: 'rel_reliability_pred_lora_noneconomic_37',
       leftEntity: 'ReliabilityPrediction',
-      leftColumn: 'sbd_reliability_pred_id',
+      leftColumn: 'reliability_pred_id',
       rightEntity: 'NonEconomicAnalysis',
-      rightColumn: 'sbd_lora_noneconomic_id',
+      rightColumn: 'lora_noneconomic_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre ReliabilityPrediction et NonEconomicAnalysis'
     },
     'LevelOfRepairToMaintenanceLevelCandidate_38': {
       name: 'LevelOfRepairToMaintenanceLevelCandidate_38',
-      tableName: 'sbd_rel_lora_analysis_lora_candidate_38',
+      tableName: 'rel_lora_analysis_lora_candidate_38',
       leftEntity: 'LevelOfRepair',
-      leftColumn: 'sbd_lora_analysis_id',
+      leftColumn: 'lora_analysis_id',
       rightEntity: 'MaintenanceLevelCandidate',
-      rightColumn: 'sbd_lora_candidate_id',
+      rightColumn: 'lora_candidate_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre LevelOfRepair et MaintenanceLevelCandidate'
     },
     'EconomicAnalysisToMaintenanceLocation_39': {
       name: 'EconomicAnalysisToMaintenanceLocation_39',
-      tableName: 'sbd_rel_lora_economic_maint_location_39',
+      tableName: 'rel_lora_economic_maint_location_39',
       leftEntity: 'EconomicAnalysis',
-      leftColumn: 'sbd_lora_economic_id',
+      leftColumn: 'lora_economic_id',
       rightEntity: 'MaintenanceLocation',
-      rightColumn: 'sbd_maint_location_id',
+      rightColumn: 'maint_location_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre EconomicAnalysis et MaintenanceLocation'
     },
     'NonEconomicAnalysisToFacilityRequirement_40': {
       name: 'NonEconomicAnalysisToFacilityRequirement_40',
-      tableName: 'sbd_rel_lora_noneconomic_facility_req_40',
+      tableName: 'rel_lora_noneconomic_facility_req_40',
       leftEntity: 'NonEconomicAnalysis',
-      leftColumn: 'sbd_lora_noneconomic_id',
+      leftColumn: 'lora_noneconomic_id',
       rightEntity: 'FacilityRequirement',
-      rightColumn: 'sbd_facility_req_id',
+      rightColumn: 'facility_req_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre NonEconomicAnalysis et FacilityRequirement'
     },
     'MaintenanceLevelCandidateToSkillRequirement_41': {
       name: 'MaintenanceLevelCandidateToSkillRequirement_41',
-      tableName: 'sbd_rel_lora_candidate_skill_req_41',
+      tableName: 'rel_lora_candidate_skill_req_41',
       leftEntity: 'MaintenanceLevelCandidate',
-      leftColumn: 'sbd_lora_candidate_id',
+      leftColumn: 'lora_candidate_id',
       rightEntity: 'SkillRequirement',
-      rightColumn: 'sbd_skill_req_id',
+      rightColumn: 'skill_req_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre MaintenanceLevelCandidate et SkillRequirement'
     },
     'MaintenanceLocationToPersonnelRequirement_42': {
       name: 'MaintenanceLocationToPersonnelRequirement_42',
-      tableName: 'sbd_rel_maint_location_personnel_req_42',
+      tableName: 'rel_maint_location_personnel_req_42',
       leftEntity: 'MaintenanceLocation',
-      leftColumn: 'sbd_maint_location_id',
+      leftColumn: 'maint_location_id',
       rightEntity: 'PersonnelRequirement',
-      rightColumn: 'sbd_personnel_req_id',
+      rightColumn: 'personnel_req_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre MaintenanceLocation et PersonnelRequirement'
     },
     'FacilityRequirementToTurnaroundTimeEvaluation_43': {
       name: 'FacilityRequirementToTurnaroundTimeEvaluation_43',
-      tableName: 'sbd_rel_facility_req_turnaround_eval_43',
+      tableName: 'rel_facility_req_turnaround_eval_43',
       leftEntity: 'FacilityRequirement',
-      leftColumn: 'sbd_facility_req_id',
+      leftColumn: 'facility_req_id',
       rightEntity: 'TurnaroundTimeEvaluation',
-      rightColumn: 'sbd_turnaround_eval_id',
+      rightColumn: 'turnaround_eval_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre FacilityRequirement et TurnaroundTimeEvaluation'
     },
     'SkillRequirementToSupportEquipment_44': {
       name: 'SkillRequirementToSupportEquipment_44',
-      tableName: 'sbd_rel_skill_req_support_equipment_44',
+      tableName: 'rel_skill_req_support_equipment_44',
       leftEntity: 'SkillRequirement',
-      leftColumn: 'sbd_skill_req_id',
+      leftColumn: 'skill_req_id',
       rightEntity: 'SupportEquipment',
-      rightColumn: 'sbd_support_equipment_id',
+      rightColumn: 'support_equipment_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre SkillRequirement et SupportEquipment'
     },
     'PersonnelRequirementToSpecialTool_45': {
       name: 'PersonnelRequirementToSpecialTool_45',
-      tableName: 'sbd_rel_personnel_req_special_tool_45',
+      tableName: 'rel_personnel_req_special_tool_45',
       leftEntity: 'PersonnelRequirement',
-      leftColumn: 'sbd_personnel_req_id',
+      leftColumn: 'personnel_req_id',
       rightEntity: 'SpecialTool',
-      rightColumn: 'sbd_special_tool_id',
+      rightColumn: 'special_tool_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre PersonnelRequirement et SpecialTool'
     },
     'TurnaroundTimeEvaluationToStandardTool_46': {
       name: 'TurnaroundTimeEvaluationToStandardTool_46',
-      tableName: 'sbd_rel_turnaround_eval_standard_tool_46',
+      tableName: 'rel_turnaround_eval_standard_tool_46',
       leftEntity: 'TurnaroundTimeEvaluation',
-      leftColumn: 'sbd_turnaround_eval_id',
+      leftColumn: 'turnaround_eval_id',
       rightEntity: 'StandardTool',
-      rightColumn: 'sbd_standard_tool_id',
+      rightColumn: 'standard_tool_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre TurnaroundTimeEvaluation et StandardTool'
     },
     'SupportEquipmentToTestBench_47': {
       name: 'SupportEquipmentToTestBench_47',
-      tableName: 'sbd_rel_support_equipment_test_bench_47',
+      tableName: 'rel_support_equipment_test_bench_47',
       leftEntity: 'SupportEquipment',
-      leftColumn: 'sbd_support_equipment_id',
+      leftColumn: 'support_equipment_id',
       rightEntity: 'TestBench',
-      rightColumn: 'sbd_test_bench_id',
+      rightColumn: 'test_bench_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre SupportEquipment et TestBench'
     },
     'SpecialToolToCalibrationStandard_48': {
       name: 'SpecialToolToCalibrationStandard_48',
-      tableName: 'sbd_rel_special_tool_calibration_std_48',
+      tableName: 'rel_special_tool_calibration_std_48',
       leftEntity: 'SpecialTool',
-      leftColumn: 'sbd_special_tool_id',
+      leftColumn: 'special_tool_id',
       rightEntity: 'CalibrationStandard',
-      rightColumn: 'sbd_calibration_std_id',
+      rightColumn: 'calibration_std_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre SpecialTool et CalibrationStandard'
     },
     'StandardToolToSupportEquipSoftware_49': {
       name: 'StandardToolToSupportEquipSoftware_49',
-      tableName: 'sbd_rel_standard_tool_se_software_49',
+      tableName: 'rel_standard_tool_se_software_49',
       leftEntity: 'StandardTool',
-      leftColumn: 'sbd_standard_tool_id',
+      leftColumn: 'standard_tool_id',
       rightEntity: 'SupportEquipSoftware',
-      rightColumn: 'sbd_se_software_id',
+      rightColumn: 'se_software_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre StandardTool et SupportEquipSoftware'
     },
     'TestBenchToConsumable_50': {
       name: 'TestBenchToConsumable_50',
-      tableName: 'sbd_rel_test_bench_consumable_item_50',
+      tableName: 'rel_test_bench_consumable_item_50',
       leftEntity: 'TestBench',
-      leftColumn: 'sbd_test_bench_id',
+      leftColumn: 'test_bench_id',
       rightEntity: 'Consumable',
-      rightColumn: 'sbd_consumable_item_id',
+      rightColumn: 'consumable_item_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre TestBench et Consumable'
     },
     'CalibrationStandardToHazardousMaterial_51': {
       name: 'CalibrationStandardToHazardousMaterial_51',
-      tableName: 'sbd_rel_calibration_std_hazardous_mat_51',
+      tableName: 'rel_calibration_std_hazardous_mat_51',
       leftEntity: 'CalibrationStandard',
-      leftColumn: 'sbd_calibration_std_id',
+      leftColumn: 'calibration_std_id',
       rightEntity: 'HazardousMaterial',
-      rightColumn: 'sbd_hazardous_mat_id',
+      rightColumn: 'hazardous_mat_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre CalibrationStandard et HazardousMaterial'
     },
     'SupportEquipSoftwareToStorageRequirement_52': {
       name: 'SupportEquipSoftwareToStorageRequirement_52',
-      tableName: 'sbd_rel_se_software_storage_req_52',
+      tableName: 'rel_se_software_storage_req_52',
       leftEntity: 'SupportEquipSoftware',
-      leftColumn: 'sbd_se_software_id',
+      leftColumn: 'se_software_id',
       rightEntity: 'StorageRequirement',
-      rightColumn: 'sbd_storage_req_id',
+      rightColumn: 'storage_req_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre SupportEquipSoftware et StorageRequirement'
     },
     'ConsumableToShelfLifeSpec_53': {
       name: 'ConsumableToShelfLifeSpec_53',
-      tableName: 'sbd_rel_consumable_item_shelf_life_spec_53',
+      tableName: 'rel_consumable_item_shelf_life_spec_53',
       leftEntity: 'Consumable',
-      leftColumn: 'sbd_consumable_item_id',
+      leftColumn: 'consumable_item_id',
       rightEntity: 'ShelfLifeSpec',
-      rightColumn: 'sbd_shelf_life_spec_id',
+      rightColumn: 'shelf_life_spec_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre Consumable et ShelfLifeSpec'
     },
     'HazardousMaterialToPackagingRequirement_54': {
       name: 'HazardousMaterialToPackagingRequirement_54',
-      tableName: 'sbd_rel_hazardous_mat_packaging_req_54',
+      tableName: 'rel_hazardous_mat_packaging_req_54',
       leftEntity: 'HazardousMaterial',
-      leftColumn: 'sbd_hazardous_mat_id',
+      leftColumn: 'hazardous_mat_id',
       rightEntity: 'PackagingRequirement',
-      rightColumn: 'sbd_packaging_req_id',
+      rightColumn: 'packaging_req_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre HazardousMaterial et PackagingRequirement'
     },
     'StorageRequirementToDisposalInstruction_55': {
       name: 'StorageRequirementToDisposalInstruction_55',
-      tableName: 'sbd_rel_storage_req_disposal_inst_55',
+      tableName: 'rel_storage_req_disposal_inst_55',
       leftEntity: 'StorageRequirement',
-      leftColumn: 'sbd_storage_req_id',
+      leftColumn: 'storage_req_id',
       rightEntity: 'DisposalInstruction',
-      rightColumn: 'sbd_disposal_inst_id',
+      rightColumn: 'disposal_inst_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre StorageRequirement et DisposalInstruction'
     },
     'ShelfLifeSpecToInitialProvisioningSpares_56': {
       name: 'ShelfLifeSpecToInitialProvisioningSpares_56',
-      tableName: 'sbd_rel_shelf_life_spec_initial_spares_56',
+      tableName: 'rel_shelf_life_spec_initial_spares_56',
       leftEntity: 'ShelfLifeSpec',
-      leftColumn: 'sbd_shelf_life_spec_id',
+      leftColumn: 'shelf_life_spec_id',
       rightEntity: 'InitialProvisioningSpares',
-      rightColumn: 'sbd_initial_spares_id',
+      rightColumn: 'initial_spares_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre ShelfLifeSpec et InitialProvisioningSpares'
     },
     'PackagingRequirementToOperatingProfile_57': {
       name: 'PackagingRequirementToOperatingProfile_57',
-      tableName: 'sbd_rel_packaging_req_operating_profile_57',
+      tableName: 'rel_packaging_req_operating_profile_57',
       leftEntity: 'PackagingRequirement',
-      leftColumn: 'sbd_packaging_req_id',
+      leftColumn: 'packaging_req_id',
       rightEntity: 'OperatingProfile',
-      rightColumn: 'sbd_operating_profile_id',
+      rightColumn: 'operating_profile_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre PackagingRequirement et OperatingProfile'
     },
     'DisposalInstructionToMissionProfile_58': {
       name: 'DisposalInstructionToMissionProfile_58',
-      tableName: 'sbd_rel_disposal_inst_mission_profile_58',
+      tableName: 'rel_disposal_inst_mission_profile_58',
       leftEntity: 'DisposalInstruction',
-      leftColumn: 'sbd_disposal_inst_id',
+      leftColumn: 'disposal_inst_id',
       rightEntity: 'MissionProfile',
-      rightColumn: 'sbd_mission_profile_id',
+      rightColumn: 'mission_profile_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre DisposalInstruction et MissionProfile'
     },
     'InitialProvisioningSparesToEnvironmentCondition_59': {
       name: 'InitialProvisioningSparesToEnvironmentCondition_59',
-      tableName: 'sbd_rel_initial_spares_env_condition_59',
+      tableName: 'rel_initial_spares_env_condition_59',
       leftEntity: 'InitialProvisioningSpares',
-      leftColumn: 'sbd_initial_spares_id',
+      leftColumn: 'initial_spares_id',
       rightEntity: 'EnvironmentCondition',
-      rightColumn: 'sbd_env_condition_id',
+      rightColumn: 'env_condition_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre InitialProvisioningSpares et EnvironmentCondition'
     },
     'OperatingProfileToLogisticsDelayFactor_60': {
       name: 'OperatingProfileToLogisticsDelayFactor_60',
-      tableName: 'sbd_rel_operating_profile_logistics_delay_60',
+      tableName: 'rel_operating_profile_logistics_delay_60',
       leftEntity: 'OperatingProfile',
-      leftColumn: 'sbd_operating_profile_id',
+      leftColumn: 'operating_profile_id',
       rightEntity: 'LogisticsDelayFactor',
-      rightColumn: 'sbd_logistics_delay_id',
+      rightColumn: 'logistics_delay_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre OperatingProfile et LogisticsDelayFactor'
     },
     'MissionProfileToTransportabilityReq_61': {
       name: 'MissionProfileToTransportabilityReq_61',
-      tableName: 'sbd_rel_mission_profile_transport_req_61',
+      tableName: 'rel_mission_profile_transport_req_61',
       leftEntity: 'MissionProfile',
-      leftColumn: 'sbd_mission_profile_id',
+      leftColumn: 'mission_profile_id',
       rightEntity: 'TransportabilityReq',
-      rightColumn: 'sbd_transport_req_id',
+      rightColumn: 'transport_req_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre MissionProfile et TransportabilityReq'
     },
     'EnvironmentConditionToOrganization_62': {
       name: 'EnvironmentConditionToOrganization_62',
-      tableName: 'sbd_rel_env_condition_organization_62',
+      tableName: 'rel_env_condition_organization_62',
       leftEntity: 'EnvironmentCondition',
-      leftColumn: 'sbd_env_condition_id',
+      leftColumn: 'env_condition_id',
       rightEntity: 'Organization',
-      rightColumn: 'sbd_organization_id',
+      rightColumn: 'organization_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre EnvironmentCondition et Organization'
     },
     'LogisticsDelayFactorToContractorSpec_63': {
       name: 'LogisticsDelayFactorToContractorSpec_63',
-      tableName: 'sbd_rel_logistics_delay_contractor_spec_63',
+      tableName: 'rel_logistics_delay_contractor_spec_63',
       leftEntity: 'LogisticsDelayFactor',
-      leftColumn: 'sbd_logistics_delay_id',
+      leftColumn: 'logistics_delay_id',
       rightEntity: 'ContractorSpec',
-      rightColumn: 'sbd_contractor_spec_id',
+      rightColumn: 'contractor_spec_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre LogisticsDelayFactor et ContractorSpec'
     },
     'TransportabilityReqToOperatorProfile_64': {
       name: 'TransportabilityReqToOperatorProfile_64',
-      tableName: 'sbd_rel_transport_req_operator_profile_64',
+      tableName: 'rel_transport_req_operator_profile_64',
       leftEntity: 'TransportabilityReq',
-      leftColumn: 'sbd_transport_req_id',
+      leftColumn: 'transport_req_id',
       rightEntity: 'OperatorProfile',
-      rightColumn: 'sbd_operator_profile_id',
+      rightColumn: 'operator_profile_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre TransportabilityReq et OperatorProfile'
     },
     'OrganizationToMaintenanceContract_65': {
       name: 'OrganizationToMaintenanceContract_65',
-      tableName: 'sbd_rel_organization_maint_contract_65',
+      tableName: 'rel_organization_maint_contract_65',
       leftEntity: 'Organization',
-      leftColumn: 'sbd_organization_id',
+      leftColumn: 'organization_id',
       rightEntity: 'MaintenanceContract',
-      rightColumn: 'sbd_maint_contract_id',
+      rightColumn: 'maint_contract_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre Organization et MaintenanceContract'
     },
     'ContractorSpecToWarrantySpecification_66': {
       name: 'ContractorSpecToWarrantySpecification_66',
-      tableName: 'sbd_rel_contractor_spec_warranty_spec_66',
+      tableName: 'rel_contractor_spec_warranty_spec_66',
       leftEntity: 'ContractorSpec',
-      leftColumn: 'sbd_contractor_spec_id',
+      leftColumn: 'contractor_spec_id',
       rightEntity: 'WarrantySpecification',
-      rightColumn: 'sbd_warranty_spec_id',
+      rightColumn: 'warranty_spec_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre ContractorSpec et WarrantySpecification'
     },
     'OperatorProfileToEngineSystem_67': {
       name: 'OperatorProfileToEngineSystem_67',
-      tableName: 'sbd_rel_operator_profile_engine_system_67',
+      tableName: 'rel_operator_profile_engine_system_67',
       leftEntity: 'OperatorProfile',
-      leftColumn: 'sbd_operator_profile_id',
+      leftColumn: 'operator_profile_id',
       rightEntity: 'EngineSystem',
-      rightColumn: 'sbd_engine_system_id',
+      rightColumn: 'engine_system_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre OperatorProfile et EngineSystem'
     },
     'MaintenanceContractToAvionicsSystem_68': {
       name: 'MaintenanceContractToAvionicsSystem_68',
-      tableName: 'sbd_rel_maint_contract_avionics_system_68',
+      tableName: 'rel_maint_contract_avionics_system_68',
       leftEntity: 'MaintenanceContract',
-      leftColumn: 'sbd_maint_contract_id',
+      leftColumn: 'maint_contract_id',
       rightEntity: 'AvionicsSystem',
-      rightColumn: 'sbd_avionics_system_id',
+      rightColumn: 'avionics_system_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre MaintenanceContract et AvionicsSystem'
     },
     'WarrantySpecificationToLandingGearSystem_69': {
       name: 'WarrantySpecificationToLandingGearSystem_69',
-      tableName: 'sbd_rel_warranty_spec_landing_gear_69',
+      tableName: 'rel_warranty_spec_landing_gear_69',
       leftEntity: 'WarrantySpecification',
-      leftColumn: 'sbd_warranty_spec_id',
+      leftColumn: 'warranty_spec_id',
       rightEntity: 'LandingGearSystem',
-      rightColumn: 'sbd_landing_gear_id',
+      rightColumn: 'landing_gear_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre WarrantySpecification et LandingGearSystem'
     },
     'EngineSystemToHydraulicSystem_70': {
       name: 'EngineSystemToHydraulicSystem_70',
-      tableName: 'sbd_rel_engine_system_hydraulic_system_70',
+      tableName: 'rel_engine_system_hydraulic_system_70',
       leftEntity: 'EngineSystem',
-      leftColumn: 'sbd_engine_system_id',
+      leftColumn: 'engine_system_id',
       rightEntity: 'HydraulicSystem',
-      rightColumn: 'sbd_hydraulic_system_id',
+      rightColumn: 'hydraulic_system_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre EngineSystem et HydraulicSystem'
     },
     'AvionicsSystemToFuelSystem_71': {
       name: 'AvionicsSystemToFuelSystem_71',
-      tableName: 'sbd_rel_avionics_system_fuel_system_71',
+      tableName: 'rel_avionics_system_fuel_system_71',
       leftEntity: 'AvionicsSystem',
-      leftColumn: 'sbd_avionics_system_id',
+      leftColumn: 'avionics_system_id',
       rightEntity: 'FuelSystem',
-      rightColumn: 'sbd_fuel_system_id',
+      rightColumn: 'fuel_system_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre AvionicsSystem et FuelSystem'
     },
     'LandingGearSystemToElectricalPowerSystem_72': {
       name: 'LandingGearSystemToElectricalPowerSystem_72',
-      tableName: 'sbd_rel_landing_gear_electrical_power_72',
+      tableName: 'rel_landing_gear_electrical_power_72',
       leftEntity: 'LandingGearSystem',
-      leftColumn: 'sbd_landing_gear_id',
+      leftColumn: 'landing_gear_id',
       rightEntity: 'ElectricalPowerSystem',
-      rightColumn: 'sbd_electrical_power_id',
+      rightColumn: 'electrical_power_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre LandingGearSystem et ElectricalPowerSystem'
     },
     'HydraulicSystemToFlightControlSystem_73': {
       name: 'HydraulicSystemToFlightControlSystem_73',
-      tableName: 'sbd_rel_hydraulic_system_flight_controls_73',
+      tableName: 'rel_hydraulic_system_flight_controls_73',
       leftEntity: 'HydraulicSystem',
-      leftColumn: 'sbd_hydraulic_system_id',
+      leftColumn: 'hydraulic_system_id',
       rightEntity: 'FlightControlSystem',
-      rightColumn: 'sbd_flight_controls_id',
+      rightColumn: 'flight_controls_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre HydraulicSystem et FlightControlSystem'
     },
     'FuelSystemToEnvironmentalControlSystem_74': {
       name: 'FuelSystemToEnvironmentalControlSystem_74',
-      tableName: 'sbd_rel_fuel_system_env_control_74',
+      tableName: 'rel_fuel_system_env_control_74',
       leftEntity: 'FuelSystem',
-      leftColumn: 'sbd_fuel_system_id',
+      leftColumn: 'fuel_system_id',
       rightEntity: 'EnvironmentalControlSystem',
-      rightColumn: 'sbd_env_control_id',
+      rightColumn: 'env_control_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre FuelSystem et EnvironmentalControlSystem'
     },
     'ElectricalPowerSystemToOxygenSystem_75': {
       name: 'ElectricalPowerSystemToOxygenSystem_75',
-      tableName: 'sbd_rel_electrical_power_oxygen_system_75',
+      tableName: 'rel_electrical_power_oxygen_system_75',
       leftEntity: 'ElectricalPowerSystem',
-      leftColumn: 'sbd_electrical_power_id',
+      leftColumn: 'electrical_power_id',
       rightEntity: 'OxygenSystem',
-      rightColumn: 'sbd_oxygen_system_id',
+      rightColumn: 'oxygen_system_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre ElectricalPowerSystem et OxygenSystem'
     },
     'FlightControlSystemToNavigationSystem_76': {
       name: 'FlightControlSystemToNavigationSystem_76',
-      tableName: 'sbd_rel_flight_controls_navigation_sys_76',
+      tableName: 'rel_flight_controls_navigation_sys_76',
       leftEntity: 'FlightControlSystem',
-      leftColumn: 'sbd_flight_controls_id',
+      leftColumn: 'flight_controls_id',
       rightEntity: 'NavigationSystem',
-      rightColumn: 'sbd_navigation_sys_id',
+      rightColumn: 'navigation_sys_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre FlightControlSystem et NavigationSystem'
     },
     'EnvironmentalControlSystemToCommunicationSystem_77': {
       name: 'EnvironmentalControlSystemToCommunicationSystem_77',
-      tableName: 'sbd_rel_env_control_communication_sys_77',
+      tableName: 'rel_env_control_communication_sys_77',
       leftEntity: 'EnvironmentalControlSystem',
-      leftColumn: 'sbd_env_control_id',
+      leftColumn: 'env_control_id',
       rightEntity: 'CommunicationSystem',
-      rightColumn: 'sbd_communication_sys_id',
+      rightColumn: 'communication_sys_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre EnvironmentalControlSystem et CommunicationSystem'
     },
     'OxygenSystemToAuxiliaryPowerUnit_78': {
       name: 'OxygenSystemToAuxiliaryPowerUnit_78',
-      tableName: 'sbd_rel_oxygen_system_apu_system_78',
+      tableName: 'rel_oxygen_system_apu_system_78',
       leftEntity: 'OxygenSystem',
-      leftColumn: 'sbd_oxygen_system_id',
+      leftColumn: 'oxygen_system_id',
       rightEntity: 'AuxiliaryPowerUnit',
-      rightColumn: 'sbd_apu_system_id',
+      rightColumn: 'apu_system_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre OxygenSystem et AuxiliaryPowerUnit'
     },
     'NavigationSystemToProductBreakdownStructure_79': {
       name: 'NavigationSystemToProductBreakdownStructure_79',
-      tableName: 'sbd_rel_navigation_sys_pbs_item_79',
+      tableName: 'rel_navigation_sys_pbs_item_79',
       leftEntity: 'NavigationSystem',
-      leftColumn: 'sbd_navigation_sys_id',
+      leftColumn: 'navigation_sys_id',
       rightEntity: 'ProductBreakdownStructure',
-      rightColumn: 'sbd_pbs_item_id',
+      rightColumn: 'pbs_item_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre NavigationSystem et ProductBreakdownStructure'
     },
     'CommunicationSystemToBreakdownElement_80': {
       name: 'CommunicationSystemToBreakdownElement_80',
-      tableName: 'sbd_rel_communication_sys_breakdown_element_80',
+      tableName: 'rel_communication_sys_breakdown_element_80',
       leftEntity: 'CommunicationSystem',
-      leftColumn: 'sbd_communication_sys_id',
+      leftColumn: 'communication_sys_id',
       rightEntity: 'BreakdownElement',
-      rightColumn: 'sbd_breakdown_element_id',
+      rightColumn: 'breakdown_element_id',
       documentation: 'Relation plusieurs-à-plusieurs N:M entre CommunicationSystem et BreakdownElement'
     },
   },
 
-  // ==========================================================================
-  // 3. ÉNUMÉRATIONS DU MODÈLE (ENUMS S3000L)
-  // ==========================================================================
   enums: {
     'ItemStatusEnum': {
       name: 'ItemStatusEnum',
@@ -66467,9 +66454,6 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
   },
 
-  // ==========================================================================
-  // 4. TYPES SIMPLES (SIMPLE TYPES RESTRICTIONS)
-  // ==========================================================================
   simpleTypes: {
     'SimpleType_1_Value': {
       name: 'SimpleType_1_Value',
@@ -69333,9 +69317,6 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
   },
 
-  // ==========================================================================
-  // 5. TYPES DE VALEURS COMPLEXES (VALUE TYPES)
-  // ==========================================================================
   valueTypes: {
     'ValueType_1_Complex': {
       name: 'ValueType_1_Complex',
@@ -78139,9 +78120,6 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
   },
 
-  // ==========================================================================
-  // 6. RÈGLES D ASSERTION S3000L (ASSERTIONS)
-  // ==========================================================================
   assertions: {
     'AssertionSet_S3000L_1': {
       typeName: 'AssertionSet_S3000L_1',
@@ -87505,9 +87483,6 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
   },
 
-  // ==========================================================================
-  // 7. CHEMINS DE VALIDATION DES ASSERTIONS (ASSERTION PATHS)
-  // ==========================================================================
   assertionPaths: {
     'AssertionPathSet_1': {
       typeName: 'AssertionPathSet_1',
@@ -93631,9 +93606,6 @@ export const MOCK_IR_MODEL_JSON: IRModelJSON = {
     },
   },
 
-  // ==========================================================================
-  // 8. COLLECTIONS SPÉCIFIQUES S3000L
-  // ==========================================================================
   s3000lCollections: {
     'Collection_S3000L_1': {
       collectionId: 'Collection_S3000L_1',
