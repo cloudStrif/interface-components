@@ -59,7 +59,8 @@ export interface RelationshipWire {
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SchemaViewerComponent implements OnInit {
-  
+
+
   public readonly modelData: WritableSignal<IRModelJSON> = signal(MOCK_IR_MODEL_JSON);
 
   public readonly activeViewMode: WritableSignal<SchemaViewMode> = signal('graph');

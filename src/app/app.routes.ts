@@ -10,21 +10,29 @@ import { SupportItemsComponent } from './components/support-items/support-items.
 import { DynamicFormsDemoComponent } from './components/dynamic-forms-demo/dynamic-forms-demo.component';
 import { OrgChartDemoComponent } from './components/org-chart-demo/org-chart-demo.component';
 import { SchemaViewerComponent } from './components/schema-viewer/schema-viewer.component';
+import { MaintenanceTaskCrudComponent } from './components/maintenance-task-crud/maintenance-task-crud.component';
 
 export const routes: Routes = [
   {
-    // Route racine : vérification auth → redirection vers projet actif
     path: '',
     component: SbdDemoComponent,
   },
   {
-    // Page dédiée Visualiseur de Schéma BDD & Modèle IR (accessible directement)
     path: 'schema',
     component: SchemaViewerComponent,
   },
   {
     path: 'db-schema',
     redirectTo: 'schema',
+    pathMatch: 'full'
+  },
+  {
+    path: 'maintenance-tasks',
+    component: MaintenanceTaskCrudComponent,
+  },
+  {
+    path: 'maint-tasks',
+    redirectTo: 'maintenance-tasks',
     pathMatch: 'full'
   },
   {
@@ -62,6 +70,7 @@ export const routes: Routes = [
       { path: 'hardware', component: HardwareItemsComponent },
       // Task Cards — Analyse de Maintenance (MTA)
       { path: 'tasks', component: TaskCardsComponent },
+      { path: 'maintenance-tasks', component: MaintenanceTaskCrudComponent },
       // FMECA / AMDEC — Analyse de Fiabilité
       { path: 'fmeca', component: FmecaComponent },
       // LORA — Level of Repair Analysis

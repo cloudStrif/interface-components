@@ -1,0 +1,990 @@
+<div class="w-full h-full flex flex-col font-sans select-none overflow-hidden bg-slate-100">
+
+  <header class="bg-white border-b border-slate-200 px-6 py-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 shrink-0 shadow-xs z-20">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-700 via-indigo-600 to-blue-500 text-white flex items-center justify-center shadow-md shadow-indigo-100 shrink-0">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-base font-extrabold text-slate-900 tracking-tight">CRUD Adaptatif sur Modèle IR</h1>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+            {{ taskDef()?.name || 'Entité' }} ({{ allColumns().length }} colonnes)
+          </span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            {{ fkColumns().length }} Relation(s) FK
+          </span>
+        </div>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Formulaires réactifs générés dynamiquement par introspection de n'importe quel objet IRModelJSON
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 rounded-lg border border-slate-200 text-xs">
+        <span class="text-slate-500 font-medium">Entité cible :</span>
+        <select
+          [ngModel]="taskService.selectedEntityName()"
+          (ngModelChange)="onEntityChange($event)"
+          class="font-mono font-bold text-slate-800 bg-white border border-slate-200 rounded px-2 py-0.5 text-xs cursor-pointer focus:outline-none focus:ring-1 focus:ring-indigo-500"
+        >
+          @for (e of taskService.availableEntities(); track e) {
+            <option [value]="e">{{ e }}</option>
+          }
+        </select>
+      </div>
+
+      <button
+        type="button"
+        (click)="openImportModal()"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg shadow-xs transition-colors cursor-pointer"
+        title="Coller un autre JSON IR pour voir l'adaptation automatique"
+      >
+        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+        </svg>
+        <span>Changer de JSON IR</span>
+      </button>
+
+      <button
+        type="button"
+        (click)="openCreateModal()"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-all cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>Créer un enregistrement</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="bg-white border-b border-slate-200 px-6 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shrink-0 z-10">
+    <div class="flex flex-wrap items-center gap-3 flex-1">
+      <div class="relative w-full sm:w-72">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </span>
+        <input
+          type="text"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+          placeholder="Rechercher dans les enregistrements..."
+          class="w-full pl-8 pr-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:bg-white transition-all"
+        />
+      </div>
+
+      <div class="flex items-center gap-1.5 text-xs">
+        <span class="text-slate-500 font-medium">Statut :</span>
+        <select
+          [ngModel]="selectedStatusFilter()"
+          (ngModelChange)="selectedStatusFilter.set($event)"
+          class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-slate-700 cursor-pointer focus:outline-none focus:ring-1 focus:ring-indigo-500"
+        >
+          <option value="ALL">Tous les statuts</option>
+          @for (opt of statusOptions(); track opt) {
+            <option [value]="opt">{{ opt }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="flex items-center gap-1.5 text-xs">
+        <span class="text-slate-500 font-medium">Criticité :</span>
+        <select
+          [ngModel]="selectedCriticalityFilter()"
+          (ngModelChange)="selectedCriticalityFilter.set($event)"
+          class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1 text-slate-700 cursor-pointer focus:outline-none focus:ring-1 focus:ring-indigo-500"
+        >
+          <option value="ALL">Toutes</option>
+          @for (crit of criticalityOptions(); track crit) {
+            <option [value]="crit">{{ crit }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1 border border-slate-200 rounded-lg p-0.5 bg-slate-50">
+      <button
+        type="button"
+        (click)="displayMode.set('table')"
+        class="px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer flex items-center gap-1"
+        [ngClass]="displayMode() === 'table' ? 'bg-white text-indigo-700 shadow-2xs font-semibold' : 'text-slate-600 hover:text-slate-900'"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+        </svg>
+        <span>Tableau</span>
+      </button>
+
+      <button
+        type="button"
+        (click)="displayMode.set('cards')"
+        class="px-2.5 py-1 text-xs font-medium rounded-md transition-all cursor-pointer flex items-center gap-1"
+        [ngClass]="displayMode() === 'cards' ? 'bg-white text-indigo-700 shadow-2xs font-semibold' : 'text-slate-600 hover:text-slate-900'"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+        </svg>
+        <span>Cartes</span>
+      </button>
+    </div>
+  </div>
+
+  <main class="flex-1 relative overflow-hidden flex min-h-0">
+    <div class="flex-1 overflow-auto p-6">
+
+      @if (filteredTasks().length === 0) {
+        <div class="h-80 flex flex-col items-center justify-center text-center p-8 bg-white rounded-2xl border border-slate-200">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold text-slate-800">Aucun enregistrement pour {{ taskDef()?.name }}</h3>
+          <p class="text-xs text-slate-500 mt-1 max-w-sm">
+            Créez un nouvel enregistrement d'après les spécifications de votre modèle IR.
+          </p>
+          <button
+            type="button"
+            (click)="openCreateModal()"
+            class="mt-4 px-3 py-1.5 text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors cursor-pointer"
+          >
+            + Créer
+          </button>
+        </div>
+      }
+
+      @if (filteredTasks().length > 0 && displayMode() === 'table') {
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase font-bold text-slate-500 tracking-wider">
+                <th class="py-3 px-4">Identité & Désignation</th>
+                @for (col of fkColumns(); track col.name) {
+                  <th class="py-3 px-4">Relation FK : {{ col.referencesEntity }}</th>
+                }
+                <th class="py-3 px-4">Statut / Criticité</th>
+                <th class="py-3 px-4">Entités Liées (1:N)</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              @for (task of filteredTasks(); track task.id) {
+                <tr class="hover:bg-slate-50/70 transition-colors group">
+                  <td class="py-3 px-4">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-2 h-2 rounded-full mt-1.5 shrink-0" [ngClass]="task['activeFlag'] !== false ? 'bg-emerald-500' : 'bg-slate-300'"></span>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                          <span class="font-mono font-bold text-slate-900">{{ task['identifier'] || task.id.substring(0, 8) }}</span>
+                          @if (task['version']) {
+                            <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-100 text-slate-600">v{{ task['version'] }}</span>
+                          }
+                        </div>
+                        <div class="font-medium text-slate-700 text-xs mt-0.5 line-clamp-1">{{ task['name'] || 'Sans libellé' }}</div>
+                        @if (task['description']) {
+                          <div class="text-[11px] text-slate-400 line-clamp-1 mt-0.5">{{ task['description'] }}</div>
+                        }
+                      </div>
+                    </div>
+                  </td>
+
+                  @for (col of fkColumns(); track col.name) {
+                    <td class="py-3 px-4 whitespace-nowrap">
+                      @if (getReferencedOption(col.referencesEntity, task[col.name]); as refOpt) {
+                        <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-900 text-[11px]">
+                          <span class="font-mono font-bold text-indigo-700">{{ refOpt.code }}</span>
+                          <span class="text-slate-600 truncate max-w-[140px]">{{ refOpt.label }}</span>
+                        </div>
+                      } @else {
+                        <span class="text-slate-400 italic text-[11px]">Non affecté</span>
+                      }
+                    </td>
+                  }
+
+                  <td class="py-3 px-4 whitespace-nowrap">
+                    <div class="flex flex-col gap-1">
+                      @if (task['status']) {
+                        <div>
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border" [ngClass]="getStatusBadge(task['status'])">
+                            {{ task['status'] }}
+                          </span>
+                        </div>
+                      }
+                      @if (task['safetyCriticality']) {
+                        <div>
+                          <span class="px-2 py-0.5 rounded text-[10px] font-medium border" [ngClass]="getCriticalityBadge(task['safetyCriticality'])">
+                            {{ task['safetyCriticality'] }}
+                          </span>
+                        </div>
+                      }
+                    </div>
+                  </td>
+
+                  <td class="py-3 px-4 whitespace-nowrap">
+                    @if (taskService.getChildItemsForTask(task.id); as children) {
+                      <div class="flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                          {{ children.length }} {{ childDef()?.name || 'élément(s)' }}
+                        </span>
+                      </div>
+                    }
+                  </td>
+
+                  <td class="py-3 px-4 text-right whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1">
+                      <button
+                        type="button"
+                        (click)="inspectTask(task)"
+                        class="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+                        title="Inspecter le modèle et les relations"
+                      >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                      </button>
+
+                      <button
+                        type="button"
+                        (click)="openEditModal(task)"
+                        class="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                        title="Modifier l'enregistrement"
+                      >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                      </button>
+
+                      <button
+                        type="button"
+                        (click)="duplicateTask(task)"
+                        class="p-1.5 text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors cursor-pointer"
+                        title="Dupliquer"
+                      >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                      </button>
+
+                      <button
+                        type="button"
+                        (click)="confirmDelete(task)"
+                        class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                        title="Supprimer"
+                      >
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+      @if (filteredTasks().length > 0 && displayMode() === 'cards') {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          @for (task of filteredTasks(); track task.id) {
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full" [ngClass]="task['activeFlag'] !== false ? 'bg-emerald-500' : 'bg-slate-300'"></span>
+                    <span class="font-mono font-bold text-xs text-slate-900">{{ task['identifier'] || task.id.substring(0, 8) }}</span>
+                    @if (task['version']) {
+                      <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-100 text-slate-600">v{{ task['version'] }}</span>
+                    }
+                  </div>
+                  @if (task['status']) {
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border" [ngClass]="getStatusBadge(task['status'])">
+                      {{ task['status'] }}
+                    </span>
+                  }
+                </div>
+
+                <h3 class="font-bold text-slate-900 text-sm mb-1 line-clamp-2">{{ task['name'] || 'Sans nom' }}</h3>
+                <p class="text-xs text-slate-500 mb-4 line-clamp-2">{{ task['description'] || 'Aucune description saisie' }}</p>
+
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 mb-3 space-y-1.5 text-xs">
+                  <div class="text-[10px] uppercase font-bold text-slate-400">Relations Modèle IR</div>
+                  <div class="flex items-center gap-1.5 flex-wrap text-[11px]">
+                    @for (col of fkColumns(); track col.name) {
+                      @if (getReferencedOption(col.referencesEntity, task[col.name]); as refOpt) {
+                        <span class="px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200 font-mono text-indigo-700 font-bold truncate max-w-[140px]">
+                          🔗 {{ refOpt.code }}
+                        </span>
+                      }
+                    }
+                    <span class="text-slate-400">&rarr;</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-200 font-mono text-slate-700 font-bold">
+                      {{ taskDef()?.name }}
+                    </span>
+                    <span class="text-slate-400">&rarr;</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 font-mono text-emerald-800 font-bold">
+                      {{ taskService.getChildItemsForTask(task.id).length }} {{ childDef()?.name || 'Enfants' }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-[10px] font-mono text-slate-400">UUID: {{ task.id.substring(0, 8) }}...</span>
+                <div class="flex items-center gap-1">
+                  <button
+                    type="button"
+                    (click)="inspectTask(task)"
+                    class="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+                    title="Inspecter"
+                  >
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="openEditModal(task)"
+                    class="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                    title="Modifier"
+                  >
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    (click)="confirmDelete(task)"
+                    class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                    title="Supprimer"
+                  >
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    @if (inspectedTask(); as task) {
+      <aside class="w-96 border-l border-slate-200 bg-white flex flex-col shadow-xl z-20 shrink-0 animate-in slide-in-from-right-4 duration-150">
+        <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <div class="min-w-0">
+            <span class="text-[10px] font-mono text-indigo-600 uppercase font-bold tracking-wider">Inspecteur {{ taskDef()?.name }}</span>
+            <h2 class="text-sm font-bold text-slate-900 font-mono truncate">{{ task['identifier'] || task.id }}</h2>
+          </div>
+          <button
+            type="button"
+            (click)="closeInspector()"
+            class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="flex border-b border-slate-200 bg-slate-100/70 p-1 text-xs font-semibold gap-1 shrink-0">
+          <button
+            type="button"
+            (click)="activeInspectorTab.set('details')"
+            class="flex-1 py-1.5 rounded-lg text-center transition-all cursor-pointer"
+            [ngClass]="activeInspectorTab() === 'details' ? 'bg-white text-indigo-700 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'"
+          >
+            Attributs
+          </button>
+          <button
+            type="button"
+            (click)="activeInspectorTab.set('relations')"
+            class="flex-1 py-1.5 rounded-lg text-center transition-all cursor-pointer"
+            [ngClass]="activeInspectorTab() === 'relations' ? 'bg-white text-indigo-700 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'"
+          >
+            Relations FK
+          </button>
+          <button
+            type="button"
+            (click)="activeInspectorTab.set('children')"
+            class="flex-1 py-1.5 rounded-lg text-center transition-all cursor-pointer"
+            [ngClass]="activeInspectorTab() === 'children' ? 'bg-white text-indigo-700 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'"
+          >
+            Enfants
+          </button>
+          <button
+            type="button"
+            (click)="activeInspectorTab.set('json')"
+            class="flex-1 py-1.5 rounded-lg text-center transition-all cursor-pointer"
+            [ngClass]="activeInspectorTab() === 'json' ? 'bg-white text-indigo-700 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'"
+          >
+            JSON
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 text-xs space-y-4">
+          @if (activeInspectorTab() === 'details') {
+            <div class="space-y-3">
+              <div>
+                <label class="text-[10px] text-slate-400 font-bold uppercase block mb-0.5">Désignation</label>
+                <div class="font-semibold text-slate-800 text-sm">{{ task['name'] || 'Sans nom' }}</div>
+              </div>
+
+              @if (task['description']) {
+                <div>
+                  <label class="text-[10px] text-slate-400 font-bold uppercase block mb-0.5">Description</label>
+                  <p class="text-slate-600 leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100">{{ task['description'] }}</p>
+                </div>
+              }
+
+              <div class="space-y-2 pt-2 border-t border-slate-100">
+                @for (col of allColumns(); track col.name) {
+                  @if (task[col.name] !== undefined && task[col.name] !== null && !col.isForeignKey) {
+                    <div class="flex items-center justify-between p-2 bg-slate-50 rounded-lg border border-slate-100">
+                      <span class="text-[10px] text-slate-400 font-mono">{{ col.name }}</span>
+                      <span class="font-semibold text-slate-800 font-mono text-[11px] truncate max-w-[180px]">{{ task[col.name] }}</span>
+                    </div>
+                  }
+                }
+              </div>
+            </div>
+          }
+
+          @if (activeInspectorTab() === 'relations') {
+            <div class="space-y-4">
+              @for (col of fkColumns(); track col.name) {
+                <div class="p-3.5 bg-indigo-50/60 rounded-xl border border-indigo-200/80">
+                  <div class="text-[10px] uppercase font-bold text-indigo-700 tracking-wider mb-1.5 flex items-center gap-1.5">
+                    <span>🔗</span>
+                    <span>Clé Étrangère : {{ col.referencesEntity }} ({{ col.name }})</span>
+                  </div>
+                  @if (getReferencedOption(col.referencesEntity, task[col.name]); as refOpt) {
+                    <div class="space-y-1">
+                      <div class="font-mono font-bold text-indigo-950">{{ refOpt.code }}</div>
+                      <div class="text-xs text-indigo-900 font-medium">{{ refOpt.label }}</div>
+                      @if (refOpt.description) {
+                        <div class="text-[11px] text-indigo-700/80 mt-1">{{ refOpt.description }}</div>
+                      }
+                      <div class="mt-2 text-[10px] font-mono text-slate-400 break-all">ID: {{ task[col.name] }}</div>
+                    </div>
+                  } @else {
+                    <div class="text-xs text-slate-500 italic">Aucune relation liée (valeur NULL).</div>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeInspectorTab() === 'children') {
+            <div class="space-y-2.5">
+              @for (child of taskService.getChildItemsForTask(task.id); track child.id) {
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="font-mono font-bold text-xs text-indigo-700">{{ child['identifier'] || child.id }}</span>
+                    @if (child['durationMinutes']) {
+                      <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-white border border-slate-200 text-slate-700">
+                        {{ child['durationMinutes'] }} min
+                      </span>
+                    }
+                  </div>
+                  <div class="font-semibold text-slate-800 text-xs">{{ child['name'] || 'Élément enfant' }}</div>
+                  @if (child['description']) {
+                    <div class="text-[11px] text-slate-500 mt-1 leading-relaxed">{{ child['description'] }}</div>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeInspectorTab() === 'json') {
+            <pre class="p-3 bg-slate-900 text-emerald-400 rounded-xl font-mono text-[10px] overflow-x-auto leading-relaxed">{{ getTaskJson(task) }}</pre>
+          }
+        </div>
+      </aside>
+    }
+  </main>
+
+  @if (showFormModal()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
+      <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+
+        <div class="px-6 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">
+              {{ isEditMode() ? '✎' : '+' }}
+            </div>
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">
+                {{ isEditMode() ? 'Modifier ' + taskDef()?.name : 'Créer un nouvel enregistrement ' + taskDef()?.name }}
+              </h2>
+              <p class="text-xs text-slate-500">
+                Champs et contraintes générés dynamiquement depuis l'IR ({{ allColumns().length }} colonnes)
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            (click)="closeFormModal()"
+            class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="flex border-b border-slate-200 bg-slate-100/60 px-6 pt-2 gap-1 text-xs font-semibold overflow-x-auto shrink-0">
+          <button
+            type="button"
+            (click)="activeFormTab.set('general')"
+            class="px-3.5 py-2 rounded-t-xl transition-all cursor-pointer flex items-center gap-1.5"
+            [ngClass]="activeFormTab() === 'general' ? 'bg-white text-indigo-700 border-t border-x border-slate-200 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900'"
+          >
+            <span>📌</span>
+            <span>Identité ({{ getGeneralColumns().length }})</span>
+          </button>
+
+          @if (fkColumns().length > 0) {
+            <button
+              type="button"
+              (click)="activeFormTab.set('relations')"
+              class="px-3.5 py-2 rounded-t-xl transition-all cursor-pointer flex items-center gap-1.5"
+              [ngClass]="activeFormTab() === 'relations' ? 'bg-white text-indigo-700 border-t border-x border-slate-200 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900'"
+            >
+              <span>🔗</span>
+              <span>Relations FK ({{ fkColumns().length }})</span>
+            </button>
+          }
+
+          <button
+            type="button"
+            (click)="activeFormTab.set('children')"
+            class="px-3.5 py-2 rounded-t-xl transition-all cursor-pointer flex items-center gap-1.5"
+            [ngClass]="activeFormTab() === 'children' ? 'bg-white text-indigo-700 border-t border-x border-slate-200 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900'"
+          >
+            <span>🪜</span>
+            <span>{{ childDef()?.name || 'Enfants 1:N' }} ({{ formChildItems().length }})</span>
+          </button>
+
+          @if (getNumberColumns().length > 0) {
+            <button
+              type="button"
+              (click)="activeFormTab.set('numbers')"
+              class="px-3.5 py-2 rounded-t-xl transition-all cursor-pointer flex items-center gap-1.5"
+              [ngClass]="activeFormTab() === 'numbers' ? 'bg-white text-indigo-700 border-t border-x border-slate-200 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900'"
+            >
+              <span>⏱️</span>
+              <span>Nombres & Métriques ({{ getNumberColumns().length }})</span>
+            </button>
+          }
+
+          @if (getDateColumns().length > 0) {
+            <button
+              type="button"
+              (click)="activeFormTab.set('dates')"
+              class="px-3.5 py-2 rounded-t-xl transition-all cursor-pointer flex items-center gap-1.5"
+              [ngClass]="activeFormTab() === 'dates' ? 'bg-white text-indigo-700 border-t border-x border-slate-200 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900'"
+            >
+              <span>📅</span>
+              <span>Dates & Validité ({{ getDateColumns().length }})</span>
+            </button>
+          }
+
+          @if (getTextColumns().length > 0) {
+            <button
+              type="button"
+              (click)="activeFormTab.set('docs')"
+              class="px-3.5 py-2 rounded-t-xl transition-all cursor-pointer flex items-center gap-1.5"
+              [ngClass]="activeFormTab() === 'docs' ? 'bg-white text-indigo-700 border-t border-x border-slate-200 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900'"
+            >
+              <span>📝</span>
+              <span>Documentation ({{ getTextColumns().length }})</span>
+            </button>
+          }
+        </div>
+
+        <form [formGroup]="taskForm" (ngSubmit)="saveTask()" class="flex-1 overflow-y-auto p-6 space-y-5 text-xs">
+
+          @if (activeFormTab() === 'general') {
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              @for (col of getGeneralColumns(); track col.name) {
+                <div [class.md:col-span-2]="col.name === 'name' || col.name === 'description'">
+                  <label class="block font-semibold text-slate-700 mb-1">
+                    {{ col.name }}
+                    @if (!col.nullable) { <span class="text-rose-500">*</span> }
+                    <span class="text-[10px] font-mono text-slate-400 font-normal">({{ col.sqlType }})</span>
+                  </label>
+
+                  @if (col.isEnum) {
+                    <select
+                      [formControlName]="col.name"
+                      class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:bg-white text-xs"
+                    >
+                      @for (val of taskService.getEnumValues(col.enumRef); track val) {
+                        <option [value]="val">{{ val }}</option>
+                      }
+                    </select>
+                  } @else if (col.sqlType.includes('BOOLEAN')) {
+                    <label class="flex items-center gap-2 p-2 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer">
+                      <input type="checkbox" [formControlName]="col.name" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                      <span class="font-medium text-slate-700">{{ col.name }} (Actif)</span>
+                    </label>
+                  } @else {
+                    <input
+                      type="text"
+                      [formControlName]="col.name"
+                      class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:bg-white text-xs"
+                      [placeholder]="'Ex: ' + (col.defaultValue || col.name)"
+                    />
+                  }
+
+                  @if (col.documentation) {
+                    <p class="text-[10px] text-slate-400 mt-0.5">{{ col.documentation }}</p>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeFormTab() === 'relations') {
+            <div class="space-y-4">
+              @for (col of fkColumns(); track col.name) {
+                <div class="p-4 bg-indigo-50/50 rounded-2xl border border-indigo-200 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="text-base">🔗</span>
+                      <h3 class="text-xs font-bold text-indigo-950">
+                        Relation Clé Étrangère : <code class="px-1.5 py-0.5 bg-indigo-100 rounded text-indigo-900 font-mono">{{ col.name }}</code>
+                      </h3>
+                    </div>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-white border border-indigo-200 text-indigo-700">
+                      Cible : {{ col.referencesEntity }}
+                    </span>
+                  </div>
+
+                  @if (col.documentation) {
+                    <p class="text-xs text-indigo-800/80">{{ col.documentation }}</p>
+                  }
+
+                  <div>
+                    <label class="block font-semibold text-slate-700 text-xs mb-1">
+                      Sélectionner l'entité liée {{ col.referencesEntity }} :
+                    </label>
+
+                    <select
+                      [formControlName]="col.name"
+                      class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs font-medium"
+                    >
+                      <option [ngValue]="null">-- Aucun lien (NULL) --</option>
+                      @for (opt of getFkOptions(col.referencesEntity); track opt.id) {
+                        <option [value]="opt.id">
+                          {{ opt.code }} — {{ opt.label }}
+                        </option>
+                      }
+                    </select>
+                  </div>
+
+                  @if (getReferencedOption(col.referencesEntity, taskForm.get(col.name)?.value); as selectedOpt) {
+                    <div class="p-3 bg-white rounded-xl border border-indigo-200 flex items-start gap-3 shadow-2xs">
+                      <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0">
+                        FK
+                      </div>
+                      <div class="min-w-0">
+                        <div class="font-mono font-bold text-indigo-950">{{ selectedOpt.code }}</div>
+                        <div class="font-semibold text-slate-800">{{ selectedOpt.label }}</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">{{ selectedOpt.description }}</div>
+                        <div class="text-[9px] font-mono text-slate-400 mt-1">ID Cible : {{ selectedOpt.id }}</div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeFormTab() === 'children') {
+            <div class="space-y-4">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-200">
+                <div>
+                  <h3 class="text-xs font-bold text-slate-900">
+                    Collection d'éléments enfants 1:N : <strong class="text-indigo-600 font-mono">{{ childDef()?.name || 'Éléments liés' }}</strong>
+                  </h3>
+                  <p class="text-[11px] text-slate-500">
+                    Ces éléments sont reliés à l'enregistrement principal via leur clé étrangère.
+                  </p>
+                </div>
+                <div class="text-xs font-mono font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
+                  {{ formChildItems().length }} élément(s)
+                </div>
+              </div>
+
+              <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+                <div class="text-[11px] font-bold text-slate-700 uppercase">Ajouter un élément enfant</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input
+                    type="text"
+                    [ngModel]="newChildIdentifier()"
+                    (ngModelChange)="newChildIdentifier.set($event)"
+                    [ngModelOptions]="{standalone: true}"
+                    placeholder="Code / Réf."
+                    class="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs"
+                  />
+                  <input
+                    type="text"
+                    [ngModel]="newChildName()"
+                    (ngModelChange)="newChildName.set($event)"
+                    [ngModelOptions]="{standalone: true}"
+                    placeholder="Désignation de l'élément *"
+                    class="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs sm:col-span-2"
+                  />
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="text-slate-500 text-[11px]">Durée (min) :</span>
+                    <input
+                      type="number"
+                      [ngModel]="newChildDuration()"
+                      (ngModelChange)="newChildDuration.set($event)"
+                      [ngModelOptions]="{standalone: true}"
+                      class="w-20 px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    (click)="addChildItem()"
+                    [disabled]="!newChildName().trim()"
+                    class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-semibold rounded-lg text-xs transition-colors cursor-pointer"
+                  >
+                    + Ajouter
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                @for (child of formChildItems(); track child.id; let idx = $index) {
+                  <div class="p-3 bg-white rounded-xl border border-slate-200 flex items-center justify-between gap-3 shadow-2xs">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-6 h-6 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center justify-center font-bold text-xs shrink-0">
+                        {{ child['stepNumber'] || idx + 1 }}
+                      </span>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                          <span class="font-mono font-bold text-xs text-slate-900">{{ child['identifier'] || child.id }}</span>
+                          <span class="text-xs font-semibold text-slate-800">{{ child['name'] }}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        (click)="moveChildUp(idx)"
+                        [disabled]="idx === 0"
+                        class="p-1 text-slate-400 hover:text-slate-800 disabled:opacity-20 rounded"
+                      >
+                        ▲
+                      </button>
+                      <button
+                        type="button"
+                        (click)="moveChildDown(idx)"
+                        [disabled]="idx === formChildItems().length - 1"
+                        class="p-1 text-slate-400 hover:text-slate-800 disabled:opacity-20 rounded"
+                      >
+                        ▼
+                      </button>
+                      <button
+                        type="button"
+                        (click)="removeFormChildItem(idx)"
+                        class="p-1 text-slate-400 hover:text-rose-600 rounded ml-1"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          @if (activeFormTab() === 'numbers') {
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              @for (col of getNumberColumns(); track col.name) {
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">
+                    {{ col.name }}
+                    <span class="text-[10px] font-mono text-slate-400 font-normal">({{ col.sqlType }})</span>
+                  </label>
+                  <input
+                    type="number"
+                    step="any"
+                    [formControlName]="col.name"
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:bg-white text-xs"
+                  />
+                  @if (col.documentation) {
+                    <p class="text-[10px] text-slate-400 mt-0.5">{{ col.documentation }}</p>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeFormTab() === 'dates') {
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              @for (col of getDateColumns(); track col.name) {
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">
+                    {{ col.name }}
+                    <span class="text-[10px] font-mono text-slate-400 font-normal">({{ col.sqlType }})</span>
+                  </label>
+                  <input
+                    type="date"
+                    [formControlName]="col.name"
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:bg-white text-xs"
+                  />
+                  @if (col.documentation) {
+                    <p class="text-[10px] text-slate-400 mt-0.5">{{ col.documentation }}</p>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          @if (activeFormTab() === 'docs') {
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              @for (col of getTextColumns(); track col.name) {
+                <div class="md:col-span-2">
+                  <label class="block font-semibold text-slate-700 mb-1">
+                    {{ col.name }}
+                    <span class="text-[10px] font-mono text-slate-400 font-normal">({{ col.sqlType }})</span>
+                  </label>
+                  <textarea
+                    rows="3"
+                    [formControlName]="col.name"
+                    class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:bg-white text-xs"
+                  ></textarea>
+                  @if (col.documentation) {
+                    <p class="text-[10px] text-slate-400 mt-0.5">{{ col.documentation }}</p>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </form>
+
+        <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between shrink-0">
+          <button
+            type="button"
+            (click)="closeFormModal()"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200 transition-colors cursor-pointer"
+          >
+            Annuler
+          </button>
+
+          <button
+            type="button"
+            (click)="saveTask()"
+            [disabled]="taskForm.invalid"
+            class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
+          >
+            <span>✓</span>
+            <span>{{ isEditMode() ? 'Mettre à jour' : 'Enregistrer' }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showImportModal()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
+      <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+          <h3 class="text-sm font-bold text-slate-900">Charger un autre modèle JSON IR</h3>
+          <button
+            type="button"
+            (click)="closeImportModal()"
+            class="p-1 text-slate-400 hover:text-slate-700 rounded cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <p class="text-xs text-slate-500">
+          Collez ici n'importe quel objet JSON conforme à <code class="px-1 py-0.5 bg-slate-100 rounded text-slate-800 font-mono">IRModelJSON</code>. Les formulaires, les champs et la détection des relations s'adapteront instantanément.
+        </p>
+
+        <textarea
+          rows="10"
+          [(ngModel)]="customJsonInput"
+          placeholder='{"entities": { "MaintenanceTask": { ... } }, "enums": { ... } }'
+          class="w-full p-3 font-mono text-[11px] bg-slate-900 text-emerald-400 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        ></textarea>
+
+        @if (importError()) {
+          <div class="p-2.5 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700">
+            {{ importError() }}
+          </div>
+        }
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            (click)="closeImportModal()"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer"
+          >
+            Annuler
+          </button>
+          <button
+            type="button"
+            (click)="applyCustomJson()"
+            [disabled]="!customJsonInput.trim()"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 shadow-sm cursor-pointer"
+          >
+            Appliquer le modèle IR
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (showDeleteModal()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-in fade-in duration-150">
+      <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-6 space-y-4">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Confirmer la suppression</h3>
+          <p class="text-xs text-slate-500 mt-1">
+            Êtes-vous sûr de vouloir supprimer définitivement cet enregistrement ?
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            (click)="cancelDelete()"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+          >
+            Annuler
+          </button>
+          <button
+            type="button"
+            (click)="executeDelete()"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-colors cursor-pointer"
+          >
+            Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+</div>
