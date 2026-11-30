@@ -122,17 +122,7 @@
         <span>Dictionnaire de données</span>
       </button>
 
-      <button
-        type="button"
-        (click)="activeViewMode.set('joins')"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-        [ngClass]="activeViewMode() === 'joins' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'"
-      >
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-        </svg>
-        <span>Tables de jonction N:M ({{ modelStats().joinTablesCount }})</span>
-      </button>
+
 
       <button
         type="button"
@@ -199,54 +189,113 @@
         #canvasContainer
         class="flex-1 h-full min-h-0 relative overflow-auto bg-slate-100 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] cursor-default"
       >
-        <!-- Contrôles flottants de Zoom & Disposition (Sticky pour rester toujours visibles lors du scroll) -->
-        <div class="sticky top-4 left-4 z-20 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-md p-1.5 rounded-xl border border-slate-200 shadow-md ml-4 mt-4">
-          <button
-            type="button"
-            (click)="zoomOut()"
-            [disabled]="zoomLevel() <= 0.4"
-            class="p-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg disabled:opacity-30 cursor-pointer transition-colors"
-            title="Zoom arrière (-15%)"
-          >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
-            </svg>
-          </button>
+        <!-- Contrôles épurés : Domaine, Zoom, Alignement & Focus (Discrets et sobres) -->
+        <div class="sticky top-4 left-4 z-30 inline-flex flex-wrap items-center gap-2 bg-white/95 backdrop-blur-sm p-1.5 rounded-xl border border-slate-200 shadow-sm ml-4 mt-4">
+          <!-- Filtre de Domaine métier -->
+          <div class="flex items-center gap-1.5 pr-1">
+            <span class="text-xs text-slate-500 font-medium">Domaine :</span>
+            <select
+              [ngModel]="selectedDomain()"
+              (ngModelChange)="onDomainChange($event)"
+              class="text-xs bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 cursor-pointer focus:outline-none focus:ring-1 focus:ring-slate-400"
+            >
+              @for (dom of availableDomains(); track dom.id) {
+                <option [value]="dom.id">{{ dom.label }} ({{ dom.count }})</option>
+              }
+            </select>
+          </div>
 
-          <button
-            type="button"
-            (click)="resetZoom()"
-            class="px-2 py-1 text-xs font-mono font-bold text-slate-700 hover:bg-slate-100 rounded-lg cursor-pointer"
-            title="Réinitialiser zoom (100%)"
-          >
-            {{ (zoomLevel() * 100).toFixed(0) }}%
-          </button>
+          <div class="w-px h-4 bg-slate-200"></div>
 
-          <button
-            type="button"
-            (click)="zoomIn()"
-            [disabled]="zoomLevel() >= 1.8"
-            class="p-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg disabled:opacity-30 cursor-pointer transition-colors"
-            title="Zoom avant (+15%)"
-          >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-            </svg>
-          </button>
+          <!-- Zoom -->
+          <div class="flex items-center gap-0.5">
+            <button
+              type="button"
+              (click)="zoomOut()"
+              [disabled]="zoomLevel() <= 0.4"
+              class="p-1 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded disabled:opacity-30 cursor-pointer"
+              title="Zoom arrière"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+              </svg>
+            </button>
 
-          <div class="w-px h-4 bg-slate-200 mx-1"></div>
+            <button
+              type="button"
+              (click)="resetZoom()"
+              class="px-1.5 py-0.5 text-xs font-mono font-medium text-slate-600 hover:bg-slate-100 rounded cursor-pointer"
+              title="Réinitialiser zoom (100%)"
+            >
+              {{ (zoomLevel() * 100).toFixed(0) }}%
+            </button>
 
+            <button
+              type="button"
+              (click)="zoomIn()"
+              [disabled]="zoomLevel() >= 1.8"
+              class="p-1 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded disabled:opacity-30 cursor-pointer"
+              title="Zoom avant"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="w-px h-4 bg-slate-200"></div>
+
+          <!-- Réaligner -->
           <button
             type="button"
             (click)="autoLayout()"
-            class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
-            title="Réorganiser les tables sur la grille"
+            class="px-2 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+            title="Réorganiser toutes les tables sur la grille"
           >
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-            </svg>
-            <span>Réaligner</span>
+            Réaligner
           </button>
+
+          <!-- Rapprocher tables liées (si sélection) -->
+          @if (selectedEntity(); as active) {
+            <button
+              type="button"
+              (click)="clusterConnectedEntities()"
+              class="px-2.5 py-1 text-xs font-medium rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors cursor-pointer"
+              title="Rapprocher les tables liées autour de la sélection"
+            >
+              Regrouper les tables liées
+            </button>
+          }
+
+          <div class="w-px h-4 bg-slate-200"></div>
+
+          <!-- Mode Focus -->
+          <button
+            type="button"
+            (click)="toggleFocusMode()"
+            class="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer"
+            [ngClass]="focusMode() ? 'text-indigo-700 bg-indigo-50/60' : 'text-slate-500 hover:bg-slate-100'"
+            title="Afficher uniquement les liens de la table active"
+          >
+            <span class="w-1.5 h-1.5 rounded-full" [ngClass]="focusMode() ? 'bg-indigo-600' : 'bg-slate-400'"></span>
+            <span>{{ focusMode() ? 'Liens ciblés' : 'Tous les liens' }}</span>
+          </button>
+
+          <!-- Table sélectionnée -->
+          @if (selectedEntity(); as active) {
+            <div class="w-px h-4 bg-slate-200"></div>
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-100 text-xs text-slate-700 border border-slate-200">
+              <span class="font-mono font-medium">{{ active.tableName }}</span>
+              <button
+                type="button"
+                (click)="selectedEntity.set(null)"
+                class="hover:text-rose-600 transition-colors cursor-pointer text-slate-400"
+                title="Désélectionner"
+              >
+                ✕
+              </button>
+            </div>
+          }
         </div>
 
         <!-- Scène du Canvas mise à l'échelle -->
@@ -259,32 +308,112 @@
           <!-- Calque SVG pour les câbles de relations de clé étrangère (FK) et N:M -->
           <svg class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible">
             <defs>
-              <!-- Marqueur flèche normale -->
-              <marker id="erd-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+              <!-- Marqueur flèche FK (Indigo sobre) -->
+              <marker id="marker-arrow-outgoing" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4f46e5" />
               </marker>
-              <!-- Marqueur flèche active / survolée -->
-              <marker id="erd-arrow-active" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+
+              <!-- Marqueur flèche FK entrante (Émeraude sobre) -->
+              <marker id="marker-arrow-incoming" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+              </marker>
+
+              <!-- Marqueur flèche survolée (Indigo foncé) -->
+              <marker id="marker-arrow-hovered" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4338ca" />
+              </marker>
+
+              <!-- Marqueur flèche par défaut (Gris discret) -->
+              <marker id="marker-arrow-default" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94a3b8" />
+              </marker>
+
+              <!-- Marqueur flèche N:M (Ambre discret) -->
+              <marker id="marker-arrow-join" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706" />
               </marker>
             </defs>
 
-            @for (wire of relationshipWires(); track wire.id) {
-              <!-- Tracé de la relation -->
+            @for (wire of visibleWires(); track wire.id) {
+              <!-- 1. Tracé large invisible pour faciliter le survol et le clic à la souris -->
               <path
                 [attr.d]="wire.path"
                 fill="none"
-                [attr.stroke]="isWireHighlighted(wire) ? '#4f46e5' : '#94a3b8'"
-                [attr.stroke-width]="isWireHighlighted(wire) ? '3' : '1.8'"
-                [attr.stroke-dasharray]="wire.kind === 'join' ? '5,4' : 'none'"
-                [attr.marker-end]="isWireHighlighted(wire) ? 'url(#erd-arrow-active)' : 'url(#erd-arrow)'"
-                [attr.opacity]="isWireHighlighted(wire) ? '1' : (hoveredEntity() || selectedEntity() ? '0.25' : '0.75')"
-                class="transition-all duration-200"
+                stroke="transparent"
+                stroke-width="16"
+                class="pointer-events-stroke cursor-pointer"
+                (mouseenter)="hoveredWire.set(wire)"
+                (mouseleave)="hoveredWire.set(null)"
+                (click)="focusAndScrollToEntity(wire.targetEntity)"
               />
 
-              <!-- Puce descriptive au milieu du câble -->
-              @if (isWireHighlighted(wire)) {
-                <circle [attr.cx]="(wire.startX + wire.endX)/2" [attr.cy]="(wire.startY + wire.endY)/2" r="4" fill="#4f46e5" />
+              <!-- 2. Tracé visuel sobre de la relation -->
+              <path
+                [attr.d]="wire.path"
+                fill="none"
+                [attr.stroke]="
+                  getWireRole(wire) === 'hovered' ? '#4338ca' :
+                  getWireRole(wire) === 'outgoing' ? '#4f46e5' :
+                  getWireRole(wire) === 'incoming' ? '#059669' :
+                  (wire.kind === 'join' ? '#d97706' : '#94a3b8')
+                "
+                [attr.stroke-width]="
+                  getWireRole(wire) === 'hovered' ? '2.2' :
+                  (getWireRole(wire) === 'outgoing' || getWireRole(wire) === 'incoming') ? '1.8' : '1.2'
+                "
+                [attr.stroke-dasharray]="wire.kind === 'join' ? '5,3' : 'none'"
+                [attr.marker-end]="
+                  getWireRole(wire) === 'hovered' ? 'url(#marker-arrow-hovered)' :
+                  getWireRole(wire) === 'outgoing' ? 'url(#marker-arrow-outgoing)' :
+                  getWireRole(wire) === 'incoming' ? 'url(#marker-arrow-incoming)' :
+                  (wire.kind === 'join' ? 'url(#marker-arrow-join)' : 'url(#marker-arrow-default)')
+                "
+                [attr.opacity]="
+                  getWireRole(wire) !== 'inactive' ? '1' :
+                  (hoveredEntity() || selectedEntity() ? '0.12' : '0.45')
+                "
+                class="transition-opacity duration-150 pointer-events-none"
+              />
+
+              <!-- Point d'ancrage source (Discret) -->
+              <circle
+                [attr.cx]="wire.startX"
+                [attr.cy]="wire.startY"
+                r="3.5"
+                [attr.fill]="
+                  getWireRole(wire) === 'outgoing' ? '#4f46e5' :
+                  getWireRole(wire) === 'incoming' ? '#059669' :
+                  (getWireRole(wire) === 'hovered' ? '#4338ca' : '#94a3b8')
+                "
+                [attr.opacity]="getWireRole(wire) !== 'inactive' ? '1' : '0.35'"
+                class="pointer-events-none"
+              />
+
+              <!-- Étiquette sobre au milieu du câble uniquement si actif ou survolé -->
+              @if (isWireHighlighted(wire) || hoveredWire()?.id === wire.id) {
+                <g [attr.transform]="'translate(' + wire.midX + ',' + wire.midY + ')'" class="pointer-events-none">
+                  <rect
+                    x="-65"
+                    y="-10"
+                    width="130"
+                    height="20"
+                    rx="5"
+                    fill="#ffffff"
+                    stroke="#cbd5e1"
+                    stroke-width="1"
+                  />
+                  <text
+                    x="0"
+                    y="3.5"
+                    text-anchor="middle"
+                    fill="#334155"
+                    font-size="9"
+                    font-family="monospace"
+                    font-weight="600"
+                  >
+                    {{ wire.kind === 'join' ? 'N:M' : (getWireRole(wire) === 'incoming' ? '◀ ' : '➔ ') }} {{ wire.sourceColumn }}
+                  </text>
+                </g>
               }
             }
           </svg>
@@ -299,70 +428,93 @@
               (mouseenter)="hoveredEntity.set(entity.name)"
               (mouseleave)="hoveredEntity.set(null)"
               (click)="selectEntity(entity)"
-              class="absolute w-[320px] bg-white rounded-xl shadow-md border text-left transition-shadow duration-200 z-20 cursor-grab active:cursor-grabbing group hover:shadow-xl hover:z-30"
-              [ngClass]="selectedEntity()?.name === entity.name ? 'border-indigo-600 ring-2 ring-indigo-500/30' : 'border-slate-200'"
+              class="absolute w-[330px] bg-white rounded-xl shadow-xs border text-left transition-all duration-150 z-20 cursor-grab active:cursor-grabbing hover:shadow-md hover:border-slate-300"
+              [ngClass]="{
+                'border-indigo-500 shadow-md ring-1 ring-indigo-400/30 z-30': getEntityRelationshipStatus(entity.name) === 'selected',
+                'border-indigo-300 shadow-xs': getEntityRelationshipStatus(entity.name) === 'target_fk',
+                'border-emerald-300 shadow-xs': getEntityRelationshipStatus(entity.name) === 'source_fk',
+                'border-slate-200': getEntityRelationshipStatus(entity.name) === 'none',
+                'opacity-40 hover:opacity-80': (selectedEntity() || hoveredEntity()) && getEntityRelationshipStatus(entity.name) === 'none'
+              }"
             >
-              <!-- En-tête de la table -->
+              <!-- En-tête sobre de la table -->
               <div
                 class="px-3.5 py-2.5 rounded-t-xl border-b flex items-center justify-between gap-2 transition-colors"
-                [ngClass]="selectedEntity()?.name === entity.name ? 'bg-indigo-600 text-white border-indigo-700' : 'bg-slate-50 text-slate-800 border-slate-200 group-hover:bg-indigo-50/50'"
+                [ngClass]="{
+                  'bg-indigo-50/70 border-indigo-200 text-indigo-950': getEntityRelationshipStatus(entity.name) === 'selected',
+                  'bg-indigo-50/20 border-indigo-100 text-slate-800': getEntityRelationshipStatus(entity.name) === 'target_fk',
+                  'bg-emerald-50/20 border-emerald-100 text-slate-800': getEntityRelationshipStatus(entity.name) === 'source_fk',
+                  'bg-slate-50/80 border-slate-200 text-slate-800': getEntityRelationshipStatus(entity.name) === 'none'
+                }"
               >
                 <div class="flex items-center gap-2 min-w-0">
-                  <svg class="w-4 h-4 shrink-0" [ngClass]="selectedEntity()?.name === entity.name ? 'text-indigo-200' : 'text-indigo-600'" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
                   <div class="min-w-0">
-                    <div class="text-xs font-bold font-mono truncate leading-tight">{{ entity.tableName }}</div>
-                    <div class="text-[10px] font-sans truncate" [ngClass]="selectedEntity()?.name === entity.name ? 'text-indigo-200' : 'text-slate-500'">{{ entity.name }}</div>
+                    <div class="text-xs font-semibold font-mono truncate leading-tight">{{ entity.tableName }}</div>
+                    <div class="text-[10px] text-slate-500 font-sans truncate">{{ entity.name }}</div>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-1 shrink-0">
-                  @if (entity.abstract) {
-                    <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-amber-100 text-amber-800 border border-amber-300">
-                      Abstract
+                <div class="flex items-center gap-1.5 shrink-0">
+                  @if (getEntityRelationshipStatus(entity.name) === 'target_fk') {
+                    <span class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
+                      Cible FK
                     </span>
                   }
-                  <span
-                    class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold"
-                    [ngClass]="selectedEntity()?.name === entity.name ? 'bg-indigo-800 text-indigo-100' : 'bg-slate-200 text-slate-700'"
-                  >
+                  @if (getEntityRelationshipStatus(entity.name) === 'source_fk') {
+                    <span class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">
+                      Source FK
+                    </span>
+                  }
+                  @if (entity.abstract) {
+                    <span class="px-1.5 py-0.5 rounded text-[9px] font-mono text-amber-700 bg-amber-50 border border-amber-200">
+                      abs
+                    </span>
+                  }
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-mono text-slate-500 bg-slate-100">
                     {{ entity.columns.length }} cols
                   </span>
                 </div>
               </div>
 
               <!-- Liste des colonnes de la table -->
-              <div class="divide-y divide-slate-100 max-h-[380px] overflow-y-auto font-mono text-[11px]">
+              <div class="divide-y divide-slate-100 max-h-[340px] overflow-y-auto font-mono text-[11px]">
                 @for (col of entity.columns; track col.columnName) {
                   <div
                     class="px-3 py-1.5 flex items-center justify-between gap-2 hover:bg-slate-50 transition-colors"
-                    [class.bg-indigo-50/30]="col.isPrimaryKey"
+                    [class.bg-indigo-50/20]="col.isPrimaryKey"
                   >
                     <!-- Nom de colonne & icônes PK / FK -->
                     <div class="flex items-center gap-1.5 min-w-0">
                       @if (col.isPrimaryKey) {
-                        <span class="text-amber-500 text-xs shrink-0" title="Clé primaire (PK)">🔑</span>
+                        <span class="text-amber-500 text-xs shrink-0" title="Clé primaire">🔑</span>
                       } @else if (col.isForeignKey) {
-                        <span class="text-indigo-500 text-xs shrink-0" [title]="'Clé étrangère vers ' + col.referencesEntity">🔗</span>
+                        <span class="text-indigo-500 text-xs shrink-0" title="Clé étrangère">🔗</span>
                       } @else {
-                        <span class="w-3 text-slate-300 shrink-0 text-center">•</span>
+                        <span class="w-2.5 text-slate-300 shrink-0 text-center">•</span>
                       }
 
                       <span
                         class="truncate"
-                        [ngClass]="col.isPrimaryKey ? 'font-bold text-slate-900' : (col.nullable ? 'text-slate-600' : 'font-semibold text-slate-800')"
+                        [ngClass]="col.isPrimaryKey ? 'font-semibold text-slate-900' : (col.isForeignKey ? 'text-indigo-900 font-medium' : 'text-slate-700')"
                       >
                         {{ col.columnName }}
                       </span>
                     </div>
 
-                    <!-- Type SQL & Référence -->
+                    <!-- Type SQL & Bouton discret de saut vers la table liée -->
                     <div class="flex items-center gap-1 shrink-0">
                       @if (col.isForeignKey && col.referencesEntity) {
-                        <span class="text-[9px] px-1 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-sans truncate max-w-[80px]" [title]="'Lien FK vers ' + col.referencesEntity">
+                        <button
+                          type="button"
+                          (click)="$event.stopPropagation(); focusAndScrollToEntity(col.referencesEntity)"
+                          class="text-[9px] px-1.5 py-0.5 rounded text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 transition-colors cursor-pointer truncate max-w-[110px]"
+                          [title]="'Aller à ' + col.referencesEntity"
+                        >
                           &rarr; {{ col.referencesEntity }}
-                        </span>
+                        </button>
                       }
                       <span class="px-1.5 py-0.2 rounded text-[10px] border font-mono" [ngClass]="getSqlTypeBadgeClasses(col.sqlType)">
                         {{ col.sqlType }}
@@ -374,112 +526,262 @@
 
               <!-- Pied de carte avec résumé -->
               @if (entity.documentation) {
-                <div class="px-3 py-1.5 bg-slate-50 rounded-b-xl border-t border-slate-100 text-[10px] text-slate-500 font-sans line-clamp-1 italic">
+                <div class="px-3 py-1.5 bg-slate-50/80 rounded-b-xl border-t border-slate-100 text-[10px] text-slate-400 font-sans line-clamp-1 italic">
                   {{ entity.documentation }}
                 </div>
               }
             </div>
           }
         </div>
-      </div>
 
-      <!-- Volet latéral d'inspection détaillée de la table sélectionnée -->
-      @if (selectedEntity(); as entity) {
-        <aside class="w-96 bg-white border-l border-slate-200 flex flex-col shrink-0 z-20 shadow-xl overflow-hidden animate-in slide-in-from-right duration-200">
-          <!-- En-tête de l'inspecteur -->
-          <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-            <div>
-              <div class="text-[10px] uppercase tracking-wider font-bold text-indigo-600 font-mono">Détails Entité BDD</div>
-              <h2 class="text-sm font-extrabold text-slate-900 leading-tight mt-0.5">{{ entity.name }}</h2>
-              <div class="text-[11px] font-mono text-slate-500">Table: <code class="text-slate-800 font-bold">{{ entity.tableName }}</code></div>
+        <!-- ================================================================================= -->
+        <!-- VOLET D'INSPECTION LATÉRAL (Sobre, discret, non intrusif)                         -->
+        <!-- ================================================================================= -->
+        @if (selectedEntity(); as entity) {
+          <aside
+            class="sticky float-right right-4 top-4 z-40 w-96 max-w-[calc(100vw-340px)] max-h-[calc(100vh-160px)] bg-white/98 backdrop-blur-sm rounded-xl shadow-lg border border-slate-200 flex flex-col overflow-hidden animate-in fade-in duration-100 mr-4 mb-4"
+          >
+            <!-- En-tête compact de l'inspecteur -->
+            <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2 shrink-0">
+              <div class="min-w-0">
+                <h2 class="text-xs font-bold text-slate-900 truncate font-mono">{{ entity.tableName }}</h2>
+                <div class="text-[10px] text-slate-500 truncate">{{ entity.name }}</div>
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  (click)="focusAndScrollToEntity(entity.name)"
+                  class="p-1 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded transition-colors cursor-pointer"
+                  title="Centrer la vue"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  (click)="selectedEntity.set(null)"
+                  class="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded transition-colors cursor-pointer"
+                  title="Fermer (Échap)"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
             </div>
-            <button
-              type="button"
-              (click)="selectedEntity.set(null)"
-              class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
 
-          <!-- Corps du volet d'inspection -->
-          <div class="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
-            <!-- Documentation -->
+            <!-- Onglets internes : Colonnes / Relations / DDL -->
+            <div class="flex border-b border-slate-200 bg-slate-100/60 p-1 gap-1 text-xs font-semibold shrink-0">
+              <button
+                type="button"
+                (click)="inspectorTab.set('columns')"
+                class="flex-1 py-1.5 px-2 rounded-lg text-center transition-all cursor-pointer"
+                [ngClass]="inspectorTab() === 'columns' ? 'bg-white text-indigo-700 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'"
+              >
+                Colonnes ({{ entity.columns.length }})
+              </button>
+              <button
+                type="button"
+                (click)="inspectorTab.set('relations')"
+                class="flex-1 py-1.5 px-2 rounded-lg text-center transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                [ngClass]="inspectorTab() === 'relations' ? 'bg-white text-indigo-700 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'"
+              >
+                <span>Relations</span>
+                @if (selectedEntityRelations(); as rels) {
+                  <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold" [ngClass]="rels.total > 0 ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200 text-slate-600'">
+                    {{ rels.total }}
+                  </span>
+                }
+              </button>
+              <button
+                type="button"
+                (click)="inspectorTab.set('ddl')"
+                class="flex-1 py-1.5 px-2 rounded-lg text-center transition-all cursor-pointer"
+                [ngClass]="inspectorTab() === 'ddl' ? 'bg-white text-indigo-700 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'"
+              >
+                SQL DDL
+              </button>
+            </div>
+
+            <!-- Documentation succincte -->
             @if (entity.documentation) {
-              <div>
-                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Documentation</label>
-                <p class="text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-200 leading-relaxed font-sans text-xs">
-                  {{ entity.documentation }}
-                </p>
+              <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 text-[11px] text-slate-600 italic">
+                {{ entity.documentation }}
               </div>
             }
 
-            <!-- Colonnes et Contraintes -->
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Colonnes ({{ entity.columns.length }})</label>
-                <span class="text-[10px] text-slate-400 font-mono">PK: 🔑 | FK: 🔗</span>
-              </div>
+            <!-- Contenu scrollable selon l'onglet -->
+            <div class="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 text-xs">
+              <!-- Onglet 1: Colonnes -->
+              @if (inspectorTab() === 'columns') {
+                <div class="space-y-2">
+                  <input
+                    type="text"
+                    [ngModel]="inspectorColumnSearch()"
+                    (ngModelChange)="inspectorColumnSearch.set($event)"
+                    placeholder="Filtrer dans les colonnes..."
+                    class="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                  />
 
-              <div class="space-y-2">
-                @for (col of entity.columns; track col.columnName) {
-                  <div class="p-2.5 rounded-lg border bg-white shadow-2xs space-y-1" [class.border-indigo-200]="col.isPrimaryKey || col.isForeignKey" [class.border-slate-200]="!col.isPrimaryKey && !col.isForeignKey">
-                    <div class="flex items-center justify-between gap-1">
-                      <div class="flex items-center gap-1.5 font-mono font-bold text-slate-800">
-                        @if (col.isPrimaryKey) { <span>🔑</span> }
-                        @if (col.isForeignKey) { <span>🔗</span> }
-                        <span>{{ col.columnName }}</span>
+                  <div class="space-y-1.5">
+                    @for (col of filteredInspectorColumns(); track col.columnName) {
+                      <div
+                        class="p-2 rounded-lg border bg-white shadow-2xs flex flex-col gap-1"
+                        [class.border-indigo-200]="col.isPrimaryKey || col.isForeignKey"
+                        [class.border-slate-200]="!col.isPrimaryKey && !col.isForeignKey"
+                      >
+                        <div class="flex items-center justify-between gap-1">
+                          <div class="flex items-center gap-1.5 font-mono font-bold text-slate-800 truncate">
+                            @if (col.isPrimaryKey) { <span class="text-amber-500 text-xs">🔑</span> }
+                            @if (col.isForeignKey) { <span class="text-indigo-600 text-xs font-bold">🔗</span> }
+                            <span>{{ col.columnName }}</span>
+                          </div>
+                          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono border" [ngClass]="getSqlTypeBadgeClasses(col.sqlType)">
+                            {{ col.sqlType }}
+                          </span>
+                        </div>
+
+                        <div class="flex items-center gap-2 text-[10px] text-slate-500">
+                          <span>{{ col.nullable ? 'NULL' : 'NOT NULL' }}</span>
+                          <span>•</span>
+                          <span>JSON: {{ col.jsonType }}</span>
+                          @if (col.defaultValue) {
+                            <span>•</span>
+                            <span class="truncate">Défaut: {{ col.defaultValue }}</span>
+                          }
+                        </div>
+
+                        @if (col.referencesEntity) {
+                          <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                            <span class="text-[10px] text-indigo-700 font-mono">FK ➔ {{ col.referencesEntity }}</span>
+                            <button
+                              type="button"
+                              (click)="focusAndScrollToEntity(col.referencesEntity)"
+                              class="text-[10px] font-semibold text-indigo-600 hover:text-indigo-800 hover:underline cursor-pointer"
+                            >
+                              Voir la table &rarr;
+                            </button>
+                          </div>
+                        }
                       </div>
-                      <span class="px-1.5 py-0.2 rounded text-[10px] font-mono border" [ngClass]="getSqlTypeBadgeClasses(col.sqlType)">
-                        {{ col.sqlType }}
-                      </span>
-                    </div>
+                    }
+                  </div>
+                </div>
+              }
 
-                    <div class="flex items-center gap-2 text-[10px] text-slate-500 font-sans">
-                      <span>{{ col.nullable ? 'NULL' : 'NOT NULL' }}</span>
-                      <span>•</span>
-                      <span>JSON: <code class="font-mono text-slate-700">{{ col.jsonType }}</code></span>
-                      @if (col.defaultValue) {
-                        <span>•</span>
-                        <span>Défaut: <code class="font-mono text-slate-700">{{ col.defaultValue }}</code></span>
+              <!-- Onglet 2: Relations explicites -->
+              @if (inspectorTab() === 'relations') {
+                @if (selectedEntityRelations(); as rels) {
+                  <div class="space-y-4">
+                    <!-- Relations sortantes (FK de cette table) -->
+                    <div>
+                      <div class="text-[10px] uppercase font-bold tracking-wider text-indigo-700 mb-1.5 flex items-center justify-between">
+                        <span>Relations Sortantes (Pointe vers {{ rels.outgoing.length }})</span>
+                        <span class="text-indigo-600 font-mono font-normal">1:N / 1:1</span>
+                      </div>
+
+                      @if (rels.outgoing.length === 0) {
+                        <p class="text-[11px] text-slate-400 italic bg-slate-50 p-2 rounded-lg">Aucune clé étrangère sortante.</p>
+                      } @else {
+                        <div class="space-y-1.5">
+                          @for (out of rels.outgoing; track out.column) {
+                            <div class="p-2.5 rounded-xl border border-indigo-100 bg-indigo-50/30 flex items-center justify-between gap-2">
+                              <div class="min-w-0">
+                                <div class="font-mono text-xs font-bold text-slate-900 truncate">
+                                  {{ out.column }} &rarr; <span class="text-indigo-700">{{ out.targetEntity }}</span>
+                                </div>
+                                <div class="text-[10px] text-slate-500 font-mono">Table cible: {{ out.targetTable }}</div>
+                              </div>
+                              <button
+                                type="button"
+                                (click)="focusAndScrollToEntity(out.targetEntity)"
+                                class="px-2 py-1 text-[10px] font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs transition-colors shrink-0 cursor-pointer"
+                              >
+                                Centrer &rarr;
+                              </button>
+                            </div>
+                          }
+                        </div>
                       }
                     </div>
 
-                    @if (col.referencesEntity) {
-                      <div class="text-[10px] text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded font-mono">
-                        FK vers &rarr; <strong>{{ col.referencesEntity }}</strong>
+                    <!-- Relations entrantes (Tables pointant vers celle-ci) -->
+                    <div>
+                      <div class="text-[10px] uppercase font-bold tracking-wider text-emerald-700 mb-1.5 flex items-center justify-between">
+                        <span>Relations Entrantes (Référencée par {{ rels.incoming.length }})</span>
+                        <span class="text-emerald-600 font-mono font-normal">Tables enfants</span>
                       </div>
-                    }
 
-                    @if (col.documentation) {
-                      <div class="text-[11px] text-slate-600 italic font-sans pt-0.5">
-                        {{ col.documentation }}
+                      @if (rels.incoming.length === 0) {
+                        <p class="text-[11px] text-slate-400 italic bg-slate-50 p-2 rounded-lg">Aucune table ne référence directement cette entité.</p>
+                      } @else {
+                        <div class="space-y-1.5">
+                          @for (inc of rels.incoming; track inc.sourceEntity + inc.column) {
+                            <div class="p-2.5 rounded-xl border border-emerald-100 bg-emerald-50/30 flex items-center justify-between gap-2">
+                              <div class="min-w-0">
+                                <div class="font-mono text-xs font-bold text-slate-900 truncate">
+                                  <span class="text-emerald-700">{{ inc.sourceEntity }}</span> via {{ inc.column }}
+                                </div>
+                                <div class="text-[10px] text-slate-500 font-mono">Table source: {{ inc.sourceTable }}</div>
+                              </div>
+                              <button
+                                type="button"
+                                (click)="focusAndScrollToEntity(inc.sourceEntity)"
+                                class="px-2 py-1 text-[10px] font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs transition-colors shrink-0 cursor-pointer"
+                              >
+                                Centrer &rarr;
+                              </button>
+                            </div>
+                          }
+                        </div>
+                      }
+                    </div>
+
+                    <!-- Relations N:M -->
+                    @if (rels.joins.length > 0) {
+                      <div>
+                        <div class="text-[10px] uppercase font-bold tracking-wider text-amber-700 mb-1.5">
+                          Tables de Jonction N:M ({{ rels.joins.length }})
+                        </div>
+                        <div class="space-y-1.5">
+                          @for (join of rels.joins; track join.name) {
+                            <div class="p-2 rounded-lg border border-amber-200 bg-amber-50/30 text-xs">
+                              <div class="font-mono font-bold text-amber-900">{{ join.tableName }}</div>
+                              <div class="text-[10px] text-slate-600">
+                                {{ join.leftEntity }} &harr; {{ join.rightEntity }}
+                              </div>
+                            </div>
+                          }
+                        </div>
                       </div>
                     }
                   </div>
                 }
-              </div>
-            </div>
+              }
 
-            <!-- DDL SQL spécifique pour cette table -->
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">DDL SQL de la table</label>
-                <button
-                  type="button"
-                  (click)="copyToClipboard(getEntitySqlDdl(entity))"
-                  class="text-[10px] text-indigo-600 hover:text-indigo-800 font-semibold cursor-pointer"
-                >
-                  {{ isCopied() ? 'Copié !' : 'Copier SQL' }}
-                </button>
-              </div>
-              <pre class="p-3 bg-slate-900 text-emerald-400 rounded-xl font-mono text-[11px] overflow-x-auto leading-relaxed">{{ getEntitySqlDdl(entity) }}</pre>
+              <!-- Onglet 3: DDL SQL -->
+              @if (inspectorTab() === 'ddl') {
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Instruction DDL</span>
+                    <button
+                      type="button"
+                      (click)="copyToClipboard(getEntitySqlDdl(entity))"
+                      class="text-[10px] text-indigo-600 hover:text-indigo-800 font-semibold cursor-pointer"
+                    >
+                      {{ isCopied() ? 'Copié !' : 'Copier SQL' }}
+                    </button>
+                  </div>
+                  <pre class="p-3 bg-slate-900 text-emerald-400 rounded-xl font-mono text-[11px] overflow-x-auto leading-relaxed border border-slate-800">{{ getEntitySqlDdl(entity) }}</pre>
+                </div>
+              }
             </div>
-          </div>
-        </aside>
-      }
+          </aside>
+        }
+      </div>
     }
 
     <!-- =================================================================================== -->
@@ -565,61 +867,7 @@
       </div>
     }
 
-    <!-- =================================================================================== -->
-    <!-- 3. VUE TABLES DE JONCTION N:M                                                      -->
-    <!-- =================================================================================== -->
-    @if (activeViewMode() === 'joins') {
-      <div class="flex-1 overflow-auto p-6 bg-slate-50">
-        <div class="max-w-5xl mx-auto space-y-4">
-          <div class="mb-4">
-            <h2 class="text-base font-bold text-slate-900">Tables d'Association et de Jonction N:M</h2>
-            <p class="text-xs text-slate-500">Mappage des relations plusieurs-à-plusieurs normalisées de la spécification S3000L.</p>
-          </div>
 
-          @for (join of modelData().joinTables | keyvalue; track join.key) {
-            <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center font-bold text-xs">
-                    N:M
-                  </span>
-                  <div>
-                    <h3 class="text-sm font-bold text-slate-900 font-mono">{{ join.value.tableName }}</h3>
-                    <div class="text-xs text-slate-500">{{ join.value.name }}</div>
-                  </div>
-                </div>
-                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-mono">Join Table</span>
-              </div>
-
-              @if (join.value.documentation) {
-                <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100 leading-relaxed">
-                  {{ join.value.documentation }}
-                </p>
-              }
-
-              <!-- Schéma de liaison -->
-              <div class="flex items-center justify-center gap-4 py-3 bg-slate-50/60 rounded-xl border border-slate-200 font-mono text-xs">
-                <div class="p-2 rounded-lg bg-white border border-slate-200 text-center shadow-2xs">
-                  <div class="font-bold text-slate-800">{{ join.value.leftEntity }}</div>
-                  <div class="text-[10px] text-slate-400">colonne: {{ join.value.leftColumn }}</div>
-                </div>
-
-                <div class="flex items-center gap-1 text-emerald-600 font-bold">
-                  <span>&larr;</span>
-                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">clé composite ({{ join.value.leftColumn }}, {{ join.value.rightColumn }})</span>
-                  <span>&rarr;</span>
-                </div>
-
-                <div class="p-2 rounded-lg bg-white border border-slate-200 text-center shadow-2xs">
-                  <div class="font-bold text-slate-800">{{ join.value.rightEntity }}</div>
-                  <div class="text-[10px] text-slate-400">colonne: {{ join.value.rightColumn }}</div>
-                </div>
-              </div>
-            </div>
-          }
-        </div>
-      </div>
-    }
 
     <!-- =================================================================================== -->
     <!-- 4. VUE ÉNUMÉRATIONS & TYPES SIMPLES                                                -->
