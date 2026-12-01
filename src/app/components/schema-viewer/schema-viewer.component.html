@@ -1,267 +1,67 @@
 <div class="w-full h-full flex flex-col font-sans select-none overflow-hidden bg-slate-100">
-  
-  <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 shrink-0 shadow-xs z-30">
-    <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-700 via-indigo-600 to-blue-500 text-white flex items-center justify-center shadow-md shadow-indigo-100 shrink-0">
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
-        </svg>
-      </div>
-      <div>
-        <div class="flex items-center gap-2">
-          <h1 class="text-lg font-extrabold text-slate-900 tracking-tight">Schéma de Base de Données & Modèle IR</h1>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-            S3000L v{{ modelData().s3000lDialect || '2.0' }}
-          </span>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-            API IRModelJSON
-          </span>
-        </div>
-        <p class="text-xs text-slate-500 mt-0.5">
-          Génération visuelle interactive d'un schéma relationnel BDD à partir d'une réponse API IRModelJSON
-        </p>
-      </div>
-    </div>
 
-    <div class="flex flex-wrap items-center gap-2 text-xs">
-      <div class="px-3 py-1.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center gap-1.5 font-medium text-slate-700">
-        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
-        <span>Entités : <strong>{{ modelStats().entitiesCount }}</strong></span>
-      </div>
-      <div class="px-3 py-1.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center gap-1.5 font-medium text-slate-700">
-        <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-        <span>Colonnes : <strong>{{ modelStats().totalColumns }}</strong></span>
-      </div>
-      <div class="px-3 py-1.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center gap-1.5 font-medium text-slate-700">
-        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-        <span>Clés étrangères (FK) : <strong>{{ modelStats().totalFks }}</strong></span>
-      </div>
-      <div class="px-3 py-1.5 bg-slate-50 rounded-lg border border-slate-200 flex items-center gap-1.5 font-medium text-slate-700">
-        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span>Tables N:M : <strong>{{ modelStats().joinTablesCount }}</strong></span>
-      </div>
-    </div>
-
-    <div class="flex items-center gap-2 shrink-0">
-      <button
-        type="button"
-        (click)="openImportModal()"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg shadow-xs transition-colors cursor-pointer"
-        title="Coller ou charger un JSON d'API personnalisé"
-      >
-        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-        </svg>
-        <span>Tester un JSON API</span>
-      </button>
-
-      <button
-        type="button"
-        (click)="downloadSqlFile()"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg shadow-xs transition-colors cursor-pointer"
-        title="Télécharger le script DDL SQL"
-      >
-        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-        </svg>
-        <span>Exporter SQL</span>
-      </button>
-
-      <button
-        type="button"
-        (click)="downloadJsonModel()"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg shadow-xs transition-colors cursor-pointer"
-        title="Télécharger l'objet IRModelJSON brut"
-      >
-        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-        </svg>
-        <span>JSON</span>
-      </button>
-
-      <button
-        type="button"
-        (click)="resetToMock()"
-        class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
-        title="Réinitialiser vers le mock complet"
-      >
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <div class="bg-white border-b border-slate-200 px-6 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shrink-0 z-20">
-    
+  <div class="bg-white border-b border-slate-200 px-6 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shrink-0 z-30 shadow-xs">
     <div class="flex items-center gap-1.5 overflow-x-auto">
-      <button
-        type="button"
-        (click)="activeViewMode.set('graph')"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-        [ngClass]="activeViewMode() === 'graph' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'"
-      >
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
-        </svg>
-        <span>Diagramme ERD (Graph)</span>
-      </button>
-
-      <button
-        type="button"
-        (click)="activeViewMode.set('dictionary')"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-        [ngClass]="activeViewMode() === 'dictionary' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'"
-      >
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-        </svg>
-        <span>Dictionnaire de données</span>
-      </button>
-
-      <button
-        type="button"
-        (click)="activeViewMode.set('types')"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-        [ngClass]="activeViewMode() === 'types' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'"
-      >
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-        </svg>
-        <span>Énumérations & Types ({{ modelStats().enumsCount }})</span>
-      </button>
-
-      <button
-        type="button"
-        (click)="activeViewMode.set('ddl')"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-        [ngClass]="activeViewMode() === 'ddl' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'"
-      >
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-        </svg>
-        <span>Script SQL DDL</span>
-      </button>
-
-      <button
-        type="button"
-        (click)="activeViewMode.set('json')"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-        [ngClass]="activeViewMode() === 'json' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'"
-      >
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-        </svg>
-        <span>JSON Brut</span>
-      </button>
+      @for (tab of viewTabs(); track tab.id) {
+        <button
+          type="button"
+          (click)="activeViewMode.set(tab.id)"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
+          [ngClass]="activeViewMode() === tab.id ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'"
+        >
+          {{ tab.label }}
+        </button>
+      }
     </div>
 
-    <div class="relative w-full sm:w-64">
-      <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
-        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-      </span>
-      <input
-        type="text"
-        [ngModel]="searchQuery()"
-        (ngModelChange)="searchQuery.set($event)"
-        placeholder="Filtrer table, colonne, type..."
-        class="w-full pl-8 pr-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
-      />
-    </div>
+    <input
+      type="text"
+      [ngModel]="searchQuery()"
+      (ngModelChange)="searchQuery.set($event)"
+      placeholder="Filtrer table, colonne, enum..."
+      class="w-full sm:w-64 px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+    />
   </div>
 
   <main class="flex-1 relative overflow-hidden flex">
 
-    @if (activeViewMode() === 'graph') {
-      <div
-        #canvasContainer
-        class="flex-1 h-full min-h-0 relative overflow-auto bg-slate-100 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] cursor-default"
-      >
-        
-        <div class="sticky top-4 left-4 z-30 inline-flex flex-wrap items-center gap-2 bg-white/95 backdrop-blur-sm p-1.5 rounded-xl border border-slate-200 shadow-sm ml-4 mt-4">
-          
-          <div class="flex items-center gap-1.5 pr-1">
-            <span class="text-xs text-slate-500 font-medium">Domaine :</span>
-            <select
-              [ngModel]="selectedDomain()"
-              (ngModelChange)="onDomainChange($event)"
-              class="text-xs bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 cursor-pointer focus:outline-none focus:ring-1 focus:ring-slate-400"
-            >
-              @for (dom of availableDomains(); track dom.id) {
-                <option [value]="dom.id">{{ dom.label }} ({{ dom.count }})</option>
-              }
-            </select>
-          </div>
+    @if (activeViewMode() === 'diagram') {
+      <div #canvasContainer class="flex-1 h-full min-h-0 relative overflow-auto bg-slate-100 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px]">
+
+        <div class="sticky top-4 left-4 z-30 inline-flex flex-wrap items-center gap-2 bg-white/95 backdrop-blur-sm p-1.5 rounded-xl border border-slate-200 shadow-sm ml-4 mt-4 text-xs">
+          <select
+            [ngModel]="selectedDomain()"
+            (ngModelChange)="onDomainChange($event)"
+            class="bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 text-slate-700 cursor-pointer focus:outline-none"
+          >
+            @for (dom of availableDomains(); track dom.id) {
+              <option [value]="dom.id">{{ dom.label }} ({{ dom.count }})</option>
+            }
+          </select>
 
           <div class="w-px h-4 bg-slate-200"></div>
 
           <div class="flex items-center gap-0.5">
-            <button
-              type="button"
-              (click)="zoomOut()"
-              [disabled]="zoomLevel() <= 0.4"
-              class="p-1 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded disabled:opacity-30 cursor-pointer"
-              title="Zoom arrière"
-            >
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
-              </svg>
-            </button>
-
-            <button
-              type="button"
-              (click)="resetZoom()"
-              class="px-1.5 py-0.5 text-xs font-mono font-medium text-slate-600 hover:bg-slate-100 rounded cursor-pointer"
-              title="Réinitialiser zoom (100%)"
-            >
-              {{ (zoomLevel() * 100).toFixed(0) }}%
-            </button>
-
-            <button
-              type="button"
-              (click)="zoomIn()"
-              [disabled]="zoomLevel() >= 1.8"
-              class="p-1 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded disabled:opacity-30 cursor-pointer"
-              title="Zoom avant"
-            >
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-              </svg>
-            </button>
+            <button type="button" (click)="setZoom(-0.15)" [disabled]="zoomLevel() <= 0.4" class="px-1.5 py-0.5 text-slate-600 hover:bg-slate-100 rounded disabled:opacity-30 cursor-pointer">−</button>
+            <button type="button" (click)="setZoom()" class="px-1.5 py-0.5 font-mono font-medium text-slate-600 hover:bg-slate-100 rounded cursor-pointer">{{ (zoomLevel() * 100).toFixed(0) }}%</button>
+            <button type="button" (click)="setZoom(0.15)" [disabled]="zoomLevel() >= 1.8" class="px-1.5 py-0.5 text-slate-600 hover:bg-slate-100 rounded disabled:opacity-30 cursor-pointer">+</button>
           </div>
 
           <div class="w-px h-4 bg-slate-200"></div>
+          <button type="button" (click)="onDomainChange(selectedDomain())" class="px-2 py-1 font-medium text-slate-600 hover:bg-slate-100 rounded-lg cursor-pointer">Réaligner</button>
 
-          <button
-            type="button"
-            (click)="autoLayout()"
-            class="px-2 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
-            title="Réorganiser toutes les tables sur la grille"
-          >
-            Réaligner
-          </button>
-
-          @if (selectedEntity(); as active) {
-            <button
-              type="button"
-              (click)="clusterConnectedEntities()"
-              class="px-2.5 py-1 text-xs font-medium rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-colors cursor-pointer"
-              title="Rapprocher les tables liées autour de la sélection"
-            >
+          @if (selectedEntity()) {
+            <button type="button" (click)="clusterConnectedEntities()" class="px-2.5 py-1 font-medium rounded-lg text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 cursor-pointer">
               Regrouper les tables liées
             </button>
           }
 
           <div class="w-px h-4 bg-slate-200"></div>
-
           <button
             type="button"
-            (click)="toggleFocusMode()"
-            class="inline-flex items-center gap-1.5 px-2 py-1 text-xs font-medium rounded-lg transition-colors cursor-pointer"
+            (click)="focusMode.set(!focusMode())"
+            class="inline-flex items-center gap-1.5 px-2 py-1 font-medium rounded-lg cursor-pointer"
             [ngClass]="focusMode() ? 'text-indigo-700 bg-indigo-50/60' : 'text-slate-500 hover:bg-slate-100'"
-            title="Afficher uniquement les liens de la table active"
           >
             <span class="w-1.5 h-1.5 rounded-full" [ngClass]="focusMode() ? 'bg-indigo-600' : 'bg-slate-400'"></span>
             <span>{{ focusMode() ? 'Liens ciblés' : 'Tous les liens' }}</span>
@@ -269,126 +69,39 @@
 
           @if (selectedEntity(); as active) {
             <div class="w-px h-4 bg-slate-200"></div>
-            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-100 text-xs text-slate-700 border border-slate-200">
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
               <span class="font-mono font-medium">{{ active.name }}</span>
-              <button
-                type="button"
-                (click)="selectedEntity.set(null)"
-                class="hover:text-rose-600 transition-colors cursor-pointer text-slate-400"
-                title="Désélectionner"
-              >
-                ✕
-              </button>
+              <button type="button" (click)="selectedEntity.set(null)" class="hover:text-rose-600 cursor-pointer text-slate-400">✕</button>
             </div>
           }
         </div>
 
-        <div
-          class="relative origin-top-left transition-transform duration-150 ease-out"
-          [style.width.px]="canvasDimensions().width"
-          [style.height.px]="canvasDimensions().height"
-          [style.transform]="'scale(' + zoomLevel() + ')'"
-        >
-          
+        <div class="relative origin-top-left transition-transform duration-150 ease-out" [style.width.px]="canvasDimensions().width" [style.height.px]="canvasDimensions().height" [style.transform]="'scale(' + zoomLevel() + ')'">
           <svg class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible">
             <defs>
-              
-              <marker id="marker-arrow-outgoing" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4f46e5" />
-              </marker>
-
-              <marker id="marker-arrow-incoming" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
-              </marker>
-
-              <marker id="marker-arrow-hovered" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4338ca" />
-              </marker>
-
-              <marker id="marker-arrow-default" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94a3b8" />
-              </marker>
-
-              <marker id="marker-arrow-join" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706" />
-              </marker>
+              <marker id="m-out" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4f46e5" /></marker>
+              <marker id="m-in" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" /></marker>
+              <marker id="m-hov" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4338ca" /></marker>
+              <marker id="m-def" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94a3b8" /></marker>
             </defs>
 
             @for (wire of visibleWires(); track wire.id) {
-              
               <path
-                [attr.d]="wire.path"
-                fill="none"
-                stroke="transparent"
-                stroke-width="16"
-                class="pointer-events-stroke cursor-pointer"
-                (mouseenter)="hoveredWire.set(wire)"
-                (mouseleave)="hoveredWire.set(null)"
-                (click)="focusAndScrollToEntity(wire.targetEntity)"
+                [attr.d]="wire.path" fill="none" stroke="transparent" stroke-width="16" class="pointer-events-stroke cursor-pointer"
+                (mouseenter)="hoveredWire.set(wire)" (mouseleave)="hoveredWire.set(null)" (click)="focusAndScrollToEntity(wire.targetEntity)"
               />
-
               <path
-                [attr.d]="wire.path"
-                fill="none"
-                [attr.stroke]="
-                  getWireRole(wire) === 'hovered' ? '#4338ca' :
-                  getWireRole(wire) === 'outgoing' ? '#4f46e5' :
-                  getWireRole(wire) === 'incoming' ? '#059669' :
-                  (wire.kind === 'join' ? '#d97706' : '#94a3b8')
-                "
-                [attr.stroke-width]="
-                  getWireRole(wire) === 'hovered' ? '2.2' :
-                  (getWireRole(wire) === 'outgoing' || getWireRole(wire) === 'incoming') ? '1.8' : '1.2'
-                "
-                [attr.stroke-dasharray]="wire.kind === 'join' ? '5,3' : 'none'"
-                [attr.marker-end]="
-                  getWireRole(wire) === 'hovered' ? 'url(#marker-arrow-hovered)' :
-                  getWireRole(wire) === 'outgoing' ? 'url(#marker-arrow-outgoing)' :
-                  getWireRole(wire) === 'incoming' ? 'url(#marker-arrow-incoming)' :
-                  (wire.kind === 'join' ? 'url(#marker-arrow-join)' : 'url(#marker-arrow-default)')
-                "
-                [attr.opacity]="
-                  getWireRole(wire) !== 'inactive' ? '1' :
-                  (hoveredEntity() || selectedEntity() ? '0.12' : '0.45')
-                "
-                class="transition-opacity duration-150 pointer-events-none"
+                [attr.d]="wire.path" fill="none" class="transition-opacity duration-150 pointer-events-none"
+                [attr.stroke]="getWireStyle(wire).stroke" [attr.stroke-width]="getWireStyle(wire).width" [attr.marker-end]="getWireStyle(wire).marker"
+                [attr.opacity]="getWireRole(wire) !== 'inactive' ? '1' : (hoveredEntity() || selectedEntity() ? '0.12' : '0.45')"
               />
+              <circle [attr.cx]="wire.startX" [attr.cy]="wire.startY" r="3.5" [attr.fill]="getWireStyle(wire).stroke" [attr.opacity]="getWireRole(wire) !== 'inactive' ? '1' : '0.35'" />
 
-              <circle
-                [attr.cx]="wire.startX"
-                [attr.cy]="wire.startY"
-                r="3.5"
-                [attr.fill]="
-                  getWireRole(wire) === 'outgoing' ? '#4f46e5' :
-                  getWireRole(wire) === 'incoming' ? '#059669' :
-                  (getWireRole(wire) === 'hovered' ? '#4338ca' : '#94a3b8')
-                "
-                [attr.opacity]="getWireRole(wire) !== 'inactive' ? '1' : '0.35'"
-                class="pointer-events-none"
-              />
-
-              @if (isWireHighlighted(wire) || hoveredWire()?.id === wire.id) {
-                <g [attr.transform]="'translate(' + wire.midX + ',' + wire.midY + ')'" class="pointer-events-none">
-                  <rect
-                    x="-65"
-                    y="-10"
-                    width="130"
-                    height="20"
-                    rx="5"
-                    fill="#ffffff"
-                    stroke="#cbd5e1"
-                    stroke-width="1"
-                  />
-                  <text
-                    x="0"
-                    y="3.5"
-                    text-anchor="middle"
-                    fill="#334155"
-                    font-size="9"
-                    font-family="monospace"
-                    font-weight="600"
-                  >
-                    {{ wire.kind === 'join' ? 'N:M' : (getWireRole(wire) === 'incoming' ? '◀ ' : '➔ ') }} {{ wire.sourceColumn }}
+              @if (getWireRole(wire) !== 'inactive') {
+                <g [attr.transform]="'translate(' + wire.midX + ',' + wire.midY + ')'">
+                  <rect x="-65" y="-10" width="130" height="20" rx="5" fill="#fff" stroke="#cbd5e1" stroke-width="1" />
+                  <text x="0" y="3.5" text-anchor="middle" fill="#334155" font-size="9" font-family="monospace" font-weight="600">
+                    {{ getWireRole(wire) === 'incoming' ? '◀ ' : '➔ ' }} {{ wire.sourceColumn }}
                   </text>
                 </g>
               }
@@ -397,352 +110,120 @@
 
           @for (entity of filteredEntities(); track entity.name) {
             <div
-              cdkDrag
-              (cdkDragEnded)="onDragEnded($event, entity.name)"
-              [style.left.px]="entityPositions()[entity.name]?.x || 100"
-              [style.top.px]="entityPositions()[entity.name]?.y || 100"
-              (mouseenter)="hoveredEntity.set(entity.name)"
-              (mouseleave)="hoveredEntity.set(null)"
-              (click)="selectEntity(entity)"
-              class="absolute w-[330px] bg-white rounded-xl shadow-xs border text-left transition-all duration-150 z-20 cursor-grab active:cursor-grabbing hover:shadow-md hover:border-slate-300"
+              cdkDrag (cdkDragEnded)="onDragEnded($event, entity.name)"
+              [style.left.px]="entityPositions()[entity.name]?.x || 100" [style.top.px]="entityPositions()[entity.name]?.y || 100"
+              (mouseenter)="hoveredEntity.set(entity.name)" (mouseleave)="hoveredEntity.set(null)" (click)="selectedEntity.set(entity)"
+              class="absolute w-[330px] bg-white rounded-xl shadow-xs border text-left transition-all duration-150 z-20 cursor-grab active:cursor-grabbing hover:shadow-md"
               [ngClass]="{
-                'border-indigo-500 shadow-md ring-1 ring-indigo-400/30 z-30': getEntityRelationshipStatus(entity.name) === 'selected',
-                'border-indigo-300 shadow-xs': getEntityRelationshipStatus(entity.name) === 'target_fk',
-                'border-emerald-300 shadow-xs': getEntityRelationshipStatus(entity.name) === 'source_fk',
-                'border-slate-200': getEntityRelationshipStatus(entity.name) === 'none',
-                'opacity-40 hover:opacity-80': (selectedEntity() || hoveredEntity()) && getEntityRelationshipStatus(entity.name) === 'none'
+                'border-indigo-500 shadow-md ring-1 ring-indigo-400/30 z-30': getEntityStatus(entity.name) === 'selected',
+                'border-indigo-300': getEntityStatus(entity.name) === 'target_fk',
+                'border-emerald-300': getEntityStatus(entity.name) === 'source_fk',
+                'border-slate-200': getEntityStatus(entity.name) === 'none',
+                'opacity-40 hover:opacity-80': (selectedEntity() || hoveredEntity()) && getEntityStatus(entity.name) === 'none'
               }"
             >
-              
-              <div
-                class="px-3.5 py-2.5 rounded-t-xl border-b flex items-center justify-between gap-2 transition-colors"
-                [ngClass]="{
-                  'bg-indigo-50/70 border-indigo-200 text-indigo-950': getEntityRelationshipStatus(entity.name) === 'selected',
-                  'bg-indigo-50/20 border-indigo-100 text-slate-800': getEntityRelationshipStatus(entity.name) === 'target_fk',
-                  'bg-emerald-50/20 border-emerald-100 text-slate-800': getEntityRelationshipStatus(entity.name) === 'source_fk',
-                  'bg-slate-50/80 border-slate-200 text-slate-800': getEntityRelationshipStatus(entity.name) === 'none'
-                }"
-              >
-                <div class="flex items-center gap-2 min-w-0">
-                  <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                  <div class="min-w-0">
-                    <div class="text-xs font-semibold font-mono truncate leading-tight">{{ entity.name }}</div>
-                    @if (entity.tableName && entity.tableName !== entity.name) {
-                      <div class="text-[10px] text-slate-500 font-mono truncate">{{ entity.tableName }}</div>
-                    }
-                  </div>
+              <div class="px-3.5 py-2.5 rounded-t-xl border-b flex items-center justify-between gap-2 bg-slate-50/80 border-slate-200">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold font-mono truncate text-slate-900">{{ entity.name }}</div>
+                  @if (entity.tableName && entity.tableName !== entity.name) {
+                    <div class="text-[10px] text-slate-500 font-mono truncate">{{ entity.tableName }}</div>
+                  }
                 </div>
-
-                <div class="flex items-center gap-1.5 shrink-0">
-                  @if (getEntityRelationshipStatus(entity.name) === 'target_fk') {
-                    <span class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
-                      Cible FK
-                    </span>
-                  }
-                  @if (getEntityRelationshipStatus(entity.name) === 'source_fk') {
-                    <span class="px-1.5 py-0.5 rounded text-[9px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">
-                      Source FK
-                    </span>
-                  }
-                  @if (entity.abstract) {
-                    <span class="px-1.5 py-0.5 rounded text-[9px] font-mono text-amber-700 bg-amber-50 border border-amber-200">
-                      abs
-                    </span>
-                  }
-                  <span class="px-1.5 py-0.5 rounded text-[9px] font-mono text-slate-500 bg-slate-100">
-                    {{ entity.columns.length }} cols
-                  </span>
+                <div class="flex items-center gap-1 shrink-0">
+                  @if (getEntityStatus(entity.name) === 'target_fk') { <span class="px-1.5 py-0.5 rounded text-[9px] bg-indigo-50 text-indigo-700 border border-indigo-100">Cible FK</span> }
+                  @if (getEntityStatus(entity.name) === 'source_fk') { <span class="px-1.5 py-0.5 rounded text-[9px] bg-emerald-50 text-emerald-700 border border-emerald-100">Source FK</span> }
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-mono text-slate-500 bg-slate-100">{{ entity.columns.length }} cols</span>
                 </div>
               </div>
 
               <div class="divide-y divide-slate-100 max-h-[340px] overflow-y-auto font-mono text-[11px]">
                 @for (col of entity.columns; track col.columnName) {
-                  <div
-                    class="px-3 py-1.5 flex items-center justify-between gap-2 hover:bg-slate-50 transition-colors"
-                    [class.bg-indigo-50/20]="col.isPrimaryKey"
-                  >
-                    
+                  <div class="px-3 py-1.5 flex items-center justify-between gap-2 hover:bg-slate-50" [class.bg-indigo-50/20]="col.isPrimaryKey">
                     <div class="flex items-center gap-1.5 min-w-0">
-                      @if (col.isPrimaryKey) {
-                        <span class="text-amber-500 text-xs shrink-0" title="Clé primaire">🔑</span>
-                      } @else if (col.isForeignKey) {
-                        <span class="text-indigo-500 text-xs shrink-0" title="Clé étrangère">🔗</span>
-                      } @else {
-                        <span class="w-2.5 text-slate-300 shrink-0 text-center">•</span>
-                      }
-
-                      <span
-                        class="truncate"
-                        [ngClass]="col.isPrimaryKey ? 'font-semibold text-slate-900' : (col.isForeignKey ? 'text-indigo-900 font-medium' : 'text-slate-700')"
-                      >
-                        {{ col.columnName }}
-                      </span>
+                      <span class="text-xs shrink-0">{{ col.isPrimaryKey ? '🔑' : (col.isForeignKey ? '🔗' : '•') }}</span>
+                      <span class="truncate" [ngClass]="col.isPrimaryKey ? 'font-semibold text-slate-900' : (col.isForeignKey ? 'text-indigo-900 font-medium' : 'text-slate-700')">{{ col.columnName }}</span>
                     </div>
-
                     <div class="flex items-center gap-1 shrink-0">
                       @if (col.isForeignKey && col.referencesEntity) {
-                        <button
-                          type="button"
-                          (click)="$event.stopPropagation(); focusAndScrollToEntity(col.referencesEntity)"
-                          class="text-[9px] px-1.5 py-0.5 rounded text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 transition-colors cursor-pointer truncate max-w-[110px]"
-                          [title]="'Aller à ' + col.referencesEntity"
-                        >
-                          &rarr; {{ col.referencesEntity }}
-                        </button>
+                        <button type="button" (click)="$event.stopPropagation(); focusAndScrollToEntity(col.referencesEntity)" class="text-[9px] px-1.5 py-0.5 rounded text-indigo-600 hover:bg-indigo-50 cursor-pointer truncate max-w-[100px]">&rarr; {{ col.referencesEntity }}</button>
                       }
-                      <span class="px-1.5 py-0.2 rounded text-[10px] border font-mono" [ngClass]="getSqlTypeBadgeClasses(col.sqlType)">
-                        {{ col.sqlType }}
-                      </span>
+                      <span class="px-1.5 py-0.2 rounded text-[10px] border" [ngClass]="getSqlBadge(col.sqlType)">{{ col.sqlType }}</span>
                     </div>
                   </div>
                 }
               </div>
 
               @if (entity.documentation) {
-                <div class="px-3 py-1.5 bg-slate-50/80 rounded-b-xl border-t border-slate-100 text-[10px] text-slate-400 font-sans line-clamp-1 italic">
-                  {{ entity.documentation }}
-                </div>
+                <div class="px-3 py-1.5 bg-slate-50/80 rounded-b-xl border-t border-slate-100 text-[10px] text-slate-400 line-clamp-1 italic">{{ entity.documentation }}</div>
               }
             </div>
           }
         </div>
 
         @if (selectedEntity(); as entity) {
-          <aside
-            class="sticky float-right right-4 top-4 z-40 w-96 max-w-[calc(100vw-340px)] max-h-[calc(100vh-160px)] bg-white/98 backdrop-blur-sm rounded-xl shadow-lg border border-slate-200 flex flex-col overflow-hidden animate-in fade-in duration-100 mr-4 mb-4"
-          >
-            
-            <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2 shrink-0">
+          <aside class="sticky float-right right-4 top-4 z-40 w-96 max-w-[calc(100vw-340px)] max-h-[calc(100vh-160px)] bg-white rounded-xl shadow-lg border border-slate-200 flex flex-col overflow-hidden mr-4 mb-4">
+            <div class="px-4 py-2.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <h2 class="text-xs font-bold text-slate-900 truncate font-mono">{{ entity.name }}</h2>
-                @if (entity.tableName && entity.tableName !== entity.name) {
-                  <div class="text-[10px] text-slate-500 font-mono truncate">{{ entity.tableName }}</div>
-                }
+                @if (entity.tableName && entity.tableName !== entity.name) { <div class="text-[10px] text-slate-500 font-mono truncate">{{ entity.tableName }}</div> }
               </div>
-
-              <div class="flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
-                  (click)="focusAndScrollToEntity(entity.name)"
-                  class="p-1 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded transition-colors cursor-pointer"
-                  title="Centrer la vue"
-                >
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  (click)="selectedEntity.set(null)"
-                  class="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded transition-colors cursor-pointer"
-                  title="Fermer (Échap)"
-                >
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
+              <div class="flex items-center gap-1 text-xs">
+                <button type="button" (click)="focusAndScrollToEntity(entity.name)" class="px-1.5 py-0.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded cursor-pointer" title="Centrer">◎</button>
+                <button type="button" (click)="selectedEntity.set(null)" class="px-1.5 py-0.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded cursor-pointer" title="Fermer">✕</button>
               </div>
             </div>
 
-            <div class="flex border-b border-slate-200 bg-slate-100/60 p-1 gap-1 text-xs font-semibold shrink-0">
-              <button
-                type="button"
-                (click)="inspectorTab.set('columns')"
-                class="flex-1 py-1.5 px-2 rounded-lg text-center transition-all cursor-pointer"
-                [ngClass]="inspectorTab() === 'columns' ? 'bg-white text-indigo-700 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'"
-              >
+            <div class="flex border-b border-slate-200 bg-slate-100/60 p-1 gap-1 text-xs font-semibold">
+              <button type="button" (click)="inspectorTab.set('columns')" class="flex-1 py-1.5 rounded-lg cursor-pointer" [ngClass]="inspectorTab() === 'columns' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'">
                 Colonnes ({{ entity.columns.length }})
               </button>
-              <button
-                type="button"
-                (click)="inspectorTab.set('relations')"
-                class="flex-1 py-1.5 px-2 rounded-lg text-center transition-all cursor-pointer flex items-center justify-center gap-1.5"
-                [ngClass]="inspectorTab() === 'relations' ? 'bg-white text-indigo-700 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'"
-              >
-                <span>Relations</span>
-                @if (selectedEntityRelations(); as rels) {
-                  <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold" [ngClass]="rels.total > 0 ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200 text-slate-600'">
-                    {{ rels.total }}
-                  </span>
-                }
-              </button>
-              <button
-                type="button"
-                (click)="inspectorTab.set('ddl')"
-                class="flex-1 py-1.5 px-2 rounded-lg text-center transition-all cursor-pointer"
-                [ngClass]="inspectorTab() === 'ddl' ? 'bg-white text-indigo-700 shadow-2xs font-bold' : 'text-slate-600 hover:text-slate-900'"
-              >
-                SQL DDL
+              <button type="button" (click)="inspectorTab.set('relations')" class="flex-1 py-1.5 rounded-lg cursor-pointer" [ngClass]="inspectorTab() === 'relations' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600'">
+                Relations ({{ selectedEntityRelations()?.total || 0 }})
               </button>
             </div>
 
-            @if (entity.documentation) {
-              <div class="px-4 py-2 bg-slate-50 border-b border-slate-100 text-[11px] text-slate-600 italic">
-                {{ entity.documentation }}
-              </div>
-            }
-
-            <div class="flex-1 min-h-0 overflow-y-auto p-4 space-y-3 text-xs">
-              
+            <div class="flex-1 min-h-0 overflow-y-auto p-4 space-y-2.5 text-xs">
               @if (inspectorTab() === 'columns') {
-                <div class="space-y-2">
-                  <input
-                    type="text"
-                    [ngModel]="inspectorColumnSearch()"
-                    (ngModelChange)="inspectorColumnSearch.set($event)"
-                    placeholder="Filtrer dans les colonnes..."
-                    class="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
-                  />
-
-                  <div class="space-y-1.5">
-                    @for (col of filteredInspectorColumns(); track col.columnName) {
-                      <div
-                        class="p-2 rounded-lg border bg-white shadow-2xs flex flex-col gap-1"
-                        [class.border-indigo-200]="col.isPrimaryKey || col.isForeignKey"
-                        [class.border-slate-200]="!col.isPrimaryKey && !col.isForeignKey"
-                      >
-                        <div class="flex items-center justify-between gap-1">
-                          <div class="flex items-center gap-1.5 font-mono font-bold text-slate-800 truncate">
-                            @if (col.isPrimaryKey) { <span class="text-amber-500 text-xs">🔑</span> }
-                            @if (col.isForeignKey) { <span class="text-indigo-600 text-xs font-bold">🔗</span> }
-                            <span>{{ col.columnName }}</span>
-                          </div>
-                          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono border" [ngClass]="getSqlTypeBadgeClasses(col.sqlType)">
-                            {{ col.sqlType }}
-                          </span>
-                        </div>
-
-                        <div class="flex items-center gap-2 text-[10px] text-slate-500">
-                          <span>{{ col.nullable ? 'NULL' : 'NOT NULL' }}</span>
-                          <span>•</span>
-                          <span>JSON: {{ col.jsonType }}</span>
-                          @if (col.defaultValue) {
-                            <span>•</span>
-                            <span class="truncate">Défaut: {{ col.defaultValue }}</span>
-                          }
-                        </div>
-
-                        @if (col.referencesEntity) {
-                          <div class="flex items-center justify-between pt-1 border-t border-slate-100">
-                            <span class="text-[10px] text-indigo-700 font-mono">FK ➔ {{ col.referencesEntity }}</span>
-                            <button
-                              type="button"
-                              (click)="focusAndScrollToEntity(col.referencesEntity)"
-                              class="text-[10px] font-semibold text-indigo-600 hover:text-indigo-800 hover:underline cursor-pointer"
-                            >
-                              Voir la table &rarr;
-                            </button>
-                          </div>
-                        }
-                      </div>
-                    }
-                  </div>
-                </div>
-              }
-
-              @if (inspectorTab() === 'relations') {
-                @if (selectedEntityRelations(); as rels) {
-                  <div class="space-y-4">
-                    
-                    <div>
-                      <div class="text-[10px] uppercase font-bold tracking-wider text-indigo-700 mb-1.5 flex items-center justify-between">
-                        <span>Relations Sortantes (Pointe vers {{ rels.outgoing.length }})</span>
-                        <span class="text-indigo-600 font-mono font-normal">1:N / 1:1</span>
-                      </div>
-
-                      @if (rels.outgoing.length === 0) {
-                        <p class="text-[11px] text-slate-400 italic bg-slate-50 p-2 rounded-lg">Aucune clé étrangère sortante.</p>
-                      } @else {
-                        <div class="space-y-1.5">
-                          @for (out of rels.outgoing; track out.column) {
-                            <div class="p-2.5 rounded-xl border border-indigo-100 bg-indigo-50/30 flex items-center justify-between gap-2">
-                              <div class="min-w-0">
-                                <div class="font-mono text-xs font-bold text-slate-900 truncate">
-                                  {{ out.column }} &rarr; <span class="text-indigo-700">{{ out.targetEntity }}</span>
-                                </div>
-                                <div class="text-[10px] text-slate-500 font-mono">Table cible: {{ out.targetTable }}</div>
-                              </div>
-                              <button
-                                type="button"
-                                (click)="focusAndScrollToEntity(out.targetEntity)"
-                                class="px-2 py-1 text-[10px] font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs transition-colors shrink-0 cursor-pointer"
-                              >
-                                Centrer &rarr;
-                              </button>
-                            </div>
-                          }
-                        </div>
-                      }
+                <input type="text" [ngModel]="inspectorColumnSearch()" (ngModelChange)="inspectorColumnSearch.set($event)" placeholder="Filtrer dans les colonnes..." class="w-full px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                @for (col of filteredInspectorColumns(); track col.columnName) {
+                  <div class="p-2 rounded-lg border bg-white flex flex-col gap-1" [ngClass]="(col.isPrimaryKey || col.isForeignKey) ? 'border-indigo-200' : 'border-slate-200'">
+                    <div class="flex items-center justify-between gap-1 font-mono font-bold text-slate-800">
+                      <span class="truncate">{{ col.isPrimaryKey ? '🔑 ' : (col.isForeignKey ? '🔗 ' : '') }}{{ col.columnName }}</span>
+                      <span class="px-1.5 py-0.2 rounded text-[10px] border" [ngClass]="getSqlBadge(col.sqlType)">{{ col.sqlType }}</span>
                     </div>
-
-                    <div>
-                      <div class="text-[10px] uppercase font-bold tracking-wider text-emerald-700 mb-1.5 flex items-center justify-between">
-                        <span>Relations Entrantes (Référencée par {{ rels.incoming.length }})</span>
-                        <span class="text-emerald-600 font-mono font-normal">Tables enfants</span>
-                      </div>
-
-                      @if (rels.incoming.length === 0) {
-                        <p class="text-[11px] text-slate-400 italic bg-slate-50 p-2 rounded-lg">Aucune table ne référence directement cette entité.</p>
-                      } @else {
-                        <div class="space-y-1.5">
-                          @for (inc of rels.incoming; track inc.sourceEntity + inc.column) {
-                            <div class="p-2.5 rounded-xl border border-emerald-100 bg-emerald-50/30 flex items-center justify-between gap-2">
-                              <div class="min-w-0">
-                                <div class="font-mono text-xs font-bold text-slate-900 truncate">
-                                  <span class="text-emerald-700">{{ inc.sourceEntity }}</span> via {{ inc.column }}
-                                </div>
-                                <div class="text-[10px] text-slate-500 font-mono">Table source: {{ inc.sourceTable }}</div>
-                              </div>
-                              <button
-                                type="button"
-                                (click)="focusAndScrollToEntity(inc.sourceEntity)"
-                                class="px-2 py-1 text-[10px] font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs transition-colors shrink-0 cursor-pointer"
-                              >
-                                Centrer &rarr;
-                              </button>
-                            </div>
-                          }
-                        </div>
-                      }
-                    </div>
-
-                    @if (rels.joins.length > 0) {
-                      <div>
-                        <div class="text-[10px] uppercase font-bold tracking-wider text-amber-700 mb-1.5">
-                          Tables de Jonction N:M ({{ rels.joins.length }})
-                        </div>
-                        <div class="space-y-1.5">
-                          @for (join of rels.joins; track join.name) {
-                            <div class="p-2 rounded-lg border border-amber-200 bg-amber-50/30 text-xs">
-                              <div class="font-mono font-bold text-amber-900">{{ join.tableName }}</div>
-                              <div class="text-[10px] text-slate-600">
-                                {{ join.leftEntity }} &harr; {{ join.rightEntity }}
-                              </div>
-                            </div>
-                          }
-                        </div>
+                    <div class="text-[10px] text-slate-500">{{ col.nullable ? 'NULL' : 'NOT NULL' }} • JSON: {{ col.jsonType }}</div>
+                    @if (col.referencesEntity) {
+                      <div class="flex items-center justify-between pt-1 border-t border-slate-100 text-[10px]">
+                        <span class="text-indigo-700 font-mono">FK ➔ {{ col.referencesEntity }}</span>
+                        <button type="button" (click)="focusAndScrollToEntity(col.referencesEntity)" class="font-semibold text-indigo-600 hover:underline cursor-pointer">Voir &rarr;</button>
                       </div>
                     }
                   </div>
                 }
               }
 
-              @if (inspectorTab() === 'ddl') {
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Instruction DDL</span>
-                    <button
-                      type="button"
-                      (click)="copyToClipboard(getEntitySqlDdl(entity))"
-                      class="text-[10px] text-indigo-600 hover:text-indigo-800 font-semibold cursor-pointer"
-                    >
-                      {{ isCopied() ? 'Copié !' : 'Copier SQL' }}
-                    </button>
-                  </div>
-                  <pre class="p-3 bg-slate-900 text-emerald-400 rounded-xl font-mono text-[11px] overflow-x-auto leading-relaxed border border-slate-800">{{ getEntitySqlDdl(entity) }}</pre>
+              @if (inspectorTab() === 'relations' && selectedEntityRelations(); as rels) {
+                <div class="space-y-3">
+                  @for (grp of [
+                    { title: 'Sortantes (' + rels.outgoing.length + ')', items: rels.outgoing, box: 'border-indigo-100 bg-indigo-50/30', btn: 'bg-indigo-600 hover:bg-indigo-700' },
+                    { title: 'Entrantes (' + rels.incoming.length + ')', items: rels.incoming, box: 'border-emerald-100 bg-emerald-50/30', btn: 'bg-emerald-600 hover:bg-emerald-700' }
+                  ]; track grp.title) {
+                    <div class="space-y-1.5">
+                      <div class="text-[10px] uppercase font-bold text-slate-500">{{ grp.title }}</div>
+                      @if (grp.items.length === 0) {
+                        <p class="text-[11px] text-slate-400 italic bg-slate-50 p-2 rounded-lg">Aucune relation.</p>
+                      }
+                      @for (item of grp.items; track item.entity + item.column) {
+                        <div class="p-2.5 rounded-xl border flex items-center justify-between gap-2" [ngClass]="grp.box">
+                          <div class="min-w-0 font-mono">
+                            <div class="font-bold text-slate-900 truncate">{{ item.entity }}</div>
+                            <div class="text-[10px] text-slate-500 truncate">{{ item.column }} ({{ item.table }})</div>
+                          </div>
+                          <button type="button" (click)="focusAndScrollToEntity(item.entity)" class="px-2 py-1 text-[10px] font-semibold rounded-lg text-white shrink-0 cursor-pointer" [ngClass]="grp.btn">Centrer</button>
+                        </div>
+                      }
+                    </div>
+                  }
                 </div>
               }
             </div>
@@ -751,77 +232,45 @@
       </div>
     }
 
-    @if (activeViewMode() === 'dictionary') {
+    @if (activeViewMode() === 'table') {
       <div class="flex-1 overflow-auto p-6 bg-slate-50">
         <div class="max-w-7xl mx-auto space-y-6">
           @for (entity of filteredEntities(); track entity.name) {
             <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
-              <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
                 <div>
                   <div class="flex items-center gap-2">
                     <h3 class="text-sm font-bold text-slate-900 font-mono">{{ entity.name }}</h3>
-                    @if (entity.tableName && entity.tableName !== entity.name) {
-                      <span class="text-xs text-slate-500 font-mono">({{ entity.tableName }})</span>
-                    }
-                    @if (entity.abstract) {
-                      <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-100 text-amber-800 uppercase">Abstract</span>
-                    }
+                    @if (entity.tableName && entity.tableName !== entity.name) { <span class="text-xs text-slate-500 font-mono">({{ entity.tableName }})</span> }
                   </div>
-                  @if (entity.documentation) {
-                    <p class="text-xs text-slate-500 mt-0.5">{{ entity.documentation }}</p>
-                  }
+                  @if (entity.documentation) { <p class="text-xs text-slate-500 mt-0.5">{{ entity.documentation }}</p> }
                 </div>
-                <span class="px-2 py-1 rounded bg-slate-100 text-slate-700 text-xs font-mono font-medium">
-                  {{ entity.columns.length }} colonnes
-                </span>
+                <span class="px-2 py-1 rounded bg-slate-100 text-slate-700 text-xs font-mono">{{ entity.columns.length }} colonnes</span>
               </div>
 
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr class="bg-slate-50/50 text-[10px] uppercase font-bold text-slate-400 border-b border-slate-200">
-                    <th class="py-2.5 px-4">Clé</th>
-                    <th class="py-2.5 px-4">Colonne SQL</th>
-                    <th class="py-2.5 px-4">Type SQL</th>
-                    <th class="py-2.5 px-4">Type JSON</th>
-                    <th class="py-2.5 px-4">Nullable</th>
-                    <th class="py-2.5 px-4">Référence FK / Enum</th>
-                    <th class="py-2.5 px-4">Documentation</th>
+                    <th class="py-2.5 px-4">Clé</th><th class="py-2.5 px-4">Colonne</th><th class="py-2.5 px-4">Type SQL</th>
+                    <th class="py-2.5 px-4">Type JSON</th><th class="py-2.5 px-4">Nullable</th><th class="py-2.5 px-4">Référence</th><th class="py-2.5 px-4">Documentation</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 font-mono">
                   @for (col of entity.columns; track col.columnName) {
-                    <tr class="hover:bg-slate-50/70 transition-colors">
-                      <td class="py-2 px-4 whitespace-nowrap">
-                        @if (col.isPrimaryKey) { <span class="text-amber-500 font-bold" title="Clé primaire">🔑 PK</span> }
-                        @else if (col.isForeignKey) { <span class="text-indigo-600 font-bold" title="Clé étrangère">🔗 FK</span> }
-                        @else { <span class="text-slate-300">-</span> }
-                      </td>
+                    <tr class="hover:bg-slate-50/70">
+                      <td class="py-2 px-4 whitespace-nowrap">{{ col.isPrimaryKey ? '🔑 PK' : (col.isForeignKey ? '🔗 FK' : '-') }}</td>
                       <td class="py-2 px-4 font-bold text-slate-800">{{ col.columnName }}</td>
-                      <td class="py-2 px-4">
-                        <span class="px-1.5 py-0.5 rounded border text-[10px]" [ngClass]="getSqlTypeBadgeClasses(col.sqlType)">
-                          {{ col.sqlType }}
-                        </span>
-                      </td>
+                      <td class="py-2 px-4"><span class="px-1.5 py-0.5 rounded border text-[10px]" [ngClass]="getSqlBadge(col.sqlType)">{{ col.sqlType }}</span></td>
                       <td class="py-2 px-4 text-slate-600">{{ col.jsonType }}</td>
-                      <td class="py-2 px-4">
-                        <span class="text-[10px] px-1.5 py-0.5 rounded" [ngClass]="col.nullable ? 'bg-slate-100 text-slate-600' : 'bg-rose-50 text-rose-700 font-bold'">
-                          {{ col.nullable ? 'NULL' : 'NOT NULL' }}
-                        </span>
-                      </td>
-                      <td class="py-2 px-4 font-sans text-slate-600">
+                      <td class="py-2 px-4"><span class="text-[10px] px-1.5 py-0.5 rounded" [ngClass]="col.nullable ? 'bg-slate-100 text-slate-600' : 'bg-rose-50 text-rose-700 font-bold'">{{ col.nullable ? 'NULL' : 'NOT NULL' }}</span></td>
+                      <td class="py-2 px-4 font-sans">
                         @if (col.referencesEntity) {
-                          <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono text-[10px]">
-                            &rarr; {{ col.referencesEntity }}
-                          </span>
+                          <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 font-mono text-[10px]">&rarr; {{ col.referencesEntity }}</span>
                         } @else if (col.isEnum && col.enumRef) {
-                          <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-[10px]">
-                            Enum: {{ col.enumRef }}
-                          </span>
-                        } @else {
-                          <span class="text-slate-400">-</span>
-                        }
+                          <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-[10px]">Enum: {{ col.enumRef }}</span>
+                        } @else { <span class="text-slate-400">-</span> }
                       </td>
-                      <td class="py-2 px-4 font-sans text-slate-600 text-xs">{{ col.documentation || '-' }}</td>
+                      <td class="py-2 px-4 font-sans text-slate-600">{{ col.documentation || '-' }}</td>
                     </tr>
                   }
                 </tbody>
@@ -832,208 +281,29 @@
       </div>
     }
 
-    @if (activeViewMode() === 'types') {
+    @if (activeViewMode() === 'enums') {
       <div class="flex-1 overflow-auto p-6 bg-slate-50">
-        <div class="max-w-6xl mx-auto space-y-8">
-          
-          <div>
-            <h2 class="text-base font-bold text-slate-900 mb-1">Énumérations SQL & S3000L</h2>
-            <p class="text-xs text-slate-500 mb-4">Valeurs énumérées autorisées dans le modèle de données.</p>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              @for (en of modelData().enums | keyvalue; track en.key) {
-                <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 flex flex-col justify-between">
-                  <div>
-                    <div class="flex items-center justify-between mb-1">
-                      <h3 class="text-xs font-bold text-slate-900 font-mono">{{ en.value.name }}</h3>
-                      <span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 font-mono">ENUM</span>
-                    </div>
-                    <div class="text-[11px] font-mono text-slate-500 mb-2">Table: {{ en.value.tableName }}</div>
-                    @if (en.value.docs) {
-                      <p class="text-xs text-slate-600 italic mb-3">{{ en.value.docs }}</p>
-                    }
-                  </div>
-
-                  <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
-                    @for (val of en.value.values; track val) {
-                      <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[11px] font-mono font-medium">
-                        {{ val }}
-                      </span>
-                    }
-                  </div>
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          @for (en of filteredEnums(); track en.name) {
+            <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <h3 class="text-xs font-bold text-slate-900 font-mono">{{ en.name }}</h3>
+                  <span class="text-[10px] px-1.5 rounded bg-indigo-50 text-indigo-700 font-mono">ENUM</span>
                 </div>
-              }
-            </div>
-          </div>
-
-          <div>
-            <h2 class="text-base font-bold text-slate-900 mb-1">Types Simples & Contraintes XSD</h2>
-            <p class="text-xs text-slate-500 mb-4">Types dérivés avec règles de validation et expressions régulières.</p>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              @for (st of modelData().simpleTypes | keyvalue; track st.key) {
-                <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 space-y-2">
-                  <div class="flex items-center justify-between">
-                    <h3 class="text-xs font-bold text-slate-900 font-mono">{{ st.value.name }}</h3>
-                    <span class="px-1.5 py-0.2 rounded border text-[10px] font-mono" [ngClass]="getSqlTypeBadgeClasses(st.value.sqlType)">
-                      {{ st.value.sqlType }}
-                    </span>
-                  </div>
-                  @if (st.value.docs) {
-                    <p class="text-xs text-slate-600">{{ st.value.docs }}</p>
-                  }
-                  <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-100 font-mono text-xs space-y-1">
-                    @for (entry of st.value.constraints | keyvalue; track entry.key) {
-                      <div class="flex items-center justify-between text-[11px]">
-                        <span class="text-slate-500">{{ entry.key }} :</span>
-                        <code class="text-slate-800 font-bold">{{ entry.value }}</code>
-                      </div>
-                    }
-                  </div>
-                </div>
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    }
-
-    @if (activeViewMode() === 'ddl') {
-      <div class="flex-1 overflow-auto p-6 bg-slate-900 text-slate-100">
-        <div class="max-w-5xl mx-auto space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-            <div>
-              <h2 class="text-base font-bold text-white font-mono">Script DDL PostgreSQL / ANSI SQL</h2>
-              <p class="text-xs text-slate-400">Génération automatique des tables, types ENUM et contraintes de clés étrangères.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                (click)="copyToClipboard(generatedFullSqlDdl())"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors cursor-pointer"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
-                <span>{{ isCopied() ? 'Copié !' : 'Copier tout le DDL' }}</span>
-              </button>
-              <button
-                type="button"
-                (click)="downloadSqlFile()"
-                class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer"
-              >
-                Télécharger .sql
-              </button>
-            </div>
-          </div>
-
-          <pre class="font-mono text-xs leading-relaxed text-emerald-400 bg-slate-950 p-6 rounded-2xl border border-slate-800 overflow-x-auto shadow-2xl"><code>{{ generatedFullSqlDdl() }}</code></pre>
-        </div>
-      </div>
-    }
-
-    @if (activeViewMode() === 'json') {
-      <div class="flex-1 overflow-auto p-6 bg-slate-950 text-slate-100">
-        <div class="max-w-5xl mx-auto space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-            <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-base font-bold text-white font-mono">Objet Réponse API JSON (IRModelJSON)</h2>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                  {{ jsonPreviewData().totalLines | number }} lignes
-                </span>
+                @if (en.tableName) { <div class="text-[11px] font-mono text-slate-500 mb-2">{{ en.tableName }}</div> }
+                @if (en.docs) { <p class="text-xs text-slate-600 italic mb-3">{{ en.docs }}</p> }
               </div>
-              <p class="text-xs text-slate-400 mt-0.5">Structure de données volumineuse consommée par le visualiseur (aperçu optimisé 500 lignes).</p>
+              <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
+                @for (val of en.values; track val) {
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[11px] font-mono font-medium">{{ val }}</span>
+                }
+              </div>
             </div>
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                (click)="downloadJsonModel()"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shadow-sm transition-colors cursor-pointer"
-              >
-                <span>Télécharger JSON ({{ jsonPreviewData().totalLines | number }} lignes)</span>
-              </button>
-              <button
-                type="button"
-                (click)="copyJsonToClipboard()"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors cursor-pointer"
-              >
-                <span>{{ isCopied() ? 'Copié !' : 'Copier JSON intégral' }}</span>
-              </button>
-            </div>
-          </div>
-
-          <pre class="font-mono text-xs leading-relaxed text-amber-300 bg-slate-900 p-6 rounded-2xl border border-slate-800 overflow-x-auto shadow-2xl"><code>{{ jsonPreviewData().preview }}</code></pre>
+          }
         </div>
       </div>
     }
   </main>
 
-  @if (showImportModal()) {
-    <div
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
-      (click)="showImportModal.set(false)"
-    >
-      <div
-        class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-150"
-        (click)="$event.stopPropagation()"
-      >
-        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-          <div>
-            <h3 class="text-sm font-bold text-slate-900">Tester une réponse API IRModelJSON personnalisée</h3>
-            <p class="text-xs text-slate-500">Collez le JSON retourné par votre API pour générer instantanément le schéma de base de données.</p>
-          </div>
-          <button
-            type="button"
-            (click)="showImportModal.set(false)"
-            class="p-1.5 text-slate-400 hover:text-slate-600 rounded-lg cursor-pointer"
-          >
-            &times;
-          </button>
-        </div>
-
-        <div class="p-5 flex-1 overflow-y-auto space-y-3">
-          @if (importError()) {
-            <div class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs font-mono">
-              Erreur : {{ importError() }}
-            </div>
-          }
-
-          <textarea
-            [(ngModel)]="customJsonInput"
-            rows="16"
-            class="w-full font-mono text-xs p-3 bg-slate-950 text-emerald-400 rounded-xl border border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            placeholder="Collez ici votre objet IRModelJSON..."
-          ></textarea>
-        </div>
-
-        <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
-          <button
-            type="button"
-            (click)="resetToMock()"
-            class="text-xs text-slate-600 hover:text-slate-900 cursor-pointer"
-          >
-            Recharger le mock S3000L par défaut
-          </button>
-
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              (click)="showImportModal.set(false)"
-              class="px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 rounded-lg cursor-pointer"
-            >
-              Annuler
-            </button>
-            <button
-              type="button"
-              (click)="applyCustomJson()"
-              class="px-4 py-1.5 text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-sm cursor-pointer"
-            >
-              Générer le Schéma
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  }
 </div>
