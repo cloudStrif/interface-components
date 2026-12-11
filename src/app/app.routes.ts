@@ -12,6 +12,7 @@ import { OrgChartDemoComponent } from './components/org-chart-demo/org-chart-dem
 import { SchemaViewerComponent } from './components/schema-viewer/schema-viewer.component';
 import { MaintenanceTaskCrudComponent } from './components/maintenance-task-crud/maintenance-task-crud.component';
 import { S3000LReportFormComponent } from './components/s3000l-report-form/s3000l-report-form.component';
+import { S3000LDiffViewerComponent } from './components/s3000l-diff-viewer/s3000l-diff-viewer.component';
 
 export const routes: Routes = [
   {
@@ -39,6 +40,10 @@ export const routes: Routes = [
   {
     path: 'report-form',
     component: S3000LReportFormComponent,
+  },
+  {
+    path: 'diff-viewer',
+    component: S3000LDiffViewerComponent,
   },
   {
     // Page dédiée Organigramme Adaptatif Optimus UI (accessible directement)
@@ -77,6 +82,7 @@ export const routes: Routes = [
       { path: 'tasks', component: TaskCardsComponent },
       { path: 'maintenance-tasks', component: MaintenanceTaskCrudComponent },
       { path: 'report-form', component: S3000LReportFormComponent },
+      { path: 'diff-viewer', component: S3000LDiffViewerComponent },
       // FMECA / AMDEC — Analyse de Fiabilité
       { path: 'fmeca', component: FmecaComponent },
       // LORA — Level of Repair Analysis
